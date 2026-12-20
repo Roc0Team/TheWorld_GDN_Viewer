@@ -2959,28 +2959,28 @@ void GDN_TheWorld_Edit::changeTextureAction()
 
 	if (m_innerData->m_selTexturePanel->m_newTexSlotName == c_lowElevationEditTextureName)
 	{
-		strcpy_s(terrainEdit->extraValues.lowElevationTexName_r, sizeof(terrainEdit->extraValues.lowElevationTexName_r), m_innerData->m_selTexturePanel->m_newTexName.c_str());
+		tw_strcpy_s(terrainEdit->extraValues.lowElevationTexName_r, sizeof(terrainEdit->extraValues.lowElevationTexName_r), m_innerData->m_selTexturePanel->m_newTexName.c_str());
 		m_innerData->m_lowElevationTexName->set_text(m_innerData->m_selTexturePanel->m_newTexName.c_str());
 		m_innerData->m_lowElevationLayoutName->set_text((std::string("(Layout: ") + textureLayout + ")").c_str());
 		m_innerData->m_lowElevationTex->set_texture(texturePreview);
 	}
 	else if (m_innerData->m_selTexturePanel->m_newTexSlotName == c_highElevationEditTextureName)
 	{
-		strcpy_s(terrainEdit->extraValues.highElevationTexName_g, sizeof(terrainEdit->extraValues.highElevationTexName_g), m_innerData->m_selTexturePanel->m_newTexName.c_str());
+		tw_strcpy_s(terrainEdit->extraValues.highElevationTexName_g, sizeof(terrainEdit->extraValues.highElevationTexName_g), m_innerData->m_selTexturePanel->m_newTexName.c_str());
 		m_innerData->m_highElevationTexName->set_text(m_innerData->m_selTexturePanel->m_newTexName.c_str());
 		m_innerData->m_highElevationLayoutName->set_text((std::string("(Layout: ") + textureLayout + ")").c_str());
 		m_innerData->m_highElevationTex->set_texture(texturePreview);
 	}
 	else if (m_innerData->m_selTexturePanel->m_newTexSlotName == c_dirtEditTextureName)
 	{
-		strcpy_s(terrainEdit->extraValues.dirtTexName_b, sizeof(terrainEdit->extraValues.dirtTexName_b), m_innerData->m_selTexturePanel->m_newTexName.c_str());
+		tw_strcpy_s(terrainEdit->extraValues.dirtTexName_b, sizeof(terrainEdit->extraValues.dirtTexName_b), m_innerData->m_selTexturePanel->m_newTexName.c_str());
 		m_innerData->m_dirtTexName->set_text(m_innerData->m_selTexturePanel->m_newTexName.c_str());
 		m_innerData->m_dirtLayoutName->set_text((std::string("(Layout: ") + textureLayout + ")").c_str());
 		m_innerData->m_dirtTex->set_texture(texturePreview);
 	}
 	else if (m_innerData->m_selTexturePanel->m_newTexSlotName == c_rocksEditTextureName)
 	{
-		strcpy_s(terrainEdit->extraValues.rocksTexName_a, sizeof(terrainEdit->extraValues.rocksTexName_a), m_innerData->m_selTexturePanel->m_newTexName.c_str());
+		tw_strcpy_s(terrainEdit->extraValues.rocksTexName_a, sizeof(terrainEdit->extraValues.rocksTexName_a), m_innerData->m_selTexturePanel->m_newTexName.c_str());
 		m_innerData->m_rocksTexName->set_text(m_innerData->m_selTexturePanel->m_newTexName.c_str());
 		m_innerData->m_rocksLayoutName->set_text((std::string("(Layout: ") + textureLayout + ")").c_str());
 		m_innerData->m_rocksTex->set_texture(texturePreview);
@@ -3849,7 +3849,7 @@ void GDN_TheWorld_Edit::editModeSave(void)
 				{
 					std::string s = "Saving world quadrants... " + std::to_string(m_completedItems) + "/" + std::to_string(m_allItems);
 					setMessage(godot::String(s.c_str()));
-					//Sleep(10);
+					//tw_sleep_ms(10);
 				}
 			}
 
@@ -4015,7 +4015,7 @@ bool GDN_TheWorld_Edit::editModeUploadModifiedWorldQuadrants(GDN_TheWorld_Map* m
 				{
 					std::string s = "Uploading world quadrants... " + std::to_string(uploadedItems) + "/" + std::to_string(m_allItems);
 					setMessage(godot::String(s.c_str()));
-					//Sleep(10);
+					//tw_sleep_ms(10);
 				}
 			}
 		}
@@ -4041,7 +4041,7 @@ bool GDN_TheWorld_Edit::editModeUploadModifiedWorldQuadrants(GDN_TheWorld_Map* m
 			completedItems = m_completedItems;
 		}
 		if (m_allItems > m_completedItems)
-			Sleep(10);
+			tw_sleep_ms(10);
 		else
 			break;
 	}
@@ -4145,7 +4145,7 @@ void GDN_TheWorld_Edit::editModeUploadMapQuadrantOverrides(GDN_TheWorld_Map* map
 	}
 
 	while (m_uploadMapQuadrantOverridesInProgress)
-		Sleep(10);
+		tw_sleep_ms(10);
 
 	m_actionClock.tock();
 
@@ -4426,14 +4426,14 @@ void GDN_TheWorld_Edit::editModeGenerate(void)
 	// *
 	// 9. set texture according to editor
 	// *
-	//strcpy_s(terrainEdit->extraValues.lowElevationTexName_r, sizeof(terrainEdit->extraValues.lowElevationTexName_r), m_innerData->m_selTexturePanel->m_newTexName.c_str());
-	//strcpy_s(terrainEdit->extraValues.highElevationTexName_g, sizeof(terrainEdit->extraValues.highElevationTexName_g), m_innerData->m_selTexturePanel->m_newTexName.c_str());
-	//strcpy_s(terrainEdit->extraValues.dirtTexName_b, sizeof(terrainEdit->extraValues.dirtTexName_b), m_innerData->m_selTexturePanel->m_newTexName.c_str());
-	//strcpy_s(terrainEdit->extraValues.rocksTexName_a, sizeof(terrainEdit->extraValues.rocksTexName_a), m_innerData->m_selTexturePanel->m_newTexName.c_str());
-	strcpy_s(terrainEdit->extraValues.lowElevationTexName_r, sizeof(terrainEdit->extraValues.lowElevationTexName_r), m_innerData->m_lowElevationTexName->get_text().utf8().get_data());
-	strcpy_s(terrainEdit->extraValues.highElevationTexName_g, sizeof(terrainEdit->extraValues.highElevationTexName_g), m_innerData->m_highElevationTexName->get_text().utf8().get_data());
-	strcpy_s(terrainEdit->extraValues.dirtTexName_b, sizeof(terrainEdit->extraValues.dirtTexName_b), m_innerData->m_dirtTexName->get_text().utf8().get_data());
-	strcpy_s(terrainEdit->extraValues.rocksTexName_a, sizeof(terrainEdit->extraValues.rocksTexName_a), m_innerData->m_rocksTexName->get_text().utf8().get_data());
+	//tw_strcpy_s(terrainEdit->extraValues.lowElevationTexName_r, sizeof(terrainEdit->extraValues.lowElevationTexName_r), m_innerData->m_selTexturePanel->m_newTexName.c_str());
+	//tw_strcpy_s(terrainEdit->extraValues.highElevationTexName_g, sizeof(terrainEdit->extraValues.highElevationTexName_g), m_innerData->m_selTexturePanel->m_newTexName.c_str());
+	//tw_strcpy_s(terrainEdit->extraValues.dirtTexName_b, sizeof(terrainEdit->extraValues.dirtTexName_b), m_innerData->m_selTexturePanel->m_newTexName.c_str());
+	//tw_strcpy_s(terrainEdit->extraValues.rocksTexName_a, sizeof(terrainEdit->extraValues.rocksTexName_a), m_innerData->m_selTexturePanel->m_newTexName.c_str());
+	tw_strcpy_s(terrainEdit->extraValues.lowElevationTexName_r, sizeof(terrainEdit->extraValues.lowElevationTexName_r), m_innerData->m_lowElevationTexName->get_text().utf8().get_data());
+	tw_strcpy_s(terrainEdit->extraValues.highElevationTexName_g, sizeof(terrainEdit->extraValues.highElevationTexName_g), m_innerData->m_highElevationTexName->get_text().utf8().get_data());
+	tw_strcpy_s(terrainEdit->extraValues.dirtTexName_b, sizeof(terrainEdit->extraValues.dirtTexName_b), m_innerData->m_dirtTexName->get_text().utf8().get_data());
+	tw_strcpy_s(terrainEdit->extraValues.rocksTexName_a, sizeof(terrainEdit->extraValues.rocksTexName_a), m_innerData->m_rocksTexName->get_text().utf8().get_data());
 	setMinHeight(terrainEdit->minHeight);
 	setMaxHeight(terrainEdit->maxHeight);
 	setSelectedTerrainType(terrainEdit->terrainType);
@@ -4659,10 +4659,10 @@ void GDN_TheWorld_Edit::editModeGenerate(void)
 	//*/
 
 	// final actions
-	strcpy_s(terrainEdit->extraValues.lowElevationTexName_r, sizeof(terrainEdit->extraValues.lowElevationTexName_r), m_innerData->m_lowElevationTexName->get_text().utf8().get_data());
-	strcpy_s(terrainEdit->extraValues.highElevationTexName_g, sizeof(terrainEdit->extraValues.highElevationTexName_g), m_innerData->m_highElevationTexName->get_text().utf8().get_data());
-	strcpy_s(terrainEdit->extraValues.dirtTexName_b, sizeof(terrainEdit->extraValues.dirtTexName_b), m_innerData->m_dirtTexName->get_text().utf8().get_data());
-	strcpy_s(terrainEdit->extraValues.rocksTexName_a, sizeof(terrainEdit->extraValues.rocksTexName_a), m_innerData->m_rocksTexName->get_text().utf8().get_data());
+	tw_strcpy_s(terrainEdit->extraValues.lowElevationTexName_r, sizeof(terrainEdit->extraValues.lowElevationTexName_r), m_innerData->m_lowElevationTexName->get_text().utf8().get_data());
+	tw_strcpy_s(terrainEdit->extraValues.highElevationTexName_g, sizeof(terrainEdit->extraValues.highElevationTexName_g), m_innerData->m_highElevationTexName->get_text().utf8().get_data());
+	tw_strcpy_s(terrainEdit->extraValues.dirtTexName_b, sizeof(terrainEdit->extraValues.dirtTexName_b), m_innerData->m_dirtTexName->get_text().utf8().get_data());
+	tw_strcpy_s(terrainEdit->extraValues.rocksTexName_a, sizeof(terrainEdit->extraValues.rocksTexName_a), m_innerData->m_rocksTexName->get_text().utf8().get_data());
 	setMinHeight(terrainEdit->minHeight);
 	setMaxHeight(terrainEdit->maxHeight);
 	setSelectedTerrainType(terrainEdit->terrainType);
@@ -4720,7 +4720,7 @@ void GDN_TheWorld_Edit::editModeLockQuadrantAndNeighbours(TheWorld_Utils::Quadra
 		{
 			while (not lockHolder->lockAcquired())
 			{
-				Sleep(1);
+				tw_sleep_ms(1);
 				lockHolder->lock();
 			}
 		}
@@ -4747,7 +4747,7 @@ void GDN_TheWorld_Edit::editModeUnlockQuadrants(std::map<TheWorld_Utils::Quadran
 //	{
 //		processed = blendAction(pos, true, false, false, false, false, quadrantBusy, true, false, lockedQuadrants);
 //		if (not processed and quadrantBusy)
-//			Sleep(1);
+//			tw_sleep_ms(1);
 //	}
 //	if (processed)
 //		m_completedItems++;
@@ -4770,7 +4770,7 @@ void GDN_TheWorld_Edit::editModeUnlockQuadrants(std::map<TheWorld_Utils::Quadran
 //					{
 //						processed = blendAction(pos, true, false, false, false, false, quadrantBusy, true, false, lockedQuadrants);
 //						if (not processed and quadrantBusy)
-//							Sleep(1);
+//							tw_sleep_ms(1);
 //					}
 //					if (processed)
 //						m_completedItems++;

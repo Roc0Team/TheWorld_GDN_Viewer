@@ -17,7 +17,7 @@
 #include <godot_cpp/classes/shader.hpp>
 #include <godot_cpp/classes/image_texture.hpp>
 #include <godot_cpp/classes/image_texture_layered.hpp>
-#include <godot_cpp/classes/texture2D_array.hpp>
+#include <godot_cpp/classes/texture2d_array.hpp>
 #include <godot_cpp/classes/file_access.hpp>
 #include <godot_cpp/classes/physics_direct_space_state3d.hpp>
 #include <godot_cpp/classes/physics_ray_query_parameters3d.hpp>
@@ -654,14 +654,13 @@ void GDN_TheWorld_Map::MapTextureRect::releaseQuadrantTextureOverride(TheWorld_U
 
 godot::String GDN_TheWorld_Map::MapTextureRect::getImageCachePath(void)
 {
-	godot::String cacheDir = m_map->getCacheDir() + "\\MapRects\\";
-	godot::String imagePath = cacheDir + m_mapTextureRectPos.getName().c_str() + ".png";
-	std::string _cacheDir = cacheDir.utf8().get_data();
-	if (!fs::exists(_cacheDir))
+	std::string cacheDir = tw_path_join(std::string(m_map->getCacheDir().utf8().get_data()), "MapRects");
+	std::string imagePath = tw_path_join(cacheDir, m_mapTextureRectPos.getName() + ".png");
+	if (!fs::exists(cacheDir))
 	{
-		fs::create_directories(_cacheDir);
+		fs::create_directories(cacheDir);
 	}
-	return imagePath;
+	return imagePath.c_str();
 }
 
 bool GDN_TheWorld_Map::MapTextureRect::eraseCachedTexture(void)
@@ -5777,7 +5776,7 @@ void GDN_TheWorld_Viewer::preDeinit(void)
 			if (status == TheWorldStatus::worldDeployInProgress || status == TheWorldStatus::minimalWorldDeployed)
 				Globals()->setStatus(TheWorldStatus::worldDeployed);
 
-			Sleep(5);
+			tw_sleep_ms(5);
 		}
 	}
 
@@ -5884,7 +5883,7 @@ void GDN_TheWorld_Viewer::deinit(void)
 		for (auto& it : m_worldQuadrantsMap)
 		{
 			while(it.second->getQuadrant()->internalDataLocked())
-				Sleep(1);;
+				tw_sleep_ms(1);;
 		}
 
 
@@ -6194,7 +6193,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 							//std::recursive_mutex& quadrantMutex = quadTree->getQuadrantMutex();
 							//std::lock_guard<std::recursive_mutex> lock(quadrantMutex);
 							while (quadTree->getQuadrant()->lockInternalData() == false)
-								Sleep(1);
+								tw_sleep_ms(1);
 
 							std::string outMeshIdFromBuffer;
 							{
@@ -6301,7 +6300,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 					if (quadTree != nullptr)	// lock quadrant if is a world quadrant: to avoid concurrent acces to disk cache
 						while (quadTree->getQuadrant()->lockInternalData() == false)
-							Sleep(1);
+							tw_sleep_ms(1);
 
 					MapQuadrantImage* mapQuadrant = nullptr;
 
@@ -6310,7 +6309,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 					{
 						mapQuadrant = m_mapQuadrantImagesMap[quadrantPos].get();
 						while (mapQuadrant->lockInternalData() == false)
-							Sleep(1);
+							tw_sleep_ms(1);
 					}
 					else
 					{
@@ -6457,7 +6456,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 			size_t maxThreads;
 			while (m_tpClientWorker.getNumWorkingThreads(maxThreads) > 0)
 			{
-				Sleep(1);
+				tw_sleep_ms(1);
 			}
 
 			std::lock_guard<std::recursive_mutex> lock(m_mtxQuadrantsAndMainProcessing);
@@ -6598,19 +6597,19 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			while (globals->Client()->getNumCallbacksRunning() > 1)
 			{
-				Sleep(1);
+				tw_sleep_ms(1);
 			}
 			
 			size_t maxThreads;
 			while (m_tpClientWorker.getNumWorkingThreads(maxThreads) > 0)
 			{
-				Sleep(1);
+				tw_sleep_ms(1);
 			}
 
 			while (m_editModeUIControl != nullptr && m_editModeUIControl->getNumWorkingThread() > 0)
 			{
 				m_editModeUIControl->requestedQuit();
-				Sleep(1);
+				tw_sleep_ms(1);
 			}
 
 			{
@@ -14476,7 +14475,7 @@ void GDN_TheWorld_Viewer::deployWorld(float cameraX, float cameraY, float camera
 
 	enum class TheWorldStatus status = Globals()->status();
 	if (status < TheWorldStatus::sessionInitialized)
-		DebugBreak();
+		tw_debug_break();
 
 	assert(status >= TheWorldStatus::sessionInitialized);
 	if (status < TheWorldStatus::sessionInitialized)
@@ -15443,7 +15442,7 @@ void GDN_TheWorld_Viewer::dump()
 
 		float thresholdCacheHeights = globals->getParamThresholdCacheHeights();
 		char _thresholdCacheHeights[24]; // dummy size, you should take care of the size!
-		sprintf_s(_thresholdCacheHeights, "%.2f", thresholdCacheHeights);
+		std::snprintf(_thresholdCacheHeights, sizeof(_thresholdCacheHeights), "%.2f", thresholdCacheHeights);
 		globals->debugPrint(String("Threshold value to cache maps and images : ") + std::string(_thresholdCacheHeights).c_str() + " m");
 		globals->debugPrint(String("Quadrants : ") + String(std::to_string(m_worldQuadrantsMap.size()).c_str()) + ", cached map memory : " + String(std::to_string((float)mapMemoryOccupation / (1024 * 1024 * 1024)).c_str()) + " GB, cached image memory : " + String(std::to_string((float)texMemoryOccupation / (1024 * 1024 * 1024)).c_str()) + " GB (resized cached image memory : " + String(std::to_string((float)resizedTexMemoryOccupation / (1024 * 1024 * 1024)).c_str())  + " GB)");
 		globals->debugPrint(String("   Border Quadrants Height Edges : ") + String(std::to_string((float)borderQuadrantsHeightEdges / (1024 * 1024 * 1024)).c_str()) + " GB");
@@ -15989,7 +15988,7 @@ void GDN_TheWorld_Viewer::streamer(void)
 						{
 							m_uploadTextureRectInProgress = false;
 							Globals()->errorPrint("GDN_TheWorld_Viewer::streamer - Upload Built Texture Rect - Exception caught");
-							//throw(new exception("exception caught"));
+							//throw std::runtime_error("exception caught");
 						}
 					}
 				}
@@ -16028,7 +16027,7 @@ void GDN_TheWorld_Viewer::streamer(void)
 						{
 							m_checkServerTextureRectInProgress = false;
 							Globals()->errorPrint("GDN_TheWorld_Viewer::streamer - Check Server Map Texture Rect Available - Exception caught");
-							//throw(new exception("exception caught"));
+							//throw std::runtime_error("exception caught");
 						}
 					}
 				}
@@ -16049,7 +16048,7 @@ void GDN_TheWorld_Viewer::streamer(void)
 			catch (...)
 			{
 				Globals()->errorPrint("GDN_TheWorld_Viewer::streamer - Exception caught");
-				throw(new exception("exception caught"));
+				throw std::runtime_error("exception caught");
 			}
 		}
 		catch (std::exception& e)
@@ -16061,7 +16060,7 @@ void GDN_TheWorld_Viewer::streamer(void)
 			Globals()->_setAppInError(THEWORLD_VIEWER_GENERIC_ERROR, "GDN_TheWorld_Viewer::streamer - Exception caught");
 		}
 
-		Sleep(STREAMER_SLEEP_TIME);
+		tw_sleep_ms(STREAMER_SLEEP_TIME);
 	}
 
 	Globals()->debugPrint("streamer thread STOPPED");

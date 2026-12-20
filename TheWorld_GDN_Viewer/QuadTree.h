@@ -17,7 +17,7 @@
 #include <godot_cpp/classes/sub_viewport.hpp>
 #include <godot_cpp/classes/texture2d.hpp>
 #include <godot_cpp/classes/compressed_texture2d.hpp>
-#include <godot_cpp/classes/texture2D_array.hpp>
+#include <godot_cpp/classes/texture2d_array.hpp>
 #pragma warning(pop)
 
 #define _DEBUG_AAB	1
@@ -28,6 +28,7 @@ namespace godot
 {
 	class GDN_TheWorld_Viewer;
 	class GDN_TheWorld_Quadrant;
+	class ShaderTerrainData;
 	class GDN_TheWorld_MapModder;
 	class WorldQuadrantsMap;
 
@@ -103,7 +104,7 @@ namespace godot
 		//size_t m_optimizationLevel = 0;		// 0 = 2049, 2 = 513, 4 = 129, 6 = 33
 		int32_t m_imageResolution = 0;
 		bool m_internalDataLocked;
-		DWORD m_internalDataLockingTid = 0;
+		std::thread::id m_internalDataLockingTid = std::thread::id();
 		std::recursive_mutex m_mtxInternalData;
 
 		// Datas
@@ -255,7 +256,7 @@ namespace godot
 
 		~Quadrant();
 
-		_declspec(dllexport) void populateGridVertices(float cameraX, float cameraY, float cameraZ, float cameraYaw, float cameraPitch, float cameraRoll, bool setCamera, float cameraDistanceFromTerrainForced);
+		THEWORLD_API void populateGridVertices(float cameraX, float cameraY, float cameraZ, float cameraYaw, float cameraPitch, float cameraRoll, bool setCamera, float cameraDistanceFromTerrainForced);
 
 #ifdef REAL_T_IS_DOUBLE
 		PackedFloat64Array& getHeightsForCollider(bool reload = true)
@@ -799,7 +800,7 @@ namespace godot
 		bool m_needUploadToServer;
 		bool m_internalDataLocked;
 		size_t m_internalDataLockingCount = 0;
-		DWORD m_internalDataLockingTid = 0;
+		std::thread::id m_internalDataLockingTid = std::thread::id();
 		std::recursive_mutex m_mtxInternalData;
 		//bool m_empty = true;
 

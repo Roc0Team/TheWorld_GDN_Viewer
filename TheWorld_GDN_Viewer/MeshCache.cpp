@@ -153,6 +153,8 @@ namespace godot
 	}
 }
 
+namespace godot
+{
 void makeNewFlatChunk_makeIndices(godot::PackedInt32Array& indices, int numVerticesPerChuckSide, int seams)
 {
 	// only even sizes admitted
@@ -432,4 +434,5 @@ void makeNewFlatChunk_makeIndices(godot::PackedInt32Array& indices, int numVerti
 	}
 
 	return;
+}
 }

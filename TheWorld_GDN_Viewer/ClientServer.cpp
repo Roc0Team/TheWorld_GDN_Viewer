@@ -4,10 +4,9 @@
 #include "ClientServer.h"
 #include "Profiler.h"
 
-#include <Mutex>
-#include <Functional>
+#include <mutex>
+#include <functional>
 
-#include <Rpc.h>
 
 
 namespace TheWorld_ClientServer
@@ -162,13 +161,7 @@ namespace TheWorld_ClientServer
 
 	int ClientInterface::execMethodAsync(std::string method, std::string& ref, std::vector<ClientServerVariant>& inputParams, size_t timeToLive, ClientCallback* clientCallbak)
 	{
-		GUID newId;
-		RPC_STATUS ret_val = ::UuidCreate(&newId);
-		if (ret_val != RPC_S_OK)
-		{
-			PLOG_ERROR << "UuidCreate in error with rc " + std::to_string(ret_val);
-			return THEWORLD_CLIENTSERVER_RC_KO;
-		}
+		GUID newId = tw_generate_guid();
 
 		{
 			std::lock_guard<std::recursive_mutex> lock(m_mtxReplyMap);
@@ -381,7 +374,7 @@ namespace TheWorld_ClientServer
 				}
 			}
 			
-			Sleep(THEWORLD_CLIENTSERVER_RECEIVER_SLEEP_TIME);
+			tw_sleep_ms(THEWORLD_CLIENTSERVER_RECEIVER_SLEEP_TIME);
 		}
 		
 		m_tpCallBack.Stop();

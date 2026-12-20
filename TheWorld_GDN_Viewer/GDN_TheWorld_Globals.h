@@ -15,7 +15,7 @@
 #include "vector"
 
 #include <plog/Log.h>
-#include "GDN_TheWorld_exception.h"
+#include "GDN_TheWorld_Exception.h"
 #include "ClientServer.h"
 //#include "QuadTree.h"
 //#include <MapManager.h>

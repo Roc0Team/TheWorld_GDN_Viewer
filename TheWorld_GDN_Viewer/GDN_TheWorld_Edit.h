@@ -8,7 +8,7 @@
 #include <godot_cpp/classes/scroll_container.hpp>
 #include <godot_cpp/classes/popup_panel.hpp>
 #include <godot_cpp/classes/label.hpp>
-#include <godot_cpp/classes/line_Edit.hpp>
+#include <godot_cpp/classes/line_edit.hpp>
 #include <godot_cpp/classes/check_box.hpp>
 #include <godot_cpp/classes/option_button.hpp>
 #include <godot_cpp/classes/check_button.hpp>
@@ -140,7 +140,7 @@ namespace godot
 							{
 								m_segmentLine = memnew(SegmentLine3D);
 								m_quadrantOverlay->add_child(m_segmentLine);
-								m_segmentLine->set_name("SegmentLine_Height" + godot::String::num_int64(_int64(m_levelCurve->height())) + "_Track" + godot::String::num_int64(m_trackIndex));
+								m_segmentLine->set_name("SegmentLine_Height" + godot::String::num_int64(static_cast<int64_t>(m_levelCurve->height())) + "_Track" + godot::String::num_int64(m_trackIndex));
 								m_segmentLine->set_visible(m_isVisible);
 							}
 							return m_segmentLine;
@@ -152,7 +152,7 @@ namespace godot
 							{
 								m_dynamicTube = memnew(DynamicTube3D);
 								m_quadrantOverlay->add_child(m_dynamicTube);
-								m_dynamicTube->set_name("SegmentLine_Height" + godot::String::num_int64(_int64(m_levelCurve->height())) + "_Track" + godot::String::num_int64(m_trackIndex));
+								m_dynamicTube->set_name("SegmentLine_Height" + godot::String::num_int64(static_cast<int64_t>(m_levelCurve->height())) + "_Track" + godot::String::num_int64(m_trackIndex));
 								m_dynamicTube->set_visible(m_isVisible);
 								m_dynamicTube->set_mode(DynamicTube3D::MODE_INFINITE);
 								m_dynamicTube->set_thickness(Overlay_Thickness);

@@ -102,8 +102,9 @@ namespace godot
 		String cacheDir = getCacheDir(level);
 		if (cacheDir.length() == 0)
 			return "";
-		
-		return cacheDir + "\\TheWorldConfig.cfg";
+
+		std::string configPath = tw_path_join(std::string(cacheDir.utf8().get_data()), "TheWorldConfig.cfg");
+		return configPath.c_str();
 	}
 
 
@@ -117,11 +118,11 @@ namespace godot
 		if (mapName.length() == 0)
 			return "";
 
-		std::string dir = clientDataDir + "\\Cache\\maps\\" + mapName;
+		std::string dir = tw_path_join(clientDataDir, "Cache", "maps", mapName);
 		if (not fs::exists(dir))
 			fs::create_directories(dir);
 
-		std::string groundJsonFileName = dir + "\\ground.json";
+		std::string groundJsonFileName = tw_path_join(dir, "ground.json");
 
 		return groundJsonFileName;
 	}
@@ -428,7 +429,7 @@ namespace godot
 		std::lock_guard<std::recursive_mutex> lock(s_internalMutex);
 		if (s_configFilePath.size() == 0)
 		{
-			s_configFilePath = moduleLoadPath() += "\\TheWorld_GDN_Viewer.json";
+			s_configFilePath = tw_path_join(moduleLoadPath(), "TheWorld_GDN_Viewer.json");
 		}
 		return s_configFilePath;
 	}
@@ -724,7 +725,7 @@ namespace godot
 				if (serverGroundJsonUtc > groundJsonUtc)
 				{
 					FILE* outFile = nullptr;
-					errno_t err = fopen_s(&outFile, jsonFilePath.c_str(), "w");
+					int err = tw_fopen_s(&outFile, jsonFilePath.c_str(), "w");
 					if (err != 0)
 					{
 						std::string m = std::string("Server::initializeSession cannot open client cache ground.json ==> ") + jsonFilePath;
@@ -804,26 +805,30 @@ namespace godot
 	{
 		m_isInEditor = isInEditor;
 
-		if (not std::filesystem::exists((getModuleLoadPath() + "\\log\\.gdignore").c_str()))
+		const std::string logDir = tw_path_join(getModuleLoadPath(), "log");
+		const std::string gdignorePath = tw_path_join(logDir, ".gdignore");
+		if (not std::filesystem::exists(gdignorePath))
 		{
-			std::filesystem::create_directory(getModuleLoadPath() + "\\log");
-			FILE* file; fopen_s(&file, (getModuleLoadPath() + "\\log\\.gdignore").c_str(), "a"); fclose(file);	// to create the log file if not present
+			std::filesystem::create_directories(logDir);
+			FILE* file = nullptr;
+			if (tw_fopen_s(&file, gdignorePath.c_str(), "a") == 0 && file != nullptr)
+				fclose(file);
 		}
 
 		string logPath;
 		if (IS_EDITOR_HINT())
 		{
 			if (debugBuild())
-				logPath = getModuleLoadPath() + "\\log\\TheWorld_Viewer_DEBUG_EDITOR_log.txt";
+				logPath = tw_path_join(logDir, "TheWorld_Viewer_DEBUG_EDITOR_log.txt");
 			else
-				logPath = getModuleLoadPath() + "\\log\\TheWorld_Viewer_EDITOR_log.txt";
+				logPath = tw_path_join(logDir, "TheWorld_Viewer_EDITOR_log.txt");
 		}
 		else
 		{
 			if (debugBuild())
-				logPath = getModuleLoadPath() + "\\log\\TheWorld_Viewer_DEBUG_log.txt";
+				logPath = tw_path_join(logDir, "TheWorld_Viewer_DEBUG_log.txt");
 			else
-				logPath = getModuleLoadPath() + "\\log\\TheWorld_Viewer_log.txt";
+				logPath = tw_path_join(logDir, "TheWorld_Viewer_log.txt");
 		}
 		if (!g_plogInitialized)
 		{
@@ -1555,27 +1560,12 @@ namespace godot
 
 std::string getModuleLoadPath(void)
 {
-	char path[MAX_PATH];
-	HMODULE hm = NULL;
-
-	if (GetModuleHandleEx(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, (LPCWSTR)getModuleLoadPath, &hm) == 0)
+	try
+	{
+		return TheWorld_Utils::getModuleLoadPath();
+	}
+	catch (...)
 	{
 		return "";
 	}
-	if (GetModuleFileNameA(hm, path, sizeof(path)) == 0)
-	{
-		return "";
-	}
-
-	int l = (int)strlen(path);
-	for (int i = l; i >= 0; i--)
-		if (path[i] == '\\')
-		{
-			path[i] = '\0';
-			break;
-		}
-
-	std::string s = path;
-
-	return s;
 }

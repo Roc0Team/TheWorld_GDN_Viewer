@@ -40,7 +40,7 @@ namespace godot
 		{
 			m_deinitInProgress = true;
 			while (m_processInProgress)
-				Sleep(0);
+				tw_sleep_ms(0);
 			m_quadTree = nullptr;
 			//if (m_colliderMeshInstance)
 			//{

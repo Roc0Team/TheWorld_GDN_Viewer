@@ -28,7 +28,7 @@
 #include <godot_cpp/classes/v_box_container.hpp>
 #include <godot_cpp/classes/progress_bar.hpp>
 #include <godot_cpp/classes/color_rect.hpp>
-//#include <godot_cpp/classes/dictionary.hpp>
+//#include <godot_cpp/variant/dictionary.hpp>
 #pragma warning(pop)
 
 #include <map>
@@ -43,10 +43,10 @@
 #define MAX_SETTABLE_DEPTH_ON_PERIMETER	25
 #define MAX_SETTABLE_CACHE_ON_PERIMETER	5
 
-#define ADD_PROCESS_STEP(qualifier) addProcessStep(ProcessStep::ProcessStepIdx::##qualifier)
+#define ADD_PROCESS_STEP(qualifier) addProcessStep(ProcessStep::ProcessStepIdx::qualifier)
 
 #define CHECK_PROCESS_STEP(qualifier) \
-	if (m_lastProcessExecutionInterrupted or processCanBeInterrupted(GDN_TheWorld_Viewer::ProcessStep::ProcessStepIdx::##qualifier)) \
+	if (m_lastProcessExecutionInterrupted or processCanBeInterrupted(GDN_TheWorld_Viewer::ProcessStep::ProcessStepIdx::qualifier)) \
 	{ \
 		m_lastProcessExecutionInterrupted = true; \
 		return; \

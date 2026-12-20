@@ -68,7 +68,7 @@ void GDN_TheWorld_MainNode::_ready(void)
 	////if (not ss.fail())
 	////{
 	////	//now1_time_t_utc_2 = std::mktime(&t);
-	////	now1_time_t_utc_2 = _mkgmtime(&t);
+	////	now1_time_t_utc_2 = tw_timegm(&t);
 	////}
 
 	//std::time_t now_time_t_utc_1 = TheWorld_Utils::current_utc_time();
@@ -78,7 +78,7 @@ void GDN_TheWorld_MainNode::_ready(void)
 	//
 	//FILE* outFile = nullptr;
 	//std::string tempPath = "c:/temp/prova.txt";
-	//errno_t err = fopen_s(&outFile, tempPath.c_str(), "w");
+	//int err = tw_fopen_s(&outFile, tempPath.c_str(), "w");
 	//std::string shortBuffer = "AAAAAAAAAAA";
 	//size_t num = fwrite(shortBuffer.c_str(), shortBuffer.size(), 1, outFile);
 	//fclose(outFile);

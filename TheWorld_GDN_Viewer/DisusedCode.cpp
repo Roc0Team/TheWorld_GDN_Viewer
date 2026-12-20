@@ -654,11 +654,11 @@
 //	my_assert(size_t(pow((float)numHeights, 2) * sizeof(float)) == quadtree->getQuadrant()->getFloat32HeightsBuffer().size());
 //
 //	while (!m_mapModder->ready())
-//		Sleep(5);
+//		tw_sleep_ms(5);
 //
 //	m_mapModder->initForGlobalMap(quadtree);
 //	while (m_mapModder->working())
-//		Sleep(5);
+//		tw_sleep_ms(5);
 //	TheWorld_Utils::MemoryBuffer* cookedGlobalmap = m_mapModder->getOutBuffer();
 //
 //	my_assert(size_t(pow((float)numHeights, 2) * sizeof(TheWorld_Utils::_RGB)) == cookedGlobalmap->size());
@@ -674,14 +674,14 @@
 //	my_assert(m_mapModder != nullptr);
 //
 //	while (!m_mapModder->ready())
-//		Sleep(5);
+//		tw_sleep_ms(5);
 //	
 //	size_t numHeights = (size_t)sqrt(float(float32HeigthsBuffer->size() / sizeof(float)));
 //	my_assert(size_t(pow((float)numHeights, 2) * sizeof(float)) == float32HeigthsBuffer->size());
 //
 //	m_mapModder->initForNormals(quadtree, float32HeigthsBuffer, 1024, 1);		// atm border = 0 will be the same
 //	while (m_mapModder->working())
-//		Sleep(5);
+//		tw_sleep_ms(5);
 //	TheWorld_Utils::MemoryBuffer* cookedNormals = m_mapModder->getOutBuffer();
 //	
 //	my_assert(normalsBuffer->size() == 0 || cookedNormals->size() == normalsBuffer->size());
@@ -712,7 +712,7 @@
 //	my_assert(m_mapModder != nullptr);
 //
 //	while (!m_mapModder->ready())
-//		Sleep(5);
+//		tw_sleep_ms(5);
 //
 //	size_t numHeights = (size_t)sqrt(float(float32HeigthsBuffer->size() / sizeof(float)));
 //	my_assert(size_t(pow((float)numHeights, 2) * sizeof(float)) == float32HeigthsBuffer->size());
@@ -722,7 +722,7 @@
 //
 //	m_mapModder->initForSplatmap(quadtree, float32HeigthsBuffer, normalsBuffer, slopeVerticalFactor, slopeFlatFactor,	dirtOnRocksFactor, highElevationFactor,	lowElevationFactor, terrainEdit->minHeight, terrainEdit->maxHeight, 1024);
 //	while (m_mapModder->working())
-//		Sleep(5);
+//		tw_sleep_ms(5);
 //	TheWorld_Utils::MemoryBuffer* cookedSplatmap = m_mapModder->getOutBuffer();
 //
 //	my_assert(splatmapBuffer->size() == 0 || cookedSplatmap->size() == splatmapBuffer->size());
@@ -1014,8 +1014,8 @@
 //	}
 //}
 
-		//__declspec(dllexport) static void generateGroundImage(std::string outdir, std::string groundTypeName, size_t imageSize, bool flipY, MemoryBuffer& colorImage, MemoryBuffer& bumpImage, MemoryBuffer& normalImage, MemoryBuffer& roughImage);
-		//__declspec(dllexport) static void generateGroundImage(MemoryBuffer& albedoBumpImage, MemoryBuffer& normalRoughnessImage, std::string groundTypeName, size_t imageSize, bool flipY, MemoryBuffer& colorImage, MemoryBuffer& bumpImage, MemoryBuffer& normalImage, MemoryBuffer& roughImage);
+		//THEWORLD_API static void generateGroundImage(std::string outdir, std::string groundTypeName, size_t imageSize, bool flipY, MemoryBuffer& colorImage, MemoryBuffer& bumpImage, MemoryBuffer& normalImage, MemoryBuffer& roughImage);
+		//THEWORLD_API static void generateGroundImage(MemoryBuffer& albedoBumpImage, MemoryBuffer& normalRoughnessImage, std::string groundTypeName, size_t imageSize, bool flipY, MemoryBuffer& colorImage, MemoryBuffer& bumpImage, MemoryBuffer& normalImage, MemoryBuffer& roughImage);
 
 	//void TerrainEdit::generateGroundImage(MemoryBuffer& albedoBumpImage, MemoryBuffer& normalRoughnessImage, std::string groundTypeName, size_t imageSize, bool flipY, MemoryBuffer& colorImage, MemoryBuffer& bumpImage, MemoryBuffer& normalImage, MemoryBuffer& roughImage)
 	//{
@@ -1140,7 +1140,7 @@
 	//	FILE* outFile = nullptr;
 
 	//	std::string albedoBumpImagePath = outdir + groundTypeName + "_albedo_bump.ground";
-	//	errno_t err = fopen_s(&outFile, albedoBumpImagePath.c_str(), "wb");
+	//	int err = tw_fopen_s(&outFile, albedoBumpImagePath.c_str(), "wb");
 	//	if (err != 0)
 	//	{
 	//		throw(GDN_TheWorld_Exception(__FUNCTION__, (std::string("Open ") + albedoBumpImagePath.c_str() + " in errore - Err=" + std::to_string(err)).c_str()));
@@ -1155,7 +1155,7 @@
 	//	fclose(outFile);
 
 	//	std::string normalRoughnessImagePath = outdir + groundTypeName + "_normal_roughness.ground";
-	//	err = fopen_s(&outFile, normalRoughnessImagePath.c_str(), "wb");
+	//	err = tw_fopen_s(&outFile, normalRoughnessImagePath.c_str(), "wb");
 	//	if (err != 0)
 	//	{
 	//		throw(GDN_TheWorld_Exception(__FUNCTION__, (std::string("Open ") + normalRoughnessImagePath.c_str() + " in errore - Err=" + std::to_string(err)).c_str()));
@@ -1276,7 +1276,7 @@
 		//else if (shaderType == 2)
 
 
-		//__declspec(dllexport) bool checkBlendingQuadrantNeeded(size_t numVerticesPerSize, float gridStepInWU, bool lastPhase,
+		//THEWORLD_API bool checkBlendingQuadrantNeeded(size_t numVerticesPerSize, float gridStepInWU, bool lastPhase,
 		//	CacheQuadrantData& data,
 		//	CacheQuadrantData& northData,
 		//	CacheQuadrantData& southData,
@@ -1301,11 +1301,11 @@
 	//	return true;
 	//}
 
-	//__declspec(dllexport) void generateNormalsForBlendedQuadrants(size_t numVerticesPerSize, float gridStepInWU, TheWorld_Utils::MemoryBuffer& float32HeigthsBuffer, TheWorld_Utils::MemoryBuffer& east_float32HeigthsBuffer, TheWorld_Utils::MemoryBuffer& south_float32HeigthsBuffer, TheWorld_Utils::MemoryBuffer& normalsBuffer, bool& requestedExit);
-		//__declspec(dllexport) void generateSplatmap(size_t numVerticesPerSize, float gridStepInWU, TheWorld_Utils::TerrainEdit* terrainEdit, TheWorld_Utils::MemoryBuffer& float32HeigthsBuffer, TheWorld_Utils::MemoryBuffer& normalsBuffer, TheWorld_Utils::MemoryBuffer& splatmapBuffer,
+	//THEWORLD_API void generateNormalsForBlendedQuadrants(size_t numVerticesPerSize, float gridStepInWU, TheWorld_Utils::MemoryBuffer& float32HeigthsBuffer, TheWorld_Utils::MemoryBuffer& east_float32HeigthsBuffer, TheWorld_Utils::MemoryBuffer& south_float32HeigthsBuffer, TheWorld_Utils::MemoryBuffer& normalsBuffer, bool& requestedExit);
+		//THEWORLD_API void generateSplatmap(size_t numVerticesPerSize, float gridStepInWU, TheWorld_Utils::TerrainEdit* terrainEdit, TheWorld_Utils::MemoryBuffer& float32HeigthsBuffer, TheWorld_Utils::MemoryBuffer& normalsBuffer, TheWorld_Utils::MemoryBuffer& splatmapBuffer,
 		//											float slopeVerticalFactor = 4.0f, float slopeFlatFactor = 1.0f, float dirtOnRocksFactor = 2.0f, float highElevationFactor = 4.0f, float lowElevationFactor = 2.0f, size_t splatMapMode = 1);
-		//__declspec(dllexport) void deprecated_generateNormals(size_t numVerticesPerSize, float gridStepInWU, std::vector<float>& vectGridHeights, TheWorld_Utils::MemoryBuffer& normalsBuffer);
-		//__declspec(dllexport) void deprecated_generateNormals(size_t numVerticesPerSize, float gridStepInWU, std::vector<float>& vectGridHeights, BYTE* normalsBuffer, const size_t normalsBufferSize, size_t& usedBufferSize);
+		//THEWORLD_API void deprecated_generateNormals(size_t numVerticesPerSize, float gridStepInWU, std::vector<float>& vectGridHeights, TheWorld_Utils::MemoryBuffer& normalsBuffer);
+		//THEWORLD_API void deprecated_generateNormals(size_t numVerticesPerSize, float gridStepInWU, std::vector<float>& vectGridHeights, BYTE* normalsBuffer, const size_t normalsBufferSize, size_t& usedBufferSize);
 
 	//void MeshCacheBuffer::generateNormalsForBlendedQuadrants(size_t numVerticesPerSize, float gridStepInWU, TheWorld_Utils::MemoryBuffer& float32HeigthsBuffer, TheWorld_Utils::MemoryBuffer& east_float32HeigthsBuffer, TheWorld_Utils::MemoryBuffer& south_float32HeigthsBuffer, TheWorld_Utils::MemoryBuffer& normalsBuffer, bool& requestedExit)
 	//{
@@ -2104,7 +2104,7 @@
 
 					//					std::string outTxtFileName = "C:/Temp/heightmap_" + std::to_string(pos.getIndexPosX()) + "_" + std::to_string(pos.getIndexPosZ()) + ".txt";
 					//					FILE* outFile = nullptr;
-					//					errno_t err = fopen_s(&outFile, outTxtFileName.c_str(), "w");
+					//					int err = tw_fopen_s(&outFile, outTxtFileName.c_str(), "w");
 					//					for (size_t row = 0; row < image->get_height(); row++)
 					//					{
 					//						std::string line;
@@ -2129,7 +2129,7 @@
 					//}
 					//// SUPERDEBUGRIC
 
-		//__declspec(dllexport) void setBufferFromCacheQuadrantData_Format0(size_t numVerticesPerSize, CacheQuadrantData& cacheQuadrantData, TheWorld_Utils::MemoryBuffer& buffer);
+		//THEWORLD_API void setBufferFromCacheQuadrantData_Format0(size_t numVerticesPerSize, CacheQuadrantData& cacheQuadrantData, TheWorld_Utils::MemoryBuffer& buffer);
 
 			//setBufferFromCacheQuadrantData_Format0(numVerticesPerSize, cacheQuadrantData, buffer);
 
@@ -2885,7 +2885,7 @@
 		//	sendColorsToShader(true);
 		//}
 
-//__declspec(dllexport) void setDummyBuffer_Format0(std::string meshId, std::string& buffer);
+//THEWORLD_API void setDummyBuffer_Format0(std::string meshId, std::string& buffer);
 
 //void MeshCacheBuffer::setDummyBuffer_Format0(std::string meshId, std::string& buffer)
 //{

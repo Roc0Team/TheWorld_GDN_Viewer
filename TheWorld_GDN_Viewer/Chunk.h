@@ -18,6 +18,7 @@ namespace godot
 #define DEBUG_WIRECUBE_MESH			"debug_wirecube_mesh_lod_"
 #define DEBUG_WIRESQUARE_MESH		"debug_wiresquare_mesh_lod_"
 
+	enum class QuadType;
 	class GDN_TheWorld_Viewer;
 	class Chunk;
 	class Quad;

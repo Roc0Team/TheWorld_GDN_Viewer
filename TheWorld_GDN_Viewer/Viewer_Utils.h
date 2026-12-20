@@ -8,14 +8,13 @@
 
 //#pragma warning(push, 0)
 //#include <godot_cpp/classes/engine.hpp>
-////#include <godot_cpp/classes/vector3.hpp>
+////#include <godot_cpp/variant/vector3.hpp>
 //#pragma warning(pop)
 
 #include "framework.h"
 #include <cfloat>
-#include <assert.h> 
-#include <guiddef.h>
-#include <string> 
+#include <assert.h>
+#include <string>
 #include <chrono>
 #include <vector>
 #include <queue>
@@ -23,7 +22,7 @@
 #include <functional>
 #include <exception>
 #include <plog/Log.h>
-#include "gsl\assert"
+#include "gsl/assert"
 
 //#include <Eigen/Dense>
 
@@ -342,7 +341,7 @@ namespace TheWorld_Viewer_Utils
 	class GDN_TheWorld_Exception : public std::exception
 	{
 	public:
-		_declspec(dllexport) GDN_TheWorld_Exception(const char* function, const char* message = NULL, const char* message2 = NULL, int rc = 0)
+		THEWORLD_API GDN_TheWorld_Exception(const char* function, const char* message = NULL, const char* message2 = NULL, int rc = 0)
 		{
 			m_exceptionName = "MapManagerException";
 			if (message == NULL || strlen(message) == 0)
@@ -363,7 +362,7 @@ namespace TheWorld_Viewer_Utils
 				}
 			}
 		};
-		_declspec(dllexport) ~GDN_TheWorld_Exception() 
+		THEWORLD_API ~GDN_TheWorld_Exception()
 		{
 		};
 

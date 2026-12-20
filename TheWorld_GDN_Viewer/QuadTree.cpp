@@ -30,7 +30,7 @@
 #include <godot_cpp/classes/color_rect.hpp>
 #include <godot_cpp/classes/viewport_texture.hpp>
 #include <godot_cpp/classes/rendering_server.hpp>
-#include <godot_cpp/classes/texture2D_array.hpp>
+#include <godot_cpp/classes/texture2d_array.hpp>
 #pragma warning(pop)
 
 using namespace godot;
@@ -113,7 +113,7 @@ bool MapQuadrantImage::lockInternalData(void)
 		if (!m_internalDataLocked)
 		{
 			m_internalDataLocked = true;
-			m_internalDataLockingTid = GetCurrentThreadId();
+			m_internalDataLockingTid = std::this_thread::get_id();
 			lockAcquired = true;
 		}
 	}
@@ -124,7 +124,7 @@ bool MapQuadrantImage::lockInternalData(void)
 void MapQuadrantImage::unlockInternalData(void)
 {
 	std::lock_guard<std::recursive_mutex> lock(m_mtxInternalData);
-	assert(m_internalDataLocked and m_internalDataLockingTid == GetCurrentThreadId());
+	assert(m_internalDataLocked and m_internalDataLockingTid == std::this_thread::get_id());
 	if (m_internalDataLocked)
 	{
 		m_internalDataLocked = false;
@@ -133,7 +133,7 @@ void MapQuadrantImage::unlockInternalData(void)
 	{
 		m_internalDataLocked = false;
 	}
-	m_internalDataLockingTid = 0;
+	m_internalDataLockingTid = std::thread::id();
 }
 
 void MapQuadrantImage::refreshDataFromServer(std::string& bufferFromServer, std::string& meshIdFromServer, std::string outMeshIdFromBuffer, bool updateCache)
@@ -295,7 +295,7 @@ void Quad::split(void)
 	{
 		//int x = (m_slotPosX * 2) + (i & 1);
 		//int z = (m_slotPosZ * 2) + ((i & 2) >> 1);
-		m_children[i] = make_unique<Quad>(m_quadType, (m_slotPosX * 2) + (i & 1), (m_slotPosZ * 2) + ((i & 2) >> 1), m_lod - 1, enum PosInQuad(i + 1), m_viewer, m_quadTree);
+		m_children[i] = make_unique<Quad>(m_quadType, (m_slotPosX * 2) + (i & 1), (m_slotPosZ * 2) + ((i & 2) >> 1), m_lod - 1, PosInQuad(i + 1), m_viewer, m_quadTree);
 	}
 	
 	recycleChunk();
@@ -2710,7 +2710,7 @@ std::string ShaderTerrainData::getGroundTexturesDir(void)
 		if (s_groundTexturesDir.find(':') == std::string::npos)
 		{
 			// dir acquired from json not contains ":"
-			s_groundTexturesDir = GDN_TheWorld_Globals::moduleLoadPath() + "\\" + s_groundTexturesDir;
+			s_groundTexturesDir = tw_path_join(GDN_TheWorld_Globals::moduleLoadPath(), s_groundTexturesDir);
 		}
 	}
 	return s_groundTexturesDir;
@@ -3106,7 +3106,7 @@ void ShaderTerrainData::loadAllGroundTextures(std::string groundTexturesDir, GDN
 		for (int i = 1; ; i++)
 		{
 			char buffer[10];
-			sprintf_s<sizeof(buffer)>(buffer, "%02d", i);
+			std::snprintf(buffer, sizeof(buffer), "%02d", i);
 			const std::string marginName = std::string("margin_") + buffer;
 			const std::string marginAsString = jsonContinentsArray[idx][marginName].asString();
 			if (marginAsString.length() == 0)
@@ -5713,13 +5713,13 @@ bool Quadrant::lockInternalData(bool strongLock, bool exitOnlyOnLock)
 		if (!m_internalDataLocked)
 		{
 			m_internalDataLocked = true;
-			m_internalDataLockingTid = GetCurrentThreadId();
+			m_internalDataLockingTid = std::this_thread::get_id();
 			m_internalDataLockingCount = 1;
 			lockAcquired = true;
 		}
 		else
 		{
-			if (not strongLock and m_internalDataLockingTid == GetCurrentThreadId())
+			if (not strongLock and m_internalDataLockingTid == std::this_thread::get_id())
 			{
 				m_internalDataLockingCount++;
 				lockAcquired = true;
@@ -5727,7 +5727,7 @@ bool Quadrant::lockInternalData(bool strongLock, bool exitOnlyOnLock)
 		}
 
 		if (not lockAcquired and exitOnlyOnLock)
-			Sleep(1);
+			tw_sleep_ms(1);
 	}
 
 	return lockAcquired;
@@ -5742,12 +5742,12 @@ void Quadrant::unlockInternalData(void)
 		if (m_internalDataLockingCount == 0)
 		{
 			m_internalDataLocked = false;
-			m_internalDataLockingTid = 0;
+			m_internalDataLockingTid = std::thread::id();
 		}
 	}
 	else
 	{
-		my_assert(m_internalDataLockingTid == 0 and m_internalDataLockingCount == 0);
+		my_assert(m_internalDataLockingTid == std::thread::id() and m_internalDataLockingCount == 0);
 	}
 }
 
@@ -5800,7 +5800,7 @@ void Quadrant::loadTerrainDataFromCache(void)
 	{
 		TheWorld_Utils::GuardProfiler profiler(std::string("loadTerrainDataFromCache 1.0 ") + __FUNCTION__, "attesa su lock");
 		while (lockInternalData() == false)
-			Sleep(1);
+			tw_sleep_ms(1);
 	}
 
 	m_quadTree->setStatus(QuadrantStatus::loadTerrainDataFromCacheInProgress);

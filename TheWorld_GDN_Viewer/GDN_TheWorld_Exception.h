@@ -1,5 +1,7 @@
 #pragma once
 
+#include "framework.h"
+
 #include <string>
 #include <exception>
 
@@ -10,7 +12,7 @@ namespace godot
 	class GDN_TheWorld_Exception : public exception
 	{
 	public:
-		_declspec(dllexport) GDN_TheWorld_Exception(const char* function, const char* message = NULL, const char* message2 = NULL, int rc = 0)
+		THEWORLD_API GDN_TheWorld_Exception(const char* function, const char* message = NULL, const char* message2 = NULL, int rc = 0)
 		{
 			m_exceptionName = "MapManagerException";
 			if (message == NULL || strlen(message) == 0)
@@ -31,7 +33,7 @@ namespace godot
 				}
 			}
 		};
-		_declspec(dllexport) ~GDN_TheWorld_Exception() {};
+		THEWORLD_API ~GDN_TheWorld_Exception() {};
 
 		const char* what() const throw ()
 		{
@@ -52,24 +54,24 @@ namespace godot
 	//class MapManagerExceptionWrongInput : public MapManagerException
 	//{
 	//public:
-	//	_declspec(dllexport) MapManagerExceptionWrongInput(const char* function, const char* message = NULL) : MapManagerException(function, message) { m_exceptionName = "MapManagerExceptionWrongInput"; };
+	//	THEWORLD_API MapManagerExceptionWrongInput(const char* function, const char* message = NULL) : MapManagerException(function, message) { m_exceptionName = "MapManagerExceptionWrongInput"; };
 	//};
 
 	//class MapManagerExceptionUnexpectedError : public MapManagerException
 	//{
 	//public:
-	//	_declspec(dllexport) MapManagerExceptionUnexpectedError(const char* function, const char* message = NULL) : MapManagerException(function, message) { m_exceptionName = "MapManagerExceptionUnexpectedError"; };
+	//	THEWORLD_API MapManagerExceptionUnexpectedError(const char* function, const char* message = NULL) : MapManagerException(function, message) { m_exceptionName = "MapManagerExceptionUnexpectedError"; };
 	//};
 
 	//class MapManagerExceptionDuplicate : public MapManagerException
 	//{
 	//public:
-	//	_declspec(dllexport) MapManagerExceptionDuplicate(const char* function, const char* message = NULL) : MapManagerException(function, message) { m_exceptionName = "MapManagerExceptionDuplicate"; };
+	//	THEWORLD_API MapManagerExceptionDuplicate(const char* function, const char* message = NULL) : MapManagerException(function, message) { m_exceptionName = "MapManagerExceptionDuplicate"; };
 	//};
 
 	//class MapManagerExceptionDBException : public MapManagerException
 	//{
 	//public:
-	//	_declspec(dllexport) MapManagerExceptionDBException(const char* function, const char* message = NULL, const char* message2 = NULL, int rc = 0) : MapManagerException(function, message, message2, rc) { m_exceptionName = "MapManagerExceptionDBException"; };
+	//	THEWORLD_API MapManagerExceptionDBException(const char* function, const char* message = NULL, const char* message2 = NULL, int rc = 0) : MapManagerException(function, message, message2, rc) { m_exceptionName = "MapManagerExceptionDBException"; };
 	//};
 }

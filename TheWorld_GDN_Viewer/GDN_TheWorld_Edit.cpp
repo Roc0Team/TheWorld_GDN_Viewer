@@ -9,7 +9,6 @@
 #include "FastNoiseLite.h"
 #include "half.h"
 #include "UnicodeDefine.h"
-#include <typeinfo>
 
 #pragma warning (push, 0)
 #include <godot_cpp/classes/v_box_container.hpp>
@@ -1122,7 +1121,7 @@ T* GDN_TheWorld_Edit::createControl(godot::Node* parent, std::string name, godot
 
 	if (signal.length() > 0 && callableObject != nullptr && callableMethod.length() > 0 && callableMethod == "void_signal_manager")
 	{
-		std::string typeName = typeid(T).name();
+		std::string typeName = control->get_class().utf8().get_data();
 		e = GDN_TheWorld_Globals::connectSignal(control, typeName.c_str(), signal.c_str(), callableObject, callableMethod.c_str(), custom1, custom2, custom3);
 	}
 
@@ -1775,7 +1774,7 @@ bool GDN_TheWorld_Edit::ignoreDesideredMinHeight(void)
 	return m_innerData->m_ignoreDesideredMinHeightLabel->is_pressed();
 }
 
-void GDN_TheWorld_Edit::resetDesideredMinHeight(void)
+void GDN_TheWorld_Edit::resetDesideredMinHeight(void) const
 {
 	m_innerData->m_desideredMinHeightLabel->set_text("");
 	m_innerData->m_desideredMinHeightLabel->set_editable(false);
@@ -3149,7 +3148,7 @@ void GDN_TheWorld_Edit::voidSignalManager(godot::Object* obj, godot::String sign
 
 	if (TheWorld_Utils::to_lower(_signal) == "pressed")
 	{
-		if (_objectName == "NoisePanelToggle" && _className == "class godot::Button")
+		if (_objectName == "NoisePanelToggle" && _className == "Button")
 		{
 			if (m_innerData->m_terrGenerationVBoxContainer->is_visible())
 			{
@@ -3164,7 +3163,7 @@ void GDN_TheWorld_Edit::voidSignalManager(godot::Object* obj, godot::String sign
 
 			m_scrollPanelsNeedResize = true;
 		}
-		else if (_objectName == "ServerInfoPanelToggle" && _className == "class godot::Button")
+		else if (_objectName == "ServerInfoPanelToggle" && _className == "Button")
 		{
 			if (m_innerData->m_serverInfoVBoxContainer->is_visible())
 			{
@@ -3179,7 +3178,7 @@ void GDN_TheWorld_Edit::voidSignalManager(godot::Object* obj, godot::String sign
 
 			m_scrollPanelsNeedResize = true;
 		}
-		else if (_objectName == "TerrainInfoPanelToggle" && _className == "class godot::Button")
+		else if (_objectName == "TerrainInfoPanelToggle" && _className == "Button")
 		{
 			if (m_innerData->m_terrainInfoVBoxContainer->is_visible())
 			{
@@ -3194,7 +3193,7 @@ void GDN_TheWorld_Edit::voidSignalManager(godot::Object* obj, godot::String sign
 
 			m_scrollPanelsNeedResize = true;
 		}
-		else if (_objectName == "TerrBlendingPanelToggle" && _className == "class godot::Button")
+		else if (_objectName == "TerrBlendingPanelToggle" && _className == "Button")
 		{
 			if (m_innerData->m_terrBlendingVBoxContainer->is_visible())
 			{
@@ -3209,7 +3208,7 @@ void GDN_TheWorld_Edit::voidSignalManager(godot::Object* obj, godot::String sign
 
 			m_scrollPanelsNeedResize = true;
 		}
-		else if (_objectName == "TerrEditPanelToggle" && _className == "class godot::Button")
+		else if (_objectName == "TerrEditPanelToggle" && _className == "Button")
 		{
 			if (m_innerData->m_quadrantTextureEditVBoxContainer->is_visible())
 			{

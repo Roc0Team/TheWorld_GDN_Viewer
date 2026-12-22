@@ -838,7 +838,7 @@ namespace godot
 		void resetIgnoreDesideredMinHeight(void);
 		void setIgnoreDesideredMinHeight(bool ignoreDesideredMinHeight);
 		bool ignoreDesideredMinHeight(void);
-		void resetDesideredMinHeight(void);
+		void resetDesideredMinHeight(void) const;
 		void setDesideredMinHeight(float desideredMinHeight);
 		float desideredMinHeight(void);
 		void resetPostGenerateElevation(void);

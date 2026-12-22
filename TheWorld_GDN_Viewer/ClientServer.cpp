@@ -90,7 +90,7 @@ namespace TheWorld_ClientServer
 
 	ClientInterface::~ClientInterface(void)
 	{
-		disconnect();
+		ClientInterface::disconnect();
 	}
 
 	bool ClientInterface::connected(void)
@@ -392,7 +392,7 @@ namespace TheWorld_ClientServer
 
 	ServerInterface::~ServerInterface(void)
 	{
-		onDisconnect();
+		ServerInterface::onDisconnect();
 	}
 
 	int ServerInterface::onConnect(ClientInterface* client)

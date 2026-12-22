@@ -419,7 +419,7 @@ std::string QuadTree::quadTypeToString(QuadType type)
 	}
 }
 
-std::string QuadTree::statusToString(enum class QuadrantStatus status)
+std::string QuadTree::statusToString(enum QuadrantStatus status)
 {
 	switch (status)
 	{
@@ -446,7 +446,7 @@ std::string QuadTree::statusToString(enum class QuadrantStatus status)
 	}
 }
 
-std::string QuadTree::quadrantDepthToString(enum class QuadrantDepth depth)
+std::string QuadTree::quadrantDepthToString(enum QuadrantDepth depth)
 {
 	switch (depth)
 	{
@@ -645,7 +645,7 @@ bool QuadTree::statusInProgressOnServer(void) const
 		return false;
 }
 
-enum class QuadrantStatus QuadTree::status(void)
+enum QuadrantStatus QuadTree::status(void)
 {
 	if (statusInProgressOnServer())
 	{
@@ -670,7 +670,7 @@ void QuadTree::setPrevStatus(void)
 	m_status = m_prevStatus;
 }
 
-void QuadTree::setStatus(enum class QuadrantStatus status)
+void QuadTree::setStatus(enum QuadrantStatus status)
 {
 	//if (m_worldQuadrant != nullptr)
 	//{
@@ -741,7 +741,8 @@ void QuadTree::setStatus(enum class QuadrantStatus status)
 		{
 			TheWorld_Utils::QuadrantPos pos = getQuadrant()->getPos();
 			quadrantReady(true);
-			m_viewer->worldQuadrantReady(pos);
+			if (m_viewer != nullptr)
+				m_viewer->worldQuadrantReady(pos);
 		}
 		break;
 		case QuadrantStatus::loadTerrainDataFromCacheNeeded:
@@ -752,9 +753,12 @@ void QuadTree::setStatus(enum class QuadrantStatus status)
 		{
 			TheWorld_Utils::QuadrantPos pos = getQuadrant()->getPos();
 			quadrantReady(false);
-			m_viewer->worldQuadrantWorkInProgress(pos);
+			if (m_viewer != nullptr)
+				m_viewer->worldQuadrantWorkInProgress(pos);
 		}
 		break;
+		default:
+			break;
 	}
 }
 
@@ -784,7 +788,7 @@ void QuadTree::refreshSeaInfo(void)
 	}
 }
 
-void QuadTree::ForAllChunk(Chunk::ChunkAction& chunkAction, enum class QuadType type)
+void QuadTree::ForAllChunk(Chunk::ChunkAction& chunkAction, enum QuadType type)
 {
 	chunkAction.preExec(this);
 
@@ -793,7 +797,7 @@ void QuadTree::ForAllChunk(Chunk::ChunkAction& chunkAction, enum class QuadType 
 		int stop = int(QuadType::NotUsed);
 		for (int i = 0; i < stop; i++)
 		{
-			type = (enum class QuadType)i;
+			type = (enum QuadType)i;
 			if (containsQuadOfType(type))
 			{
 				if (isValid() || isRefreshingData())
@@ -834,7 +838,7 @@ void QuadTree::mouseHitOnTerrainChanged(godot::Vector3 mouseHit, bool hit)
 	mouseHitChanged(mouseHit, hit, QuadType::Terrain);
 }
 
-void QuadTree::mouseHitChanged(godot::Vector3 mouseHit, bool hit, enum class QuadType type)
+void QuadTree::mouseHitChanged(godot::Vector3 mouseHit, bool hit, enum QuadType type)
 {
 	if (!containsQuadOfType(type))
 		return;
@@ -900,7 +904,7 @@ void QuadTree::getAdjacentQuadrants(std::list<QuadTree*>& adjacentQuadrantsHit)
 		adjacentQuadrantsHit.push_back(quadTree);
 }
 
-void QuadTree::forceUpdateForAllChunks(enum class QuadType type)
+void QuadTree::forceUpdateForAllChunks(enum QuadType type)
 {
 	for (auto& item : m_quads[type]->m_chunks)
 	{
@@ -1011,7 +1015,7 @@ void QuadTree::checkMouseHitOnTerrain(void)
 	checkMouseHit(QuadType::Terrain);
 }
 
-void QuadTree::checkMouseHit(enum class QuadType type)
+void QuadTree::checkMouseHit(enum QuadType type)
 {
 	if (!containsQuadOfType(type))
 		return;
@@ -1050,7 +1054,7 @@ void QuadTree::internalCheckMouseHit(Quad* quad)
 	}
 }
 
-void QuadTree::update(Vector3 cameraPosInMap, enum class UpdateStage updateStage, int& numSplitRequired, enum class QuadType type)
+void QuadTree::update(Vector3 cameraPosInMap, enum UpdateStage updateStage, int& numSplitRequired, enum QuadType type)
 {
 	if (!containsQuadOfType(type))
 		return;
@@ -1075,7 +1079,7 @@ void QuadTree::update(Vector3 cameraPosInMap, enum class UpdateStage updateStage
 	assert(!m_quads[type]->m_quadRoot->isLeaf() || m_quads[type]->m_quadRoot->getChunk() != nullptr);
 }
 
-void QuadTree::internalUpdate(godot::Vector3 cameraPosInMap, Quad* quad, enum class UpdateStage updateStage, int& numSplitRequired, enum class QuadType type)
+void QuadTree::internalUpdate(godot::Vector3 cameraPosInMap, Quad* quad, enum UpdateStage updateStage, int& numSplitRequired, enum QuadType type)
 {
 	if (!containsQuadOfType(type))
 		return;
@@ -1275,6 +1279,9 @@ void QuadTree::internalUpdate(godot::Vector3 cameraPosInMap, Quad* quad, enum cl
 						}
 					}
 					break;
+					case PosInQuad::NotSet:
+					case PosInQuad::Root:
+						break;
 				}
 			}
 		}
@@ -1378,7 +1385,7 @@ bool QuadTree::isChunkOnBorderOfQuadrant(Chunk::ChunkPos pos, TheWorld_Utils::Qu
 	return ret;
 }
 
-Chunk* QuadTree::getChunkAt(Chunk::ChunkPos pos, enum class Chunk::DirectionSlot dir, enum class QuadType type)
+Chunk* QuadTree::getChunkAt(Chunk::ChunkPos pos, enum Chunk::DirectionSlot dir, enum QuadType type)
 {
 	Chunk* chunk = nullptr;
 
@@ -1481,7 +1488,7 @@ Chunk* QuadTree::getChunkAt(Chunk::ChunkPos pos, enum class Chunk::DirectionSlot
 	return chunk;
 }
 
-Chunk* QuadTree::getChunkAt(Chunk::ChunkPos pos, enum class QuadType type)
+Chunk* QuadTree::getChunkAt(Chunk::ChunkPos pos, enum QuadType type)
 {
 	if (!containsQuadOfType(type))
 		return nullptr;
@@ -1499,7 +1506,7 @@ Chunk* QuadTree::getChunkAt(Chunk::ChunkPos pos, enum class QuadType type)
 	}
 }
 
-void QuadTree::addChunk(Chunk* chunk, enum class QuadType type)
+void QuadTree::addChunk(Chunk* chunk, enum QuadType type)
 {
 	if (!containsQuadOfType(type))
 		return;
@@ -1517,7 +1524,7 @@ void QuadTree::addChunk(Chunk* chunk, enum class QuadType type)
 	m_quads[type]->m_chunks[chunk->getLod()][chunk->getPos()] = chunk;
 }
 
-void QuadTree::addChunkUpdate(Chunk* chunk, enum class QuadType type)
+void QuadTree::addChunkUpdate(Chunk* chunk, enum QuadType type)
 {
 	if (!containsQuadOfType(type))
 		return;
@@ -1529,7 +1536,7 @@ void QuadTree::addChunkUpdate(Chunk* chunk, enum class QuadType type)
 	chunk->setPendingUpdate(true);
 }
 
-void QuadTree::clearChunkUpdate(enum class QuadType type)
+void QuadTree::clearChunkUpdate(enum QuadType type)
 {
 	if (!containsQuadOfType(type))
 		return;
@@ -1617,7 +1624,7 @@ void QuadTree::clearChunkUpdate(enum class QuadType type)
 //	}
 //}
 
-void QuadTree::setRegularMaterial(enum class QuadType type, bool reload)
+void QuadTree::setRegularMaterial(enum QuadType type, bool reload)
 {
 	switch (type)
 	{
@@ -1676,7 +1683,7 @@ void QuadTree::setRegularMaterial(enum class QuadType type, bool reload)
 	}
 }
 
-Ref<Material> QuadTree::getCurrentMaterial(enum class QuadType type, int lod)
+Ref<Material> QuadTree::getCurrentMaterial(enum QuadType type, int lod)
 {
 	switch (type)
 	{
@@ -1703,7 +1710,7 @@ Ref<Material> QuadTree::getCurrentMaterial(enum class QuadType type, int lod)
 	}
 }
 
-void QuadTree::reloadCurrentMaterial(enum class QuadType type)
+void QuadTree::reloadCurrentMaterial(enum QuadType type)
 {
 	bool reload = true;
 
@@ -1736,7 +1743,7 @@ void QuadTree::setQuadrantOptimizations(godot::Vector3& worldCameraWorldPos)
 		}
 	}
 
-	enum class QuadType quadrantTypeForOptimizations = QuadType::Terrain;
+	enum QuadType quadrantTypeForOptimizations = QuadType::Terrain;
 
 	if (!containsQuadOfType(quadrantTypeForOptimizations))
 		return;
@@ -1894,6 +1901,8 @@ bool QuadTree::allNeighboursInitialized(void)
 				return true;
 			break;
 		}
+		case Quadrant::QuadrantTypeInGrid::NotSet:
+			break;
 	}
 	return false;
 }
@@ -1918,7 +1927,7 @@ void QuadTree::materialParamsNeedReset(bool b)
 		getQuadrant()->getShaderTerrainData()->materialParamsNeedReset(b);
 }
 
-bool QuadTree::updateCollider(enum class QuadType type)
+bool QuadTree::updateCollider(enum QuadType type)
 {
 	//TheWorld_Utils::GuardProfiler profiler(std::string("WorldDeploy 5 ") + __FUNCTION__, "ALL - Quadrant type=" + QuadTree::quadTypeToString(type));
 
@@ -2016,7 +2025,7 @@ bool QuadTree::updateCollider(enum class QuadType type)
 	return updated;
 }
 
-bool QuadTree::colliderNeedReset(enum class QuadType type)
+bool QuadTree::colliderNeedReset(enum QuadType type)
 {
 	switch (type)
 	{
@@ -2025,7 +2034,7 @@ bool QuadTree::colliderNeedReset(enum class QuadType type)
 	{
 		for (int i = 0; i < (int)QuadType::NotUsed; i++)
 		{
-			if (containsQuadOfType((enum class QuadType)i) && m_quads[(enum class QuadType)i]->m_colliderNeedReset)
+			if (containsQuadOfType((enum QuadType)i) && m_quads[(enum QuadType)i]->m_colliderNeedReset)
 				return true;
 		}
 		return false;
@@ -2042,7 +2051,7 @@ bool QuadTree::colliderNeedReset(enum class QuadType type)
 	}
 }
 
-void QuadTree::colliderNeedReset(bool b, enum class QuadType type)
+void QuadTree::colliderNeedReset(bool b, enum QuadType type)
 {
 	switch (type)
 	{
@@ -2055,9 +2064,9 @@ void QuadTree::colliderNeedReset(bool b, enum class QuadType type)
 		//}
 		for (int i = 0; i < (int)QuadType::NotUsed; i++)
 		{
-			if (containsQuadOfType((enum class QuadType)i))
+			if (containsQuadOfType((enum QuadType)i))
 			{
-				m_quads[(enum class QuadType)i]->m_colliderNeedReset = b;
+				m_quads[(enum QuadType)i]->m_colliderNeedReset = b;
 				if (b)
 					m_viewer->allCollidersReady(false);
 			}
@@ -2499,7 +2508,7 @@ void ShaderTerrainData::freeLookDevSubViewport(void)
 	}
 }
 
-godot::Ref<godot::Material> ShaderTerrainData::getLookDevMaterial(enum class ShaderTerrainData::LookDev lookDev, bool reload)
+godot::Ref<godot::Material> ShaderTerrainData::getLookDevMaterial(enum ShaderTerrainData::LookDev lookDev, bool reload)
 {
 	if (lookDev == ShaderTerrainData::LookDev::Universe 
 		|| lookDev == ShaderTerrainData::LookDev::ShaderArt 
@@ -2716,7 +2725,7 @@ std::string ShaderTerrainData::getGroundTexturesDir(void)
 	return s_groundTexturesDir;
 }
 
-godot::Ref<godot::Image> ShaderTerrainData::loadGroundImage(std::string filePath, std::string mapType, std::string groundImageName, int desiredImageSize, godot::Image::Format desiredImageFormat, bool returnEmpty, GDN_TheWorld_Viewer* viewer)
+godot::Ref<godot::Image> ShaderTerrainData::loadGroundImage(std::string filePath, std::string mapType, std::string groundImageName, int desiredImageSize, int desiredImageFormat, bool returnEmpty, GDN_TheWorld_Viewer* viewer)
 {
 	godot::Ref<godot::Image> image;
 
@@ -2739,12 +2748,13 @@ godot::Ref<godot::Image> ShaderTerrainData::loadGroundImage(std::string filePath
 			}
 		}
 
-		if (int(desiredImageFormat) >= 0)
+		if (desiredImageFormat >= 0)
 		{
 			godot::Image::Format format = image->get_format();
-			if (format != desiredImageFormat)
+			godot::Image::Format desiredFormat = static_cast<godot::Image::Format>(desiredImageFormat);
+			if (format != desiredFormat)
 			{
-				image->convert(desiredImageFormat);
+				image->convert(desiredFormat);
 				//format = image->get_format();	// DEBUG
 				if (viewer != nullptr)
 				{
@@ -2758,7 +2768,8 @@ godot::Ref<godot::Image> ShaderTerrainData::loadGroundImage(std::string filePath
 	{
 		if (returnEmpty)
 		{
-			godot::Ref<godot::Image> emptyImage = godot::Image::create_empty(desiredImageSize, desiredImageSize, false, desiredImageFormat);
+			godot::Image::Format emptyFormat = desiredImageFormat >= 0 ? static_cast<godot::Image::Format>(desiredImageFormat) : godot::Image::Format::FORMAT_RGBA8;
+			godot::Ref<godot::Image> emptyImage = godot::Image::create_empty(desiredImageSize, desiredImageSize, false, emptyFormat);
 			image = emptyImage;
 			if (viewer != nullptr)
 				viewer->Globals()->errorPrint(std::string("Missing PBR " + mapType + " texture of " + groundImageName + " ground texture").c_str());
@@ -2768,7 +2779,7 @@ godot::Ref<godot::Image> ShaderTerrainData::loadGroundImage(std::string filePath
 	return image;
 }
 
-godot::Ref<godot::Texture2D> ShaderTerrainData::loadGroundTexture(std::string filePath, std::string mapType, std::string groundImageName, int desiredImageSize, godot::Image::Format desiredImageFormat, bool returnEmpty, GDN_TheWorld_Viewer* viewer)
+godot::Ref<godot::Texture2D> ShaderTerrainData::loadGroundTexture(std::string filePath, std::string mapType, std::string groundImageName, int desiredImageSize, int desiredImageFormat, bool returnEmpty, GDN_TheWorld_Viewer* viewer)
 {
 	godot::Ref<godot::Texture2D> tex;
 	godot::Ref<godot::Image> image = loadGroundImage(filePath, mapType, groundImageName, desiredImageSize, desiredImageFormat, returnEmpty, viewer);
@@ -2938,9 +2949,9 @@ bool ShaderTerrainData::loadGroundImagesByName(std::string imagesDirPath, std::s
 		if (albedoTextureFilePath.size() > 0)
 		{
 			// AlbedoDispl image contains as forth color (a) the value from ambient occlusion map istead of the value from displacement map
-			godot::Ref<godot::Image> albedoImage = loadGroundImage(albedoTextureFilePath, "ALBEDO", textureName, desiredImageSize, godot::Image::Format(-1), false, viewer);
+			godot::Ref<godot::Image> albedoImage = loadGroundImage(albedoTextureFilePath, "ALBEDO", textureName, desiredImageSize, -1, false, viewer);
 			my_assert(albedoImage != nullptr);
-			godot::Ref<godot::Image> displImage = loadGroundImage(displacementTextureFilePath, "DISPLACEMENT", textureName, desiredImageSize, godot::Image::Format(-1), true, viewer);
+			godot::Ref<godot::Image> displImage = loadGroundImage(displacementTextureFilePath, "DISPLACEMENT", textureName, desiredImageSize, -1, true, viewer);
 			my_assert(displImage != nullptr);
 			//godot::Ref<godot::Image> aoImage = loadGroundImage(ambientOcclusionFilePath, "AMBIENTOCCLUSION", textureName, desiredImageSize, godot::Image::Format(-1), true, viewer);
 			//my_assert(aoImage != nullptr);
@@ -2967,9 +2978,9 @@ bool ShaderTerrainData::loadGroundImagesByName(std::string imagesDirPath, std::s
 			e = albedoDisplImage->generate_mipmaps();
 			my_assert(e == godot::Error::OK);
 
-			godot::Ref<godot::Image> normalImage = loadGroundImage(normalTextureFilePath, "NORMAL", textureName, desiredImageSize, godot::Image::Format(-1), true, viewer);
+			godot::Ref<godot::Image> normalImage = loadGroundImage(normalTextureFilePath, "NORMAL", textureName, desiredImageSize, -1, true, viewer);
 			my_assert(normalImage != nullptr);
-			godot::Ref<godot::Image> roughnessImage = loadGroundImage(roughnessTextureFilePath, "ROUGHNESS", textureName, desiredImageSize, godot::Image::Format(-1), true, viewer);
+			godot::Ref<godot::Image> roughnessImage = loadGroundImage(roughnessTextureFilePath, "ROUGHNESS", textureName, desiredImageSize, -1, true, viewer);
 			my_assert(roughnessImage != nullptr);
 
 			godot::Ref<godot::Image> image2 = godot::Image::create_empty(desiredImageSize, desiredImageSize, false, godot::Image::Format::FORMAT_RGBA8);
@@ -3811,7 +3822,7 @@ godot::Ref<godot::Image> ShaderTerrainData::createGlobalmapImage(TheWorld_Utils:
 //	}
 //}
 
-void ShaderTerrainData::cacheTerrainDataForShader(std::string profileHeader, enum class ImageType imageType)
+void ShaderTerrainData::cacheTerrainDataForShader(std::string profileHeader, enum ImageType imageType)
 {
 	std::string imageTypeStr = imageType == ImageType::heightmap ? "Heightmap" : imageType == ImageType::normalmap ? "Normalmap" : imageType == ImageType::splatmap ? "Splatmap" : imageType == ImageType::colormap ? "Colormap" : imageType == ImageType::globalmap ? "Globalmap" : "Unknown";
 
@@ -3829,13 +3840,13 @@ void ShaderTerrainData::cacheTerrainDataForShader(std::string profileHeader, enu
 	}
 }
 
-godot::Ref<godot::Image> ShaderTerrainData::getImageAtOptimizationLevel(std::string& profileHeader, enum class ImageType imageType, size_t optimizationLevel)
+godot::Ref<godot::Image> ShaderTerrainData::getImageAtOptimizationLevel(std::string& profileHeader, enum ImageType imageType, size_t optimizationLevel)
 {
 	size_t resolution = m_viewer->Globals()->resolutionForOptimizationLevel(optimizationLevel);
 	return getImageAtResolution(profileHeader, imageType, optimizationLevel, resolution);
 }
 
-godot::Ref<godot::Image> ShaderTerrainData::getImageAtResolution(std::string& profileHeader, enum class ImageType imageType, size_t optimizationLevel, size_t resolution)
+godot::Ref<godot::Image> ShaderTerrainData::getImageAtResolution(std::string& profileHeader, enum ImageType imageType, size_t optimizationLevel, size_t resolution)
 {
 	TheWorld_Utils::GuardProfiler profiler(profileHeader + __FUNCTION__, std::to_string(resolution));
 
@@ -4057,7 +4068,7 @@ void ShaderTerrainData::materialParamsNeedReset(bool b)
 
 // it is expected that globals and World Datas are loaded
 // TODORIC: maybe usefull for performance reasons specify which texture need update and which rect of the texture 
-void ShaderTerrainData::resetMaterialParams(enum class QuadType type, bool& lastProcessExecutionInterrupted /*, LookDev lookdev*/)
+void ShaderTerrainData::resetMaterialParams(enum QuadType type, bool& lastProcessExecutionInterrupted /*, LookDev lookdev*/)
 {
 	TheWorld_Utils::GuardProfiler profiler(std::string("WorldDeploy 3 ") + __FUNCTION__, "Quadrant resetMaterialParams - Quadrant type=" + QuadTree::quadTypeToString(type));
 
@@ -4367,7 +4378,7 @@ void ShaderTerrainData::resetMaterialParams(enum class QuadType type, bool& last
 //	return Color(normal.x, normal.z, normal.y);
 //}
 
-void ShaderTerrainData::updateMaterialParams(enum class QuadType type, /*LookDev lookdev,*/ bool updateTerrainData, bool freeMaps)
+void ShaderTerrainData::updateMaterialParams(enum QuadType type, /*LookDev lookdev,*/ bool updateTerrainData, bool freeMaps)
 {
 	switch (type)
 	{
@@ -4967,7 +4978,7 @@ bool Quadrant::internalDataLockedUntilCompleteProcessExecution(void) const
 	return m_lockInternalDataUntilCompleteProcessExecution;
 }
 
-bool Quadrant::quadrantAtMinLod(enum class QuadType type)
+bool Quadrant::quadrantAtMinLod(enum QuadType type)
 {
 	Quad* root = m_quadTree->getQuadRoot(type);
 	if (root == nullptr)
@@ -5793,7 +5804,7 @@ void Quadrant::loadTerrainDataFromCache(void)
 	GDN_TheWorld_Globals* globals = m_viewer->Globals();
 	int resolution = (int)globals->numVerticesPerQuadrantSize();
 
-	enum class TheWorldStatus status = globals->status();
+	enum TheWorldStatus status = globals->status();
 	if (status > TheWorldStatus::worldDeployed)
 		return;
 
@@ -6097,6 +6108,8 @@ void Quadrant::getHeightmapCorner(std::chrono::system_clock::time_point& lastBor
 		heightmapCorner = m_heightmapInternalSouthBorderRow.get_at<float>(0, numElements - 2, numElements);
 	}
 	break;
+	default:
+		break;
 	}
 }
 
@@ -6127,6 +6140,8 @@ void Quadrant::getInternalHeightmapBorderRow(std::chrono::system_clock::time_poi
 		requiredHeightmapBorderRow = &m_heightmapInternalEastBorderRow;
 	}
 	break;
+	default:
+		break;
 	}
 
 	if (requiredHeightmapBorderRow != nullptr)
@@ -7300,6 +7315,8 @@ void Quadrant::NeighbourQuadrantData::init(Quadrant* owningQuadrant, Quadrant* n
 		requiredBorderRow = TheWorld_Utils::QuadrantPos::DirectionSlot::WestXMinus;
 	}
 	break;
+	default:
+		break;
 	}
 	
 	if (requiredBorderRow != TheWorld_Utils::QuadrantPos::DirectionSlot::Center)
@@ -7331,6 +7348,8 @@ void Quadrant::NeighbourQuadrantData::init(Quadrant* owningQuadrant, Quadrant* n
 		requiredCorner = TheWorld_Utils::QuadrantPos::DirectionSlot::NorthwestZMinusXMinus;
 	}
 	break;
+	default:
+		break;
 	}
 
 	if (requiredCorner != TheWorld_Utils::QuadrantPos::DirectionSlot::Center)

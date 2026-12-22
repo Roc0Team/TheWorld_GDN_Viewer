@@ -1986,7 +1986,7 @@ void GDN_TheWorld_Edit::resetSelectedTerrainType(void)
 	m_infoLabelTextChanged = true;
 }
 
-void GDN_TheWorld_Edit::setSelectedTerrainType(enum class TheWorld_Utils::TerrainEdit::TerrainType terrainType)
+void GDN_TheWorld_Edit::setSelectedTerrainType(enum TheWorld_Utils::TerrainEdit::TerrainType terrainType)
 {
 	m_innerData->m_selectedTerrainType = terrainType;
 	m_innerData->m_terrTypeOptionButton->set_disabled(false);
@@ -2350,10 +2350,12 @@ void GDN_TheWorld_Edit::_notification(int p_what)
 		{
 			GDN_TheWorld_Globals* globals = m_viewer->Globals();
 			if (globals != nullptr)
+			{
 				if (m_quitting)
 					globals->debugPrint("GDN_TheWorld_Edit::_notification (NOTIFICATION_PREDELETE) - Destroy Edit", false);
 				else
 					globals->debugPrint("GDN_TheWorld_Edit::_notification (NOTIFICATION_PREDELETE) - Destroy Edit");
+			}
 		}
 	}
 	break;
@@ -2788,7 +2790,7 @@ void GDN_TheWorld_Edit::_process(double _delta)
 		m_innerData->m_numQuadrantToBlendLabel->set_text(std::to_string(getNumQuadrantsToBlend() + numQuadsToDelayedBlend()).c_str());
 
 		std::string quadHitOptimizationLevelInfoStr, quadHitColliderInfoStr, quadHitCanContainSeaStr, quadHitTerrainTypeStr, quadHitMinHeightStr, quadHitMaxHeightStr, quadHitEmptyStr, quadHitContinentStr, needToUploadStr, needToSaveStr, DepthStr, quadsFromCameraQuadStr, numVisibleChunksStr;
-		enum class TheWorld_Utils::TerrainEdit::TerrainType quadHitTerrainType = TheWorld_Utils::TerrainEdit::TerrainType::notset;
+		enum TheWorld_Utils::TerrainEdit::TerrainType quadHitTerrainType = TheWorld_Utils::TerrainEdit::TerrainType::notset;
 		float quadHitMinHeight = 0, quadHitMaxHeight = 0;
 		if (m_innerData->m_quadTreeHit != nullptr)
 		{
@@ -4264,7 +4266,7 @@ void GDN_TheWorld_Edit::editModeGenerate(void)
 	TheWorld_Utils::GuardProfiler profiler(std::string("EditGenerate 1 ") + __FUNCTION__, "ALL");
 
 	int64_t id = m_innerData->m_terrTypeOptionButton->get_selected_id();
-	enum class TheWorld_Utils::TerrainEdit::TerrainType terrainType = (enum class TheWorld_Utils::TerrainEdit::TerrainType)id;
+	enum TheWorld_Utils::TerrainEdit::TerrainType terrainType = (enum TheWorld_Utils::TerrainEdit::TerrainType)id;
 
 	TheWorld_Utils::TerrainEdit* terrainEdit = quadTreeSel->getQuadrant()->getTerrainEdit();
 	terrainEdit->terrainType = terrainType;
@@ -6026,7 +6028,7 @@ bool GDN_TheWorld_Edit::quadrantBlendPostOperations(TheWorld_Utils::MeshCacheBuf
 
 void GDN_TheWorld_Edit::editModeSelectTerrainTypeAction(int32_t index)
 {
-	enum class TheWorld_Utils::TerrainEdit::TerrainType terrainType = (enum class TheWorld_Utils::TerrainEdit::TerrainType)m_innerData->m_terrTypeOptionButton->get_item_id(index);
+	enum TheWorld_Utils::TerrainEdit::TerrainType terrainType = (enum TheWorld_Utils::TerrainEdit::TerrainType)m_innerData->m_terrTypeOptionButton->get_item_id(index);
 	std::string s = TheWorld_Utils::TerrainEdit::terrainTypeString(terrainType);
 
 	TheWorld_Utils::TerrainEdit terrainEdit(terrainType);
@@ -6103,7 +6105,7 @@ void GDN_TheWorld_Edit::setMessage(godot::String text, bool add)
 	m_lastMessageChanged = true;
 }
 
-void GDN_TheWorld_Edit::Overlay::refreshQuadrantOverlay(QuadTree* quadTree, enum class QuadrantOverlayAction quadrantOverlayAction)
+void GDN_TheWorld_Edit::Overlay::refreshQuadrantOverlay(QuadTree* quadTree, enum QuadrantOverlayAction quadrantOverlayAction)
 {
 	if (quadrantOverlayAction == QuadrantOverlayAction::refreshAll or quadrantOverlayAction == QuadrantOverlayAction::refreshLevelCurves)
 	{
@@ -6171,7 +6173,7 @@ void GDN_TheWorld_Edit::Overlay::refreshQuadrantOverlay(QuadTree* quadTree, enum
 	}
 }
 
-void GDN_TheWorld_Edit::Overlay::clearQuadrantOverlay(QuadTree* quadTree, enum class QuadrantOverlayAction quadrantOverlayAction)
+void GDN_TheWorld_Edit::Overlay::clearQuadrantOverlay(QuadTree* quadTree, enum QuadrantOverlayAction quadrantOverlayAction)
 {
 	if (quadrantOverlayAction == QuadrantOverlayAction::clearAll or quadrantOverlayAction == QuadrantOverlayAction::clearLevelCurves)
 	{

@@ -399,9 +399,9 @@ namespace godot
 				clearAll = 3,
 				clearLevelCurves = 4,
 			};
-			void refreshQuadrantOverlay(QuadTree* quadTree, enum class QuadrantOverlayAction quadrantOverlayAction);
-			void clearQuadrantOverlay(QuadTree* quadTree, enum class QuadrantOverlayAction quadrantOverlayAction);
-			void addQuadrantOverlayAction(TheWorld_Utils::QuadrantPos pos, enum class QuadrantOverlayAction quadrantOverlayAction)
+			void refreshQuadrantOverlay(QuadTree* quadTree, enum QuadrantOverlayAction quadrantOverlayAction);
+			void clearQuadrantOverlay(QuadTree* quadTree, enum QuadrantOverlayAction quadrantOverlayAction);
+			void addQuadrantOverlayAction(TheWorld_Utils::QuadrantPos pos, enum QuadrantOverlayAction quadrantOverlayAction)
 			{
 				std::lock_guard<std::recursive_mutex> lock(m_mtxQuadrantOveralyActions);
 				m_quadrantOverlaysToRefresh[pos] = quadrantOverlayAction;
@@ -416,7 +416,7 @@ namespace godot
 			std::map<TheWorld_Utils::QuadrantPos, QuadrantOverlay*> m_quadrantOverlays;
 			std::time_t m_lastQuadrantOverlayMapCheck = 0;
 
-			std::map<TheWorld_Utils::QuadrantPos, enum class QuadrantOverlayAction> m_quadrantOverlaysToRefresh;
+			std::map<TheWorld_Utils::QuadrantPos, enum QuadrantOverlayAction> m_quadrantOverlaysToRefresh;
 		};
 
 		class InnerData
@@ -672,7 +672,7 @@ namespace godot
 			bool m_waitingForServerGen = false;
 			bool m_serverProceGenStatusMapChanged = false;
 
-			enum class TheWorld_Utils::TerrainEdit::TerrainType m_selectedTerrainType = TheWorld_Utils::TerrainEdit::TerrainType::notset;
+			enum TheWorld_Utils::TerrainEdit::TerrainType m_selectedTerrainType = TheWorld_Utils::TerrainEdit::TerrainType::notset;
 
 			std::map<TheWorld_Utils::TerrainEdit::TerrainType, godot::Ref<godot::Texture2D>> m_terrainTypeIcons;
 
@@ -702,8 +702,8 @@ namespace godot
 
 		template <class T> T* createControl(godot::Node* parent, std::string name = "", godot::String text = "", std::string signal = "", godot::Object* callableObject = nullptr, std::string callableMethod = "", godot::Variant custom1 = "", godot::Variant custom2 = "", godot::Variant custom3 = "", Color selfModulateColor = Color(0.0f, 0.0f, 0.0f, 0.0f));
 			
-		virtual void threadInit(void) {}
-		virtual void threadDeinit(void) {}
+		virtual void threadInit(void) override {}
+		virtual void threadDeinit(void) override {}
 
 		//
 		// Godot Standard Functions
@@ -714,7 +714,7 @@ namespace godot
 		virtual void _input(const Ref<InputEvent>& event) override;
 		virtual void _unhandled_input(const Ref<InputEvent>& event) override;
 
-		virtual void replyFromServer(TheWorld_ClientServer::ClientServerExecution& reply);
+		virtual void replyFromServer(TheWorld_ClientServer::ClientServerExecution& reply) override;
 
 		//
 		// Test
@@ -847,7 +847,7 @@ namespace godot
 		void setMinHeight(float minHeight);
 		void setMaxHeight(float maxHeight);
 		void resetSelectedTerrainType(void);
-		void setSelectedTerrainType(enum class TheWorld_Utils::TerrainEdit::TerrainType terrainType);
+		void setSelectedTerrainType(enum TheWorld_Utils::TerrainEdit::TerrainType terrainType);
 		void setElapsed(size_t elapsed, bool onGoing);
 		//size_t elapsed(void);
 		void setCounter(size_t curr, size_t all);
@@ -1080,7 +1080,7 @@ namespace godot
 		void worldQuadrantSelected(const TheWorld_Utils::QuadrantPos& pos);
 		void worldQuadrantDeselected(const TheWorld_Utils::QuadrantPos& pos);
 
-		void addQuadrantOverlayAction(TheWorld_Utils::QuadrantPos pos, enum class Overlay::QuadrantOverlayAction quadrantOverlayAction)
+		void addQuadrantOverlayAction(TheWorld_Utils::QuadrantPos pos, enum Overlay::QuadrantOverlayAction quadrantOverlayAction)
 		{
 			if (m_overlay != nullptr)
 				m_overlay->addQuadrantOverlayAction(pos, quadrantOverlayAction);

@@ -107,7 +107,7 @@ namespace godot
 			}
 			~UpdatingInfo(void) {}
 
-			void status(enum class UpdateStatus status)
+			void status(enum UpdateStatus status)
 			{
 				if (m_status != status)
 				{
@@ -115,7 +115,7 @@ namespace godot
 					m_lastStatusChangeTime = TIME()->get_ticks_msec();
 				}
 			}
-			enum class UpdateStatus status(void) const
+			enum UpdateStatus status(void) const
 			{
 				return m_status;
 			}
@@ -126,7 +126,7 @@ namespace godot
 			}
 
 		private:
-			enum class UpdateStatus m_status = UpdateStatus::UpdateNeeded;
+			enum UpdateStatus m_status = UpdateStatus::UpdateNeeded;
 			uint64_t m_lastStatusChangeTime = 0;
 		};
 
@@ -402,7 +402,7 @@ namespace godot
 			}
 			//void render(void);
 			void setVisible(bool b);
-			enum class QuadTree::QuadrantDepth quadrantDepth(void) const
+			enum QuadTree::QuadrantDepth quadrantDepth(void) const
 			{
 				return m_quadrantDepth;
 			}
@@ -410,7 +410,7 @@ namespace godot
 			{
 				return m_numQuadrantsFromCameraQuadrant;
 			}
-			void quadrantDepth(enum class QuadTree::QuadrantDepth quadrantDepth, int numQuadrantsFromCameraQuadrant);
+			void quadrantDepth(enum QuadTree::QuadrantDepth quadrantDepth, int numQuadrantsFromCameraQuadrant);
 			bool isQuadrantReady(void) const
 			{
 				return m_quadrantReady;
@@ -515,7 +515,7 @@ namespace godot
 			std::string m_name;
 
 			bool m_quadrantActuallyInWorld = false;
-			enum class QuadTree::QuadrantDepth m_quadrantDepth = QuadTree::QuadrantDepth::NotSet;
+			enum QuadTree::QuadrantDepth m_quadrantDepth = QuadTree::QuadrantDepth::NotSet;
 			int m_numQuadrantsFromCameraQuadrant = -1;
 			bool m_quadrantReady = false;
 
@@ -639,7 +639,7 @@ namespace godot
 			MapTextureRect(GDN_TheWorld_Map* map, TheWorld_Utils::MapTextureRectPos& mapTextureRectPos);
 			~MapTextureRect(void);
 
-			static godot::Color colorFromStatus(enum class Status status, bool& highlighted);
+			static godot::Color colorFromStatus(enum Status status, bool& highlighted);
 
 			void init(GDN_TheWorld_Map* map = nullptr);
 			void detachTextureResource(TheWorld_Utils::QuadrantPos& quadrantPos);
@@ -826,7 +826,7 @@ namespace godot
 			{
 				return m_status == Status::Uploaded;
 			}
-			void setStatus(enum class Status status)
+			void setStatus(enum Status status)
 			{
 				if (m_status != status)
 				{
@@ -837,7 +837,7 @@ namespace godot
 			}
 
 		private:
-			enum class Status m_status = Status::NotSet;
+			enum Status m_status = Status::NotSet;
 			TheWorld_Viewer_Utils::MsTimePoint m_lastStatusChange;
 			GDN_TheWorld_Map* m_map;
 			TheWorld_Utils::MapTextureRectPos m_mapTextureRectPos;
@@ -877,9 +877,9 @@ namespace godot
 			return m_mapGridOn;
 		}
 		void mapGridOn(bool b);
-		void replyFromServer(TheWorld_ClientServer::ClientServerExecution& reply);
-		virtual void threadInit(void) {}
-		virtual void threadDeinit(void) {}
+		void replyFromServer(TheWorld_ClientServer::ClientServerExecution& reply) override;
+		virtual void threadInit(void) override {}
+		virtual void threadDeinit(void) override {}
 		GDN_TheWorld_MapViewer* getMapViewer(void) const
 		{
 			return m_mapViewer;
@@ -1180,7 +1180,7 @@ namespace godot
 		//const int32_t c_initializedForNormals = 1;
 		//const int32_t c_initializedForSplatmap = 2;
 		//const int32_t c_initializedForGlobalmap = 3;
-		enum class MapType m_initialized = MapType::uninitialized;
+		enum MapType m_initialized = MapType::uninitialized;
 
 		bool m_startProcessingRequired = false;
 		bool m_deinitRequired = false;
@@ -1256,7 +1256,7 @@ namespace godot
 				, MOUSE_DOUBLE_BUTTON_RIGHT = 3
 			};
 
-			TrackedInputEvent(GDN_TheWorld_Viewer* viewer, enum class TrackedInputEventType type = TrackedInputEventType::NOT_SET, int32_t delayToBeAvailable = -1)
+			TrackedInputEvent(GDN_TheWorld_Viewer* viewer, enum TrackedInputEventType type = TrackedInputEventType::NOT_SET, int32_t delayToBeAvailable = -1)
 			{
 				m_type = type;
 				m_time = std::chrono::system_clock::time_point();
@@ -1290,7 +1290,7 @@ namespace godot
 				m_viewer = event.m_viewer;
 				m_mousePosInViewport = event.m_mousePosInViewport;
 			}
-			enum class TrackedInputEventType type(void) const
+			enum TrackedInputEventType type(void) const
 			{
 				return m_type;
 			}
@@ -1329,7 +1329,7 @@ namespace godot
 			}
 
 		private:
-			enum class TrackedInputEventType m_type = TrackedInputEventType::NOT_SET;
+			enum TrackedInputEventType m_type = TrackedInputEventType::NOT_SET;
 			std::chrono::system_clock::time_point m_time;
 			int32_t m_delayToBeAvailable = 300;	// default value in ms
 			GDN_TheWorld_Viewer* m_viewer = nullptr;
@@ -1535,7 +1535,7 @@ namespace godot
 			static const int maxProcessStepIdx = int(ProcessStepIdx::process_materialParams);
 			static const size_t numProcessStepIndices = maxProcessStepIdx + 1;
 
-			ProcessStep(enum class ProcessStepIdx idx)
+			ProcessStep(enum ProcessStepIdx idx)
 			{
 				m_idx = idx;
 			}
@@ -1576,7 +1576,7 @@ namespace godot
 				else
 					return false;
 			}
-			static std::string idxToString(enum class ProcessStepIdx idx)
+			static std::string idxToString(enum ProcessStepIdx idx)
 			{
 				switch (idx)
 				{
@@ -1684,7 +1684,7 @@ namespace godot
 				size_t averageElapsedFromProcessStart = getAverageElapsedFromProcessStart(num);
 				return name() + " - Avg execution (num " + std::to_string(num) + ") = " + TheWorld_Utils::quickAddThousandSeparators(std::to_string(averageElapsedFromProcessStart / 1000)) + " mcs" + (m_numInCurrentExecution > 0 ? std::string(" - Last execution ") + "(" + std::to_string(m_numInCurrentExecution) + " times)" + " = " + TheWorld_Utils::quickAddThousandSeparators(std::to_string(m_currentElapsedFromProcessStart / 1000)) + " mcs" : "");
 			}
-			enum class ProcessStepIdx getIdx(void) const
+			enum ProcessStepIdx getIdx(void) const
 			{
 				return m_idx;
 			}
@@ -1735,7 +1735,7 @@ namespace godot
 			}
 
 		private:
-			enum class ProcessStepIdx m_idx = ProcessStepIdx::not_set;
+			enum ProcessStepIdx m_idx = ProcessStepIdx::not_set;
 			
 			size_t m_numInCurrentExecution = 0;
 			size_t m_currentElapsedFromProcessStart = 0;
@@ -1782,7 +1782,7 @@ namespace godot
 
 			void finalizeCurrentExecution(void);
 
-			size_t addElapsedFromProcessStart(enum class ProcessStep::ProcessStepIdx idx)
+			size_t addElapsedFromProcessStart(enum ProcessStep::ProcessStepIdx idx)
 			{
 				size_t elapsed = (size_t)m_processClock.partialDuration().count();
 				size_t deltaFromPreviousStep = elapsed;
@@ -1819,7 +1819,7 @@ namespace godot
 			std::vector<ProcessStep> m_steps;
 			std::list<ProcessStep::ProcessStepIdx> m_stepsOrder;
 			TimerNans m_processClock;
-			enum class ProcessStep::ProcessStepIdx m_lastStepIdx = ProcessStep::ProcessStepIdx::not_set;
+			enum ProcessStep::ProcessStepIdx m_lastStepIdx = ProcessStep::ProcessStepIdx::not_set;
 			size_t m_lastStepElapsedFromProcessStart = 0;
 		};
 
@@ -1850,10 +1850,10 @@ namespace godot
 		virtual void createHud(void);
 		virtual void setPosHud(godot::Size2& windowSize);
 
-		virtual void threadInit(void) {}
-		virtual void threadDeinit(void) {}
+		virtual void threadInit(void) override {}
+		virtual void threadDeinit(void) override {}
 
-		void replyFromServer(TheWorld_ClientServer::ClientServerExecution& reply);
+		void replyFromServer(TheWorld_ClientServer::ClientServerExecution& reply) override;
 
 		//void setDesideredLookDev(enum class ShaderTerrainData::LookDev desideredLookDev)
 		//{
@@ -1987,7 +1987,7 @@ namespace godot
 		}
 		void setInfoPanelVisible(bool b);
 		void toggleDebugVisibility(void);
-		enum class GDN_TheWorld_Globals::ChunkDebugMode getChunkDebugMode(void) const;
+		enum GDN_TheWorld_Globals::ChunkDebugMode getChunkDebugMode(void) const;
 		void rotateChunkDebugMode(void);
 		void toggleWireframe(void) const;
 		void rotateDrawingMode(void);
@@ -2189,8 +2189,8 @@ namespace godot
 		size_t getExtraQuadsMapSize(void);
 		void getAllQuadrantPos(std::vector<TheWorld_Utils::QuadrantPos>& allQuandrantPos, bool withExtraQuads = false);
 		QuadTree* getQuadTree(TheWorld_Utils::QuadrantPos pos, bool excludeToErase = true, bool lockQuadrant = false, bool extraQuadAllowed = false);
-		Chunk* getActiveChunkAt(TheWorld_Utils::QuadrantPos& pos, Chunk::ChunkPos chunkPos, enum class Chunk::DirectionSlot dir, Chunk::LookForChunk filter, enum class QuadType type);
-		Chunk* getActiveChunkAt(Chunk* chunk, enum class Chunk::DirectionSlot dir, Chunk::LookForChunk filter, enum class QuadType type);
+		Chunk* getActiveChunkAt(TheWorld_Utils::QuadrantPos& pos, Chunk::ChunkPos chunkPos, enum Chunk::DirectionSlot dir, Chunk::LookForChunk filter, enum QuadType type);
+		Chunk* getActiveChunkAt(Chunk* chunk, enum Chunk::DirectionSlot dir, Chunk::LookForChunk filter, enum QuadType type);
 		bool terrainShiftPermitted(void);
 		godot::Vector3 getMouseHitGlobalPos(void) const
 		{
@@ -2322,7 +2322,6 @@ namespace godot
 		std::string to_string(godot::String s)
 		{
 			//godot::PackedByteArray byteStream = s.to_utf8_buffer();
-			const char* str = s.utf8().get_data();
 			std::string ret = s.utf8().get_data();
 			//char* str = s.alloc_c_string();
 			//std::string ret = str;
@@ -2547,7 +2546,7 @@ namespace godot
 			m_elapsedSetLowResCollisionData += elapsedSetLowResCollisionData;
 		}
 
-		size_t addProcessStep(enum class ProcessStep::ProcessStepIdx idx)
+		size_t addProcessStep(enum ProcessStep::ProcessStepIdx idx)
 		{
 			return m_processSteps.addElapsedFromProcessStart(idx);
 		}
@@ -2559,7 +2558,7 @@ namespace godot
 		{
 			m_lastProcessedWorldCameraPosForChunks = godot::Vector3();
 		}
-		bool processCanBeInterrupted(enum class ProcessStep::ProcessStepIdx idx)
+		bool processCanBeInterrupted(enum ProcessStep::ProcessStepIdx idx)
 		{
 			size_t elapsed = addProcessStep(idx);
 			if (m_processCanBeInterrupted)
@@ -3036,9 +3035,9 @@ namespace godot
 		void process_trackMouse(godot::Camera3D* activeWorldCamera);
 		void process_castRayFromCamera(godot::Camera3D* activeWorldCamera);
 		void process_updateLodInQuads(godot::Vector3& cameraPosInMap);
-		void process_updateLodInQuads(godot::Vector3& cameraPosInMap, enum class QuadType type);
+		void process_updateLodInQuads(godot::Vector3& cameraPosInMap, enum QuadType type);
 		void process_updateMeshForUpdatedChunks(void);
-		void process_updateMeshForUpdatedChunks(enum class QuadType type);
+		void process_updateMeshForUpdatedChunks(enum QuadType type);
 		//void process_lookDev(void);
 		void process_materialParams(godot::Vector3& worldCameraWorldPos, bool processCameraPosForQuadrants, bool processCameraPosForChunks);
 		void process_neighbourQuadrantData(QuadTree* quadTree);
@@ -3229,14 +3228,14 @@ namespace godot
 				, East = 3
 			};
 		public:
-			DebugRayToUpdateGridDimensionDrawer(GDN_TheWorld_Viewer* _viewer, godot::Camera3D* _camera, enum class Side _side, float _angle, godot::Vector3 _rayStart, godot::Vector3 _rayEnd, bool _hit, godot::Vector3 _hitPosition, bool _maxDistanceFromCameraForSide = false);
+			DebugRayToUpdateGridDimensionDrawer(GDN_TheWorld_Viewer* _viewer, godot::Camera3D* _camera, enum Side _side, float _angle, godot::Vector3 _rayStart, godot::Vector3 _rayEnd, bool _hit, godot::Vector3 _hitPosition, bool _maxDistanceFromCameraForSide = false);
 			~DebugRayToUpdateGridDimensionDrawer(void);
 			void setup(godot::Vector3 _rayStart, godot::Vector3 _rayEnd, bool _hit, godot::Vector3 _hitPosition, bool _maxDistanceFromCameraForSide = false);
-			static std::string sideToString(enum class Side side);
+			static std::string sideToString(enum Side side);
 		public:
 			GDN_TheWorld_Viewer* viewer = nullptr;
 			godot::Camera3D* camera = nullptr;
-			enum class Side side = Side::NotSet;
+			enum Side side = Side::NotSet;
 			float angle = 0;
 			godot::Vector3 rayStart;
 			godot::Vector3 rayEnd;
@@ -3248,7 +3247,7 @@ namespace godot
 			int32_t label = -1;
 			bool maxDistanceFromCameraForSide = false;
 		};
-		std::map<enum class DebugRayToUpdateGridDimensionDrawer::Side, std::map<float, std::unique_ptr<DebugRayToUpdateGridDimensionDrawer>>> m_debugRayToUpdateGridDimension;
+		std::map<enum DebugRayToUpdateGridDimensionDrawer::Side, std::map<float, std::unique_ptr<DebugRayToUpdateGridDimensionDrawer>>> m_debugRayToUpdateGridDimension;
 		int32_t m_normalLineIdx = -1;
 		int32_t m_normalSphereIdx = -1;
 		int32_t m_labelPositionXIdx = -1;
@@ -3275,8 +3274,8 @@ namespace godot
 		bool m_debugContentVisibility;
 		bool m_updateTerrainVisibilityRequired;
 		
-		enum class GDN_TheWorld_Globals::ChunkDebugMode m_currentChunkDebugMode;
-		enum class GDN_TheWorld_Globals::ChunkDebugMode m_requiredChunkDebugMode;
+		enum GDN_TheWorld_Globals::ChunkDebugMode m_currentChunkDebugMode;
+		enum GDN_TheWorld_Globals::ChunkDebugMode m_requiredChunkDebugMode;
 		bool m_updateDebugModeRequired;
 		
 		Viewport::DebugDraw m_debugDraw;

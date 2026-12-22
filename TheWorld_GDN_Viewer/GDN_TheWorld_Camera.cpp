@@ -615,10 +615,12 @@ void GDN_TheWorld_Camera::_notification(int p_what)
 		{
 			GDN_TheWorld_Globals* globals = Globals();
 			if (globals != nullptr)
+			{
 				if (m_quitting)
 					globals->debugPrint("GDN_TheWorld_Camera::_notification (NOTIFICATION_PREDELETE) - Destroy Camera", false);
 				else
 					globals->debugPrint("GDN_TheWorld_Camera::_notification (NOTIFICATION_PREDELETE) - Destroy Camera");
+			}
 		}
 	}
 	break;

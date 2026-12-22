@@ -15,7 +15,8 @@
 #include <godot_cpp/classes/color_rect.hpp>
 #include <godot_cpp/classes/viewport_texture.hpp>
 #include <godot_cpp/classes/mesh.hpp>
-#include <godot_cpp/classes/importer_mesh.hpp>#pragma warning(pop)
+#include <godot_cpp/classes/importer_mesh.hpp>
+#pragma warning(pop)
 
 using namespace godot;
 
@@ -282,9 +283,12 @@ void GDN_TheWorld_Gizmo3d::_process(double _delta)
 
 	if (!is_visible())
 	{
-		m_xAxisLabel2d->set_visible(false);
-		m_yAxisLabel2d->set_visible(false);
-		m_zAxisLabel2d->set_visible(false);
+		if (m_xAxisLabel2d != nullptr)
+			m_xAxisLabel2d->set_visible(false);
+		if (m_yAxisLabel2d != nullptr)
+			m_yAxisLabel2d->set_visible(false);
+		if (m_zAxisLabel2d != nullptr)
+			m_zAxisLabel2d->set_visible(false);
 	}
 }
 
@@ -632,10 +636,10 @@ void GDN_TheWorld_Drawer::drawSphere(godot::Vector3 center, float radius, godot:
 	for (int axis = 0; axis < primaryAxis.size(); axis++)
 	{
 		// ad an extra step to close the gap on the final disc of each rotation
-		for (float i = 0; i <= numSteps; i++)
+		for (int i = 0; i <= numSteps; i++)
 		{
 			Vector3 vert = (primaryAxis[axis] * radius);
-			vert = vert.rotated(rotationAxis[axis], stepSize * i);
+			vert = vert.rotated(rotationAxis[axis], stepSize * float(i));
 			vert += center;
 			m_mesh->surface_add_vertex(vert);
 		}
@@ -646,7 +650,7 @@ void GDN_TheWorld_Drawer::drawSphere(godot::Vector3 center, float radius, godot:
 	m_mesh->surface_end();
 }
 
-int32_t GDN_TheWorld_Drawer::addLine(godot::Vector3 start, godot::Vector3 end, std::string labelText, bool label3d, bool label2d, enum class Drawing::LabelPos labelPos, float label3dOffset, godot::Vector2i label2dOffset, godot::Color c)
+int32_t GDN_TheWorld_Drawer::addLine(godot::Vector3 start, godot::Vector3 end, std::string labelText, bool label3d, bool label2d, enum Drawing::LabelPos labelPos, float label3dOffset, godot::Vector2i label2dOffset, godot::Color c)
 {
 	int32_t idx = m_firstAvailableIdx++;
 	m_drawings[idx] = std::make_unique<Drawing>();
@@ -669,7 +673,7 @@ int32_t GDN_TheWorld_Drawer::addLine(godot::Vector3 start, godot::Vector3 end, s
 	return idx;
 }
 
-void GDN_TheWorld_Drawer::updateLine(int32_t idx, godot::Vector3 start, godot::Vector3 end, std::string labelText, enum class Drawing::LabelPos labelPos, float label3dOffset, godot::Vector2i label2dOffset, godot::Color c)
+void GDN_TheWorld_Drawer::updateLine(int32_t idx, godot::Vector3 start, godot::Vector3 end, std::string labelText, enum Drawing::LabelPos labelPos, float label3dOffset, godot::Vector2i label2dOffset, godot::Color c)
 {
 	if (!m_drawings.contains(idx))
 		return;

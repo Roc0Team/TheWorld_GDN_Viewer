@@ -125,7 +125,7 @@ namespace godot
 				, end = 2
 			};
 
-			enum class DrawingType drawingType = DrawingType::not_set;
+			enum DrawingType drawingType = DrawingType::not_set;
 			godot::Vector3 start;
 			godot::Vector3 end;
 			float radius = -1;
@@ -136,7 +136,7 @@ namespace godot
 			float label3dOffset = -1;
 			godot::Label* label2d = nullptr;
 			godot::Vector2i label2dOffset;
-			enum class LabelPos labelPos = LabelPos::not_set;
+			enum LabelPos labelPos = LabelPos::not_set;
 			std::string labelText;
 		};
 
@@ -149,8 +149,8 @@ namespace godot
 		virtual void _ready(void) override;
 		virtual void _process(double _delta) override;
 
-		int32_t addLine(godot::Vector3 start, godot::Vector3 end, std::string labelText = "@", bool label3d = true, bool label2d = false, enum class Drawing::LabelPos labelPos = Drawing::LabelPos::not_set, float label3dOffset = -1, godot::Vector2i label2dOffset = godot::Vector2i(0, 0), godot::Color c = godot::Color(0.0f, 0.0f, 0.0f, 0.0f));
-		void updateLine(int32_t idx, godot::Vector3 start, godot::Vector3 end, std::string labelText = "@", enum class Drawing::LabelPos labelPos = Drawing::LabelPos::not_set, float label3dOffset = -1, godot::Vector2i label2dOffset = godot::Vector2i(0, 0), godot::Color c = godot::Color(0.0f, 0.0f, 0.0f, 0.0f));
+		int32_t addLine(godot::Vector3 start, godot::Vector3 end, std::string labelText = "@", bool label3d = true, bool label2d = false, enum Drawing::LabelPos labelPos = Drawing::LabelPos::not_set, float label3dOffset = -1, godot::Vector2i label2dOffset = godot::Vector2i(0, 0), godot::Color c = godot::Color(0.0f, 0.0f, 0.0f, 0.0f));
+		void updateLine(int32_t idx, godot::Vector3 start, godot::Vector3 end, std::string labelText = "@", enum Drawing::LabelPos labelPos = Drawing::LabelPos::not_set, float label3dOffset = -1, godot::Vector2i label2dOffset = godot::Vector2i(0, 0), godot::Color c = godot::Color(0.0f, 0.0f, 0.0f, 0.0f));
 		
 		int32_t addSphere(godot::Vector3 center, float radius = -1, godot::Color c = godot::Color(0.0f, 0.0f, 0.0f, 0.0f));
 		void updateSphere(int32_t idx, godot::Vector3 center, float radius = -1, godot::Color c = godot::Color(0.0f, 0.0f, 0.0f, 0.0f));

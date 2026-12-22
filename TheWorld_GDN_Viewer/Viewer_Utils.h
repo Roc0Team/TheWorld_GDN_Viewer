@@ -13,6 +13,7 @@
 
 #include "framework.h"
 #include <cfloat>
+#include <cmath>
 #include <assert.h>
 #include <string>
 #include <chrono>
@@ -197,7 +198,7 @@ namespace TheWorld_Viewer_Utils
 
 		static bool isEqualWithLimitedPrecision(float num1, float num2, int precision)
 		{
-			float diff = abs(num1 - num2);
+			float diff = std::abs(num1 - num2);
 
 			float value = 0.0F;
 			if (precision == 7)

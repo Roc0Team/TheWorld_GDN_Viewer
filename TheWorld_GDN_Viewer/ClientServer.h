@@ -298,7 +298,7 @@ namespace TheWorld_ClientServer
 		{
 			return m_serverExecutionStatus == ExecutionStatus::Completed;
 		}
-		void serverExecutionStatus(enum class ExecutionStatus status)
+		void serverExecutionStatus(enum ExecutionStatus status)
 		{
 			m_serverExecutionStatus = status;
 		}
@@ -314,7 +314,7 @@ namespace TheWorld_ClientServer
 		{
 			return m_clientExecutionStatus == ExecutionStatus::Completed;
 		}
-		void clientExecutionStatus(enum class ExecutionStatus status)
+		void clientExecutionStatus(enum ExecutionStatus status)
 		{
 			m_clientExecutionStatus = status;
 		}
@@ -331,8 +331,8 @@ namespace TheWorld_ClientServer
 	private:
 		bool m_replied;
 		bool m_error;
-		enum class ExecutionStatus m_serverExecutionStatus;
-		enum class ExecutionStatus m_clientExecutionStatus;
+		enum ExecutionStatus m_serverExecutionStatus;
+		enum ExecutionStatus m_clientExecutionStatus;
 		int m_errorCode;
 		std::string m_errorMessage;
 		std::string m_method;

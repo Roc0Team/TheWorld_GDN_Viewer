@@ -71,10 +71,10 @@ namespace godot
 		positions.resize(numVertices);
 		colors.resize(numVertices);
 		int pos = 0;
-		for (float z = 0; z < numVerticesPerChuckSide + 1; z++)
-			for (float x = 0; x < numVerticesPerChuckSide + 1; x++)
+		for (int z = 0; z < numVerticesPerChuckSide + 1; z++)
+			for (int x = 0; x < numVerticesPerChuckSide + 1; x++)
 			{
-				Vector3 v(x * strideInWUs, 0, z * strideInWUs);
+				Vector3 v(float(x) * strideInWUs, 0.0f, float(z) * strideInWUs);
 				positions.set(pos, v);
 				colors.set(pos, initialVertexColor);
 				pos++;

@@ -85,12 +85,16 @@ constexpr auto THEWORLD_MAP_CAMERA_NODE_NAME =					"GDN_TW_MapCamera";
 
 //constexpr auto THEWORLD_MEMORY_OPTIMIZATION = false;
 
+namespace TheWorld_MapManager
+{
+	class MapManager;
+}
+
 namespace godot
 {
 	class GridVertex;
 	class GDN_TheWorld_Globals;
 	class GDN_TheWorld_Viewer;
-	class TheWorld_MapManager::MapManager;
 
 	enum class TheWorldStatus
 	{
@@ -252,7 +256,7 @@ namespace godot
 
 		virtual void replyFromServer(TheWorld_ClientServer::ClientServerExecution& reply) override;
 		
-		enum class TheWorldStatus status(void) const
+		enum TheWorldStatus status(void) const
 		{
 			return m_status;
 		}
@@ -292,17 +296,17 @@ namespace godot
 		{
 			return status() == TheWorldStatus::worldUnDeployInProgress;
 		}
-		void setStatus(enum class TheWorldStatus status);
+		void setStatus(enum TheWorldStatus status);
 		int get_status(void) const
 		{
 			return (int)status();
 		}
 		void set_status(int status)
 		{
-			setStatus((enum class TheWorldStatus)status);
+			setStatus((enum TheWorldStatus)status);
 		}
 
-		std::string statusStr(enum class TheWorldStatus status)
+		std::string statusStr(enum TheWorldStatus status)
 		{
 			std::string s = "NotDefined";
 			switch (status)
@@ -486,7 +490,9 @@ namespace godot
 		int numVerticesPerChuckSide(void) const
 		{
 			if (m_numVerticesPerChuckSide == 0)
+			{
 				PLOG_DEBUG << "Ahi ahi m_numVerticesPerChuckSide == 0";
+			}
 			return m_numVerticesPerChuckSide; /* m_numVerticesPerChuckSide ==> 32 con THEWORLD_VIEWER_CHUNK_SIZE_SHIFT = 5, 16 con THEWORLD_VIEWER_CHUNK_SIZE_SHIFT = 4, 8 con THEWORLD_VIEWER_CHUNK_SIZE_SHIFT = 3 */
 		}	// Chunk num vertices -1
 		
@@ -528,7 +534,10 @@ namespace godot
 			assert(!(lod < 0 || lod > lodMaxDepth()));
 			if (lod < 0 || lod > lodMaxDepth())
 				return -1;
-			return (heightmapResolution() / numVerticesPerChuckSide()) >> lod;
+			int numVertices = numVerticesPerChuckSide();
+			if (numVertices <= 0)
+				return 0;
+			return (heightmapResolution() / numVertices) >> lod;
 		}
 		
 		// The number of World Grid vertices (-1) or heightmap vertices (-1) which separate the vertices of the mesh at the specified lod value
@@ -922,7 +931,7 @@ namespace godot
 		godot::Node3D* m_pWorldMainNode = nullptr;
 		bool m_quitting;
 		bool m_ready;
-		enum class TheWorldStatus m_status;
+		enum TheWorldStatus m_status;
 		TimerMs m_statusChangeClock;
 		//bool m_isDebugEnabled = DEFAULT_DEBUG_ENABLED;
 		plog::Severity m_debugLogSeveverity = PLOG_DEFAULT_LEVEL;

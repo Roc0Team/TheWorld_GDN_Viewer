@@ -573,7 +573,7 @@ namespace godot
 		ADD_SIGNAL(MethodInfo("tw_status_changed", PropertyInfo(Variant::INT, "old_value"), PropertyInfo(Variant::INT, "new_value")));
 	}
 
-	void GDN_TheWorld_Globals::setStatus(enum class TheWorldStatus status)
+	void GDN_TheWorld_Globals::setStatus(enum TheWorldStatus status)
 	{
 		bool statusChanged = false;
 		if (m_status != status)
@@ -1043,7 +1043,10 @@ namespace godot
 		m_client = new GDN_TheWorld_Globals_Client(this, m_debugLogSeveverity);
 		int rc = m_client->connect();
 		if (rc != THEWORLD_CLIENTSERVER_RC_OK)
-			throw(GDN_TheWorld_Exception(__FUNCTION__, "Connect to server failed with code " + rc));
+		{
+			std::string msg = std::string("Connect to server failed with code ") + std::to_string(rc);
+			throw(GDN_TheWorld_Exception(__FUNCTION__, msg.c_str()));
+		}
 
 		setStatus(TheWorldStatus::connectedToServer);
 

@@ -56,7 +56,7 @@ void Chunk::TerrainHeightsChangedChunkAction::postExec(QuadTree* quadTree)
 	quadTree->updateForAllChunksForced(QuadType::Sea, true);
 }
 
-enum class QuadType Chunk::getQuadType(enum class ChunkType type)
+enum QuadType Chunk::getQuadType(enum ChunkType type)
 {
 	switch (type)
 	{
@@ -69,12 +69,12 @@ enum class QuadType Chunk::getQuadType(enum class ChunkType type)
 	}
 }
 
-enum class QuadType Chunk::getOwnQuadType(void) const
+enum QuadType Chunk::getOwnQuadType(void) const
 {
 	return getQuadType(m_chunkType);
 }
 
-Chunk::Chunk(enum class ChunkType type, int slotPosX, int slotPosZ, int lod, GDN_TheWorld_Viewer* viewer, QuadTree* quadTree, godot::Ref<godot::Material>& mat /*, godot::Ref<godot::Material>& seaMat*/)
+Chunk::Chunk(enum ChunkType type, int slotPosX, int slotPosZ, int lod, GDN_TheWorld_Viewer* viewer, QuadTree* quadTree, godot::Ref<godot::Material>& mat /*, godot::Ref<godot::Material>& seaMat*/)
 {
 	m_chunkType = type;
 	m_distanceFromCamera = 0;
@@ -145,7 +145,7 @@ void Chunk::initVisual(godot::Ref<godot::Material>& mat)
 	if (mat != nullptr)
 		vs->instance_geometry_set_material_override(m_meshInstanceRID, mat->get_rid());
 
-	enterWorld();
+	Chunk::enterWorld();
 
 	vs->instance_set_visible(m_meshInstanceRID, isVisible());
 
@@ -221,10 +221,10 @@ void Chunk::deinit(void)
 {
 	if (m_meshInstanceRID != godot::RID())
 	{
-		exitWorld(); 
+		Chunk::exitWorld(); 
 		
 		godot::Ref<godot::Material> nullMaterial;
-		setMaterial(nullMaterial);
+		Chunk::setMaterial(nullMaterial);
 		godot::RenderingServer::get_singleton()->free_rid(m_meshInstanceRID);
 		m_meshInstanceRID = godot::RID();
 	}
@@ -629,6 +629,9 @@ void Chunk::update(bool isVisible)
 		}
 	}
 	break;
+	case PosInQuad::NotSet:
+	case PosInQuad::Root:
+		break;
 	}
 
 	setMesh(m_viewer->getMeshCache()->getMesh(seams, m_lod));
@@ -728,7 +731,7 @@ Transform3D Chunk::getDebugGlobalTransformApplied(void)
 	return Transform3D();
 }
 
-void Chunk::setDebugMode(enum class GDN_TheWorld_Globals::ChunkDebugMode mode)
+void Chunk::setDebugMode(enum GDN_TheWorld_Globals::ChunkDebugMode mode)
 {
 	m_debugMode = mode;
 }
@@ -958,7 +961,7 @@ DebugTerrainChunk::DebugTerrainChunk(int slotPosX, int slotPosZ, int lod, GDN_Th
 	RenderingServer* vs = RenderingServer::get_singleton();
 	m_debugMeshInstanceRID = vs->instance_create();
 
-	enterWorld();
+	DebugTerrainChunk::enterWorld();
 
 	vs->instance_set_visible(m_debugMeshInstanceRID, isDebugContentVisible());
 
@@ -981,7 +984,7 @@ DebugTerrainChunk::~DebugTerrainChunk()
 {
 	if (m_debugMeshInstanceRID != godot::RID())
 	{
-		exitWorld();
+		DebugTerrainChunk::exitWorld();
 		
 		godot::RenderingServer::get_singleton()->free_rid(m_debugMeshInstanceRID);
 		m_debugMeshInstanceRID = godot::RID();
@@ -1117,7 +1120,7 @@ void DebugTerrainChunk::applyAABB(void)
 			godot::RenderingServer::get_singleton()->instance_set_custom_aabb(m_debugMeshInstanceRID, m_debugMeshAABB);
 }
 
-void DebugTerrainChunk::setDebugMesh(godot::Ref<godot::Mesh> mesh, enum class GDN_TheWorld_Globals::ChunkDebugMode debugModeApplied)
+void DebugTerrainChunk::setDebugMesh(godot::Ref<godot::Mesh> mesh, enum GDN_TheWorld_Globals::ChunkDebugMode debugModeApplied)
 {
 	//if (m_isCameraVerticalOnChunk)	// DEBUG
 	//	godot::RID();					// DEBUG
@@ -1172,7 +1175,7 @@ void DebugTerrainChunk::setCameraPosInMap(godot::Vector3 cameraPosInMap)
 	}
 }
 
-void DebugTerrainChunk::setDebugMode(enum class GDN_TheWorld_Globals::ChunkDebugMode mode)
+void DebugTerrainChunk::setDebugMode(enum GDN_TheWorld_Globals::ChunkDebugMode mode)
 {
 	TerrainChunk::setDebugMode(mode);
 }

@@ -308,7 +308,7 @@ void GDN_TheWorld_Map::MapTextureRect::init(GDN_TheWorld_Map* map)
 	}
 }
 
-godot::Color GDN_TheWorld_Map::MapTextureRect::colorFromStatus(enum class GDN_TheWorld_Map::MapTextureRect::Status status, bool& highlighted)
+godot::Color GDN_TheWorld_Map::MapTextureRect::colorFromStatus(enum GDN_TheWorld_Map::MapTextureRect::Status status, bool& highlighted)
 {
 	godot::Color c;
 	
@@ -914,7 +914,7 @@ void GDN_TheWorld_Map::MapTextureRect::MapQuadrantColorOverride::apply(GDN_TheWo
 	godot::Ref<godot::ShaderMaterial> mat = get_material();
 	if (mat != nullptr)
 	{
-		enum class QuadTree::QuadrantDepth quadrantDepth = mapQuadrantOverride->quadrantDepth();
+		enum QuadTree::QuadrantDepth quadrantDepth = mapQuadrantOverride->quadrantDepth();
 		int numQuadrantsFromCameraQuadrant = mapQuadrantOverride->numQuadrantsFromCameraQuadrant();
 		bool blendNeeded = mapQuadrantOverride->quadrantOverrideBlendNeeded();
 		if (quadrantDepth == QuadTree::QuadrantDepth::NotSet)
@@ -1128,7 +1128,7 @@ void GDN_TheWorld_Map::MapQuadrantOverride::setVisible(bool b)
 		colorOverride->set_visible(b);
 }
 
-void GDN_TheWorld_Map::MapQuadrantOverride::quadrantDepth(enum class QuadTree::QuadrantDepth quadrantDepth, int numQuadrantsFromCameraQuadrant)
+void GDN_TheWorld_Map::MapQuadrantOverride::quadrantDepth(enum QuadTree::QuadrantDepth quadrantDepth, int numQuadrantsFromCameraQuadrant)
 {
 	m_quadrantDepth = quadrantDepth;
 	m_numQuadrantsFromCameraQuadrant = numQuadrantsFromCameraQuadrant;
@@ -4698,7 +4698,7 @@ void GDN_TheWorld_Viewer::quadrantModderWorkDone(int32_t map_type, float x, floa
 	
 	bool save = false;
 
-	enum class GDN_TheWorld_MapModder::MapType mapType = (enum class GDN_TheWorld_MapModder::MapType)map_type;
+	enum GDN_TheWorld_MapModder::MapType mapType = (enum GDN_TheWorld_MapModder::MapType)map_type;
 	if (mapType == GDN_TheWorld_MapModder::MapType::initializedForGlobalmap)
 	{
 		TheWorld_Utils::MemoryBuffer* cookedGlobalmap = mapModder->getOutBuffer();
@@ -5763,7 +5763,7 @@ void GDN_TheWorld_Viewer::adjustEnvironment(void)
 
 void GDN_TheWorld_Viewer::preDeinit(void)
 {
-	enum class TheWorldStatus status = Globals()->status();
+	enum TheWorldStatus status = Globals()->status();
 	if ((int)status >= (int)TheWorldStatus::worldDeployInProgress)
 	{
 		while ((int)Globals()->status() >= (int)TheWorldStatus::worldDeployInProgress)
@@ -5962,7 +5962,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 			
 			TheWorld_Utils::GuardProfiler profiler(std::string("WorldDeploy 2 ") + __FUNCTION__, THEWORLD_CLIENTSERVER_METHOD_MAPM_GETQUADRANTBUFFER);
 
-			enum class TheWorldStatus status = Globals()->status();
+			enum TheWorldStatus status = Globals()->status();
 			if (status == TheWorldStatus::worldUnDeployInProgress || status < TheWorldStatus::worldDeployInProgress)
 			{
 				GDN_TheWorld_Globals* globals = Globals();
@@ -6593,7 +6593,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 				}
 			}
 
-			enum class TheWorldStatus status = globals->status();
+			enum TheWorldStatus status = globals->status();
 
 			while (globals->Client()->getNumCallbacksRunning() > 1)
 			{
@@ -7911,7 +7911,7 @@ void GDN_TheWorld_Viewer::rotateChunkDebugMode(void)
 	m_updateDebugModeRequired = true;
 }
 
-enum class GDN_TheWorld_Globals::ChunkDebugMode GDN_TheWorld_Viewer::getChunkDebugMode(void) const
+enum GDN_TheWorld_Globals::ChunkDebugMode GDN_TheWorld_Viewer::getChunkDebugMode(void) const
 {
 	return m_currentChunkDebugMode;
 }
@@ -8077,10 +8077,12 @@ void GDN_TheWorld_Viewer::_notification(int p_what)
 			{
 				GDN_TheWorld_Globals* globals = Globals();
 				if (globals != nullptr)
+				{
 					if (m_quitting)
 						globals->debugPrint("GDN_TheWorld_Viewer::_notification (NOTIFICATION_PREDELETE) - Destroy Viewer", false);
 					else
 						globals->debugPrint("GDN_TheWorld_Viewer::_notification (NOTIFICATION_PREDELETE) - Destroy Viewer");
+				}
 			}
 	
 			deinit();
@@ -8647,7 +8649,7 @@ bool GDN_TheWorld_Viewer::recalcGridOfQuadrantsInView(void)
 	}
 
 	vector<TheWorld_Utils::QuadrantPos> quadrantPosNeededInView;
-	vector<enum class QuadTree::QuadrantDepth> quadrantDepth;
+	vector<enum QuadTree::QuadrantDepth> quadrantDepth;
 	vector<size_t> numQuadrantsFromCameraQuadrant;
 
 	// Filling camera quadrant into quads vector: we will fill in all the quadrants of the current view starting from this
@@ -9316,6 +9318,7 @@ void GDN_TheWorld_Viewer::process_impl(double _delta, godot::Camera2D* activeMap
 	}
 	
 	if (globals->status() == TheWorldStatus::worldDeployInProgress && m_loadingWorldRefresh < 10)
+	{
 		if (m_num > 10)
 		{
 			m_refreshRequired = true;
@@ -9324,6 +9327,7 @@ void GDN_TheWorld_Viewer::process_impl(double _delta, godot::Camera2D* activeMap
 		}
 		else
 			m_num++;
+	}
 
 	GDN_TheWorld_Edit* editModeUIControl = EditModeUIControl();
 	if (editModeUIControl != nullptr && editModeUIControl->initialized())
@@ -9944,7 +9948,7 @@ void GDN_TheWorld_Viewer::process_eraseOutOfViewQuads(GDN_TheWorld_Edit* editMod
 	{
 		//pos.TRACK_QUADRANT_FOR_DEBUG("Erasing quadrant from extra quads map", "");
 
-		enum class QuadrantStatus status = QuadrantStatus::notSet;
+		enum QuadrantStatus status = QuadrantStatus::notSet;
 		IF_PLOG(plog::verbose)
 		{
 			if (m_extraQuadsMap.contains(pos))
@@ -10074,7 +10078,7 @@ void GDN_TheWorld_Viewer::process_mapModderAndUnlockInternalDataUntilCompletePro
 			if (quadTree->status() < QuadrantStatus::initialized)
 			{
 				_allQuadrantsInitialized = false;
-				enum class QuadTree::QuadrantDepth quadrantDepth = quadTree->quadrantDepth();
+				enum QuadTree::QuadrantDepth quadrantDepth = quadTree->quadrantDepth();
 				if (quadrantDepth != QuadTree::QuadrantDepth::Cache)
 					_allVisibleQuadrantsInitialized = false;
 			}
@@ -11952,7 +11956,7 @@ void GDN_TheWorld_Viewer::process_updateLodInQuads(Vector3& cameraPosInMap)
 	}
 }
 
-void GDN_TheWorld_Viewer::process_updateLodInQuads(Vector3& cameraPosInMap, enum class QuadType type)
+void GDN_TheWorld_Viewer::process_updateLodInQuads(Vector3& cameraPosInMap, enum QuadType type)
 {
 	// UPDATE QUADS - Stage 1
 	{
@@ -12057,7 +12061,7 @@ void GDN_TheWorld_Viewer::process_updateMeshForUpdatedChunks(void)
 	}
 }
 
-void GDN_TheWorld_Viewer::process_updateMeshForUpdatedChunks(enum class QuadType type)
+void GDN_TheWorld_Viewer::process_updateMeshForUpdatedChunks(enum QuadType type)
 {
 	TheWorld_Utils::GuardProfiler profiler(std::string("process_impl 1.10.1 ") + __FUNCTION__, "Update Chunks");
 
@@ -13578,7 +13582,7 @@ QuadTree* GDN_TheWorld_Viewer::getQuadTree(TheWorld_Utils::QuadrantPos pos, bool
 	return quadTree;
 }
 
-Chunk* GDN_TheWorld_Viewer::getActiveChunkAt(TheWorld_Utils::QuadrantPos& pos, Chunk::ChunkPos chunkPos, enum class Chunk::DirectionSlot dir, Chunk::LookForChunk filter, enum class QuadType type)
+Chunk* GDN_TheWorld_Viewer::getActiveChunkAt(TheWorld_Utils::QuadrantPos& pos, Chunk::ChunkPos chunkPos, enum Chunk::DirectionSlot dir, Chunk::LookForChunk filter, enum QuadType type)
 {
 	QuadTree* quadTree = getQuadTree(pos);
 	if (quadTree == nullptr)
@@ -13591,7 +13595,7 @@ Chunk* GDN_TheWorld_Viewer::getActiveChunkAt(TheWorld_Utils::QuadrantPos& pos, C
 	return getActiveChunkAt(chunk, dir, filter, type);
 }
 
-Chunk* GDN_TheWorld_Viewer::getActiveChunkAt(Chunk* chunk, enum class Chunk::DirectionSlot dir, Chunk::LookForChunk filter, enum class QuadType type)
+Chunk* GDN_TheWorld_Viewer::getActiveChunkAt(Chunk* chunk, enum Chunk::DirectionSlot dir, Chunk::LookForChunk filter, enum QuadType type)
 {
 	// A T T E N Z I O N E : DA TESTARE
 	
@@ -14026,6 +14030,8 @@ Chunk* GDN_TheWorld_Viewer::getActiveChunkAt(Chunk* chunk, enum class Chunk::Dir
 		}
 	}
 	break;
+	default:
+		break;
 	}
 
 	return retChunk;
@@ -14473,7 +14479,7 @@ void GDN_TheWorld_Viewer::deployWorld(float cameraX, float cameraY, float camera
 
 	PLOG_DEBUG << "Deploy world - Camera world pos=" << cameraX << "," << cameraY << "," << cameraZ << " - Yaw: " << cameraYaw <<", Pitch: " << cameraPitch << ", Roll: " << cameraRoll;
 
-	enum class TheWorldStatus status = Globals()->status();
+	enum TheWorldStatus status = Globals()->status();
 	if (status < TheWorldStatus::sessionInitialized)
 		tw_debug_break();
 
@@ -14538,7 +14544,7 @@ void GDN_TheWorld_Viewer::undeployWorld(void)
 
 	m_stopDeploy = true;
 	
-	enum class TheWorldStatus status = Globals()->status();
+	enum TheWorldStatus status = Globals()->status();
 
 	if ((int)status <= (int)TheWorldStatus::worldDeployInProgress)
 		return;
@@ -15598,7 +15604,7 @@ void GDN_TheWorld_Viewer::dump()
 		class SortedByTotDiffFromPreviousStep
 		{
 		public:
-			SortedByTotDiffFromPreviousStep(enum class ProcessStep::ProcessStepIdx idx, size_t totDiffFromPreviousStep)
+			SortedByTotDiffFromPreviousStep(enum ProcessStep::ProcessStepIdx idx, size_t totDiffFromPreviousStep)
 			{
 				m_idx = idx;
 				m_totDiffFromPreviousStep = totDiffFromPreviousStep;
@@ -15607,12 +15613,12 @@ void GDN_TheWorld_Viewer::dump()
 			{
 				return m_totDiffFromPreviousStep > processStep.m_totDiffFromPreviousStep;
 			}
-			enum class ProcessStep::ProcessStepIdx getIdx(void) const
+			enum ProcessStep::ProcessStepIdx getIdx(void) const
 			{
 				return m_idx;
 			}
 		private:
-			enum class ProcessStep::ProcessStepIdx m_idx = ProcessStep::ProcessStepIdx::not_set;
+			enum ProcessStep::ProcessStepIdx m_idx = ProcessStep::ProcessStepIdx::not_set;
 			size_t m_totDiffFromPreviousStep = 0;
 		};
 
@@ -16216,7 +16222,7 @@ void GDN_TheWorld_Viewer::clearTestQuadrantData(void)
 	m_testQuadrantColormapImage.unref();
 }
 
-GDN_TheWorld_Viewer::DebugRayToUpdateGridDimensionDrawer::DebugRayToUpdateGridDimensionDrawer(GDN_TheWorld_Viewer* _viewer, godot::Camera3D* _camera, enum class Side _side, float _angle, godot::Vector3 _rayStart, godot::Vector3 _rayEnd, bool _hit, godot::Vector3 _hitPosition, bool _maxDistanceFromCameraForSide)
+GDN_TheWorld_Viewer::DebugRayToUpdateGridDimensionDrawer::DebugRayToUpdateGridDimensionDrawer(GDN_TheWorld_Viewer* _viewer, godot::Camera3D* _camera, enum Side _side, float _angle, godot::Vector3 _rayStart, godot::Vector3 _rayEnd, bool _hit, godot::Vector3 _hitPosition, bool _maxDistanceFromCameraForSide)
 {
 	viewer = _viewer;
 	camera = _camera;
@@ -16281,7 +16287,7 @@ void GDN_TheWorld_Viewer::DebugRayToUpdateGridDimensionDrawer::setup(godot::Vect
 	}
 }
 
-std::string GDN_TheWorld_Viewer::DebugRayToUpdateGridDimensionDrawer::sideToString(enum class Side side)
+std::string GDN_TheWorld_Viewer::DebugRayToUpdateGridDimensionDrawer::sideToString(enum Side side)
 {
 	switch (side)
 	{

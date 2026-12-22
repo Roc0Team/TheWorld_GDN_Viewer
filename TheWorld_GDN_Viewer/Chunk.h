@@ -189,7 +189,7 @@ namespace godot
 		class SwitchDebugModeAction : public ChunkAction
 		{
 		public:
-			SwitchDebugModeAction(enum class GDN_TheWorld_Globals::ChunkDebugMode mode)
+			SwitchDebugModeAction(enum GDN_TheWorld_Globals::ChunkDebugMode mode)
 			{
 				m_mode = mode; 
 			}
@@ -206,7 +206,7 @@ namespace godot
 				}
 			}
 		private:
-			enum class GDN_TheWorld_Globals::ChunkDebugMode m_mode;
+			enum GDN_TheWorld_Globals::ChunkDebugMode m_mode;
 		};
 
 		class SetMaterialChunkAction : public ChunkAction
@@ -441,11 +441,11 @@ namespace godot
 		typedef std::map<Chunk::ChunkPos, Chunk*> MapChunkPerLod;
 		typedef std::map<int, MapChunkPerLod> MapChunk;
 
-		Chunk(enum class ChunkType type, int slotPosX, int slotPosZ, int lod, GDN_TheWorld_Viewer* viewer, QuadTree* quadTree, godot::Ref<godot::Material>& mat /*, godot::Ref<godot::Material>& seaMat*/);
+		Chunk(enum ChunkType type, int slotPosX, int slotPosZ, int lod, GDN_TheWorld_Viewer* viewer, QuadTree* quadTree, godot::Ref<godot::Material>& mat /*, godot::Ref<godot::Material>& seaMat*/);
 		virtual ~Chunk();
 		
-		static enum class QuadType getQuadType(enum class ChunkType type);
-		enum class QuadType getOwnQuadType(void) const;
+		static enum QuadType getQuadType(enum ChunkType type);
+		enum QuadType getOwnQuadType(void) const;
 		void initVisual(godot::Ref<godot::Material>& mat);
 		//void initSeaVisual(godot::Ref<godot::Material>& seaMat);
 		void deinit(void);
@@ -463,7 +463,7 @@ namespace godot
 		//virtual void checkAndInitSeaVisual(godot::Ref<godot::Material>& seaMat);
 		virtual void dump(void);
 		virtual void setCameraPosInMap(Vector3 cameraPosInMap);
-		virtual void setDebugMode(enum class GDN_TheWorld_Globals::ChunkDebugMode mode);
+		virtual void setDebugMode(enum GDN_TheWorld_Globals::ChunkDebugMode mode);
 		virtual void applyDebugMesh(void);
 		virtual Transform3D getDebugGlobalTransform(void);
 		virtual Transform3D getDebugGlobalTransformApplied(void);
@@ -596,7 +596,7 @@ namespace godot
 			return m_quad;
 		}
 		//godot::AABB getSeaAABB(void);
-		enum class ChunkType chunkType(void) const
+		enum ChunkType chunkType(void) const
 		{
 			return m_chunkType;
 		}
@@ -617,7 +617,7 @@ namespace godot
 		int m_lod;
 		Vector3 m_lastCameraPosInMap;
 		bool m_isCameraVerticalOnChunk;
-		enum class GDN_TheWorld_Globals::ChunkDebugMode m_debugMode;
+		enum GDN_TheWorld_Globals::ChunkDebugMode m_debugMode;
 		bool m_debugContentVisible;
 		Transform3D m_initialGlobalTransform;
 		Transform3D m_globalTransformApplied;
@@ -642,7 +642,7 @@ namespace godot
 		int m_lastWorldVertRow;				// 0-based endif row in the World Grid vertices array (Map Manager grid map) of the chunk/mesh (viewer m_worldVertices)
 
 	private:
-		enum class ChunkType m_chunkType = ChunkType::NotSet;
+		enum ChunkType m_chunkType = ChunkType::NotSet;
 		
 		int m_slotPosX;	// express the horizontal (X) and vertical (Z) position of the chunk in the grid of chunks
 		int m_slotPosZ;	// at the specific lod : 0 the first chunk, 1 the following to the max number of chunks on a size for the specific lod
@@ -689,7 +689,7 @@ namespace godot
 		virtual void checkAndCalcDebugMeshAABB();
 		virtual void dump(void);
 		virtual void setCameraPosInMap(Vector3 cameraPosInMap);
-		virtual void setDebugMode(enum class GDN_TheWorld_Globals::ChunkDebugMode mode);
+		virtual void setDebugMode(enum GDN_TheWorld_Globals::ChunkDebugMode mode);
 		virtual void applyDebugMesh(void);
 		//virtual Transform getGlobalTransformOfAABB(void);
 		virtual Transform3D getDebugGlobalTransform(void);
@@ -703,7 +703,7 @@ namespace godot
 		virtual void setActive(bool b);
 
 	private:
-		void setDebugMesh(Ref<Mesh> mesh, enum class GDN_TheWorld_Globals::ChunkDebugMode debugModeApplied);
+		void setDebugMesh(Ref<Mesh> mesh, enum GDN_TheWorld_Globals::ChunkDebugMode debugModeApplied);
 		godot::Ref<godot::Mesh> createWireCubeMesh(Color c = Color(1, 1, 1));
 		godot::Ref<godot::ArrayMesh> createWireSquareMesh(Color c = Color(1, 1, 1));
 		//godot::Ref<godot::Mesh> createDebugBoxMesh(Color c);
@@ -714,7 +714,7 @@ namespace godot
 		RID m_debugMeshInstanceRID;
 		RID m_debugMeshRID;
 		Ref<Mesh> m_debugMesh;
-		enum class GDN_TheWorld_Globals::ChunkDebugMode m_debugModeApplied = GDN_TheWorld_Globals::ChunkDebugMode::NoDebug;
+		enum GDN_TheWorld_Globals::ChunkDebugMode m_debugModeApplied = GDN_TheWorld_Globals::ChunkDebugMode::NoDebug;
 		AABB m_debugMeshAABB;
 		Transform3D m_debugGlobaTransformApplied;
 		bool m_debugWirecubeMeshNeedRegen;

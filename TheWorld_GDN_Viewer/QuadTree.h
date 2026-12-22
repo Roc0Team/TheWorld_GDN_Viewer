@@ -292,7 +292,7 @@ namespace godot
 			return m_quadrantPos;
 		}
 
-		bool quadrantAtMinLod(enum class QuadType type);
+		bool quadrantAtMinLod(enum QuadType type);
 
 		//enum class MeshResolutionLevel getMeshResolutionLevel(void);
 		//enum class TexResolutionLevel getTexResolutionLevel(void);
@@ -1286,7 +1286,7 @@ namespace godot
 			return m_materialParamsNeedReset;
 		}
 		void materialParamsNeedReset(bool b);
-		void resetMaterialParams(enum class QuadType type, bool& lastProcessExecutionInterrupted /*, LookDev lookdev*/);
+		void resetMaterialParams(enum QuadType type, bool& lastProcessExecutionInterrupted /*, LookDev lookdev*/);
 		bool materialParamsNeedUpdateTransformChanged(void) const
 		{
 			return m_materialParamsNeedUpdateTransformChanged;
@@ -1296,7 +1296,7 @@ namespace godot
 			return m_materialParamsNeedUpdate;
 		}
 		void materialParamsNeedUpdate(bool b, bool transformChanged = false);
-		void updateMaterialParams(enum class QuadType type, /*LookDev lookdev,*/ bool updateTerrainData = true, bool freeMaps = true);
+		void updateMaterialParams(enum QuadType type, /*LookDev lookdev,*/ bool updateTerrainData = true, bool freeMaps = true);
 		enum class ImageType
 		{
 			heightmap = 0
@@ -1305,16 +1305,16 @@ namespace godot
 			,globalmap = 3
 			,colormap = 4
 		};
-		void cacheTerrainDataForShader(std::string profileHeader, enum class ImageType imageType);
+		void cacheTerrainDataForShader(std::string profileHeader, enum ImageType imageType);
 		godot::Ref<godot::Image> getImageAtResolution(std::string& profileHeader, godot::Ref<godot::Image> hiResImage, std::map<size_t, godot::Ref<godot::Image>>& resizedImageMap, size_t optimizationLevel, size_t resolution);
-		godot::Ref<godot::Image> getImageAtResolution(std::string& profileHeader, enum class ImageType imageType, size_t optimizationLevel, size_t resolution);
-		godot::Ref<godot::Image> getImageAtOptimizationLevel(std::string& profileHeader, enum class ImageType imageType, size_t optimizationLevel);
+		godot::Ref<godot::Image> getImageAtResolution(std::string& profileHeader, enum ImageType imageType, size_t optimizationLevel, size_t resolution);
+		godot::Ref<godot::Image> getImageAtOptimizationLevel(std::string& profileHeader, enum ImageType imageType, size_t optimizationLevel);
 		godot::Ref<godot::Image> resizeImage(std::string& profileHeader, godot::Ref<godot::Image> hiResImage, size_t newResolution, std::map<size_t, godot::Ref<godot::Image>>& resizedImageMap, size_t optimizationLevel);
 		godot::Ref<godot::Material> getRegularSeaMaterial(bool reload = false);
 		godot::Ref<godot::Material> getGlobalmapSeaMaterial(bool reload = false);
 		godot::Ref<godot::Material> getRegularTerrainMaterial(bool reload = false);
 		void releaseRegularTerrainMaterial(void);
-		godot::Ref<godot::Material> getLookDevMaterial(enum class ShaderTerrainData::LookDev lookDev, bool reload = false);
+		godot::Ref<godot::Material> getLookDevMaterial(enum ShaderTerrainData::LookDev lookDev, bool reload = false);
 		void releaseLookDevMaterial(void);
 		std::map<int, godot::Ref<godot::ShaderMaterial>>& getLookDevChunkLodMaterials(void);
 		void releaseLookDevChunkLodMaterials(void);
@@ -1322,8 +1322,8 @@ namespace godot
 		static void freeLookDevSubViewport(void);
 		static void releaseGlobals(void);
 		static std::string getGroundTexturesDir(void);
-		static godot::Ref<godot::Image> loadGroundImage(std::string filePath, std::string mapType, std::string groundImageName, int desiredImageSize, godot::Image::Format desiredImageFormat, bool returnEmpty, GDN_TheWorld_Viewer* viewer = nullptr);
-		static godot::Ref<godot::Texture2D> loadGroundTexture(std::string filePath, std::string mapType, std::string groundImageName, int desiredImageSize, godot::Image::Format desiredImageFormat, bool returnEmpty, GDN_TheWorld_Viewer* viewer = nullptr);
+		static godot::Ref<godot::Image> loadGroundImage(std::string filePath, std::string mapType, std::string groundImageName, int desiredImageSize, int desiredImageFormat, bool returnEmpty, GDN_TheWorld_Viewer* viewer = nullptr);
+		static godot::Ref<godot::Texture2D> loadGroundTexture(std::string filePath, std::string mapType, std::string groundImageName, int desiredImageSize, int desiredImageFormat, bool returnEmpty, GDN_TheWorld_Viewer* viewer = nullptr);
 		static void loadAllGroundTextures(std::string groundTexturesDir, GDN_TheWorld_Viewer* viewer);
 		static bool loadGroundImagesByName(std::string imagesDirPath, std::string imagesDirName, std::string textureName, GDN_TheWorld_Viewer* viewer, godot::Ref<godot::Image>& albedoDisplImage, godot::Ref<godot::Image>& normalRoughnessImage, godot::Ref<godot::Texture2D>& texturePreview);
 		class GroundTexture
@@ -1619,13 +1619,13 @@ namespace godot
 					};
 
 				public:
-					void setDelimiter(enum class DelimiterType delimiterType, int32_t quadrantPosX, int32_t quadrantPosZ)
+					void setDelimiter(enum DelimiterType delimiterType, int32_t quadrantPosX, int32_t quadrantPosZ)
 					{
 						m_delimiterType = delimiterType;
 						m_quadrantPosX = quadrantPosX;
 						m_quadrantPosZ = quadrantPosZ;
 					}
-					enum class DelimiterType delimiterType(void) const
+					enum DelimiterType delimiterType(void) const
 					{
 						return m_delimiterType;
 					}
@@ -1639,7 +1639,7 @@ namespace godot
 					}
 
 				private:
-					enum class DelimiterType m_delimiterType = DelimiterType::NotSet;
+					enum DelimiterType m_delimiterType = DelimiterType::NotSet;
 					int32_t m_quadrantPosX = 0;
 					int32_t m_quadrantPosZ = 0;
 				};
@@ -1650,7 +1650,7 @@ namespace godot
 					m_delimiters[Delimiter::DelimiterType::NW] = std::make_unique<Delimiter>();
 					m_delimiters[Delimiter::DelimiterType::SE] = std::make_unique<Delimiter>();
 				}
-				void setDelimiter(enum class Delimiter::DelimiterType delimiterType, int32_t quadrantPosX, int32_t quadrantPosZ)
+				void setDelimiter(enum Delimiter::DelimiterType delimiterType, int32_t quadrantPosX, int32_t quadrantPosZ)
 				{
 					m_delimiters[delimiterType]->setDelimiter(delimiterType, quadrantPosX, quadrantPosZ);
 				}
@@ -1823,7 +1823,7 @@ namespace godot
 
 
 	private:
-		enum class QuadType m_quadType = QuadType::NotSet;
+		enum QuadType m_quadType = QuadType::NotSet;
 		enum PosInQuad m_posInQuad;
 		std::array<std::unique_ptr<Quad>, 4> m_children;
 		Chunk* m_chunk;
@@ -1884,8 +1884,8 @@ namespace godot
 			, Cache = 2		// Invisible quadrant which are part of the cache pool of quadrants
 		};
 
-		static std::string statusToString(enum class QuadrantStatus status);
-		static std::string quadrantDepthToString(enum class QuadrantDepth depth);
+		static std::string statusToString(enum QuadrantStatus status);
+		static std::string quadrantDepthToString(enum QuadrantDepth depth);
 
 		QuadTree(GDN_TheWorld_Viewer* viewer, TheWorld_Utils::QuadrantPos quadrantId);
 		~QuadTree();
@@ -1903,20 +1903,20 @@ namespace godot
 			Stage3 = 3
 		};
 		void checkMouseHitOnTerrain(void);
-		void checkMouseHit(enum class QuadType type);
+		void checkMouseHit(enum QuadType type);
 		void internalCheckMouseHit(Quad* quad);
-		void update(Vector3 cameraPosInMap, enum class UpdateStage updateStage, int& numSplitRequired, enum class QuadType type);
-		Chunk* getChunkAt(Chunk::ChunkPos pos, enum class Chunk::DirectionSlot dir, enum class QuadType type);
-		Chunk* getChunkAt(Chunk::ChunkPos pos, enum class QuadType type);
+		void update(Vector3 cameraPosInMap, enum UpdateStage updateStage, int& numSplitRequired, enum QuadType type);
+		Chunk* getChunkAt(Chunk::ChunkPos pos, enum Chunk::DirectionSlot dir, enum QuadType type);
+		Chunk* getChunkAt(Chunk::ChunkPos pos, enum QuadType type);
 		bool isChunkOnBorderOfQuadrant(Chunk::ChunkPos pos, TheWorld_Utils::QuadrantPos& XMinusQuadrantPos, TheWorld_Utils::QuadrantPos& XPlusQuadrantPos, TheWorld_Utils::QuadrantPos& ZMinusQuadrantPos, TheWorld_Utils::QuadrantPos& ZPlusQuadrantPos);
-		void addChunk(Chunk* chunk, enum class QuadType type);
-		void addChunkUpdate(Chunk* chunk, enum class QuadType type);
-		void clearChunkUpdate(enum class QuadType type);
-		std::vector<Chunk*>& getUpdatedChunks(enum class QuadType type)
+		void addChunk(Chunk* chunk, enum QuadType type);
+		void addChunkUpdate(Chunk* chunk, enum QuadType type);
+		void clearChunkUpdate(enum QuadType type);
+		std::vector<Chunk*>& getUpdatedChunks(enum QuadType type)
 		{
 			return m_quads[type]->m_updatedChunks;
 		}
-		void ForAllChunk(Chunk::ChunkAction& chunkAction, enum class QuadType type);
+		void ForAllChunk(Chunk::ChunkAction& chunkAction, enum QuadType type);
 		void dump(bool minimal);
 		int getNumSplits(void) 
 		{
@@ -1934,7 +1934,7 @@ namespace godot
 				return 0;
 			return m_numJoins;
 		}
-		int getNumChunks(bool onlyVisible, enum class QuadType type)
+		int getNumChunks(bool onlyVisible, enum QuadType type)
 		{
 			if (!isValid())
 				return 0;
@@ -1950,9 +1950,9 @@ namespace godot
 				int num = 0;
 				for (int i = 0; i < (int)QuadType::NotUsed; i++)
 				{
-					if (containsQuadOfType((enum class QuadType)i))
+					if (containsQuadOfType((enum QuadType)i))
 					{
-						num += getNumChunks(onlyVisible, (enum class QuadType)i);
+						num += getNumChunks(onlyVisible, (enum QuadType)i);
 					}
 				}
 				return num;
@@ -1973,7 +1973,7 @@ namespace godot
 			}
 			
 		}
-		int getNumActiveChunks(map<int, size_t>& mapNumActiveChunksPerLod, enum class QuadType type)
+		int getNumActiveChunks(map<int, size_t>& mapNumActiveChunksPerLod, enum QuadType type)
 		{
 			//mapNumActiveChunksPerLod.clear();
 
@@ -1991,9 +1991,9 @@ namespace godot
 				int num = 0;
 				for (int i = 0; i < (int)QuadType::NotUsed; i++)
 				{
-					if (containsQuadOfType((enum class QuadType)i))
+					if (containsQuadOfType((enum QuadType)i))
 					{
-						num += getNumActiveChunks(mapNumActiveChunksPerLod, (enum class QuadType)i);
+						num += getNumActiveChunks(mapNumActiveChunksPerLod, (enum QuadType)i);
 					}
 				}
 				return num;
@@ -2031,18 +2031,18 @@ namespace godot
 		{
 			return m_worldQuadrant; 
 		}
-		Ref<Material> getCurrentMaterial(enum class QuadType type, int lod);
+		Ref<Material> getCurrentMaterial(enum QuadType type, int lod);
 		//void setLookDevMaterial(enum class ShaderTerrainData::LookDev lookDev, enum class QuadType type, bool reload = false);
-		void setRegularMaterial(enum class QuadType type, bool reload = false);
-		void reloadCurrentMaterial(enum class QuadType type);
+		void setRegularMaterial(enum QuadType type, bool reload = false);
+		void reloadCurrentMaterial(enum QuadType type);
 		void setQuadrantOptimizations(godot::Vector3& worldCameraWorldPos);
 		bool resetMaterialParams(bool& lastProcessExecutionInterrupted, godot::Vector3& worldCameraWorldPos, bool force = false);
 		bool allNeighboursInitialized(void);
 		bool materialParamsNeedReset(void);
 		void materialParamsNeedReset(bool b);
-		bool updateCollider(enum class QuadType type);
-		bool colliderNeedReset(enum class QuadType type);
-		void colliderNeedReset(bool b, enum class QuadType type);
+		bool updateCollider(enum QuadType type);
+		bool colliderNeedReset(enum QuadType type);
+		void colliderNeedReset(bool b, enum QuadType type);
 		bool updateMaterialParams(bool updateTerrainData = true);
 		bool materialParamsNeedUpdate(void);
 		void materialParamsNeedUpdate(bool b, bool transformChanged = false);
@@ -2086,14 +2086,14 @@ namespace godot
 			//else
 				return status() == QuadrantStatus::toErase;
 		}
-		enum class QuadrantStatus currentStatus(void) const
+		enum QuadrantStatus currentStatus(void) const
 		{
 			return m_status;
 		}
 		void checkSeaChunksToDelete(void);
 		bool statusInProgressOnServer(void) const;
-		enum class QuadrantStatus status(void);
-		void setStatus(enum class QuadrantStatus status);
+		enum QuadrantStatus status(void);
+		void setStatus(enum QuadrantStatus status);
 		void setPrevStatus(void);
 		void refreshSeaInfo(void);
 		bool isValid(void)
@@ -2122,10 +2122,12 @@ namespace godot
 				m_isVisible = b;
 				Collider* collider = m_worldQuadrant->getCollider();
 				if (collider != nullptr)
+				{
 					if (b)
 						collider->enable();
 					else
 						collider->disable();
+				}
 			}
 		}
 		void refreshTime(std::timespec& time)
@@ -2156,7 +2158,7 @@ namespace godot
 			return m_GDN_Quadrant;
 		}
 
-		Chunk::MapChunk& getChunks(enum class QuadType type)
+		Chunk::MapChunk& getChunks(enum QuadType type)
 		{
 			return m_quads[type]->m_chunks;
 		}
@@ -2177,10 +2179,10 @@ namespace godot
 		//}
 
 		void mouseHitOnTerrainChanged(godot::Vector3 mouseHit, bool hit);
-		void mouseHitChanged(godot::Vector3 mouseHit, bool hit, enum class QuadType type);
+		void mouseHitChanged(godot::Vector3 mouseHit, bool hit, enum QuadType type);
 		void getAdjacentQuadrants(std::list<QuadTree*>& adjacentQuadrantsHit);
 
-		Quad* getQuadRoot(enum class QuadType type)
+		Quad* getQuadRoot(enum QuadType type)
 		{
 			if (containsQuadOfType(type))
 				return m_quads[type]->m_quadRoot.get();
@@ -2229,7 +2231,7 @@ namespace godot
 			return m_lastComputedQuadrantDistanceFromCamera;
 		}
 
-		bool containsQuadOfType(enum class QuadType type) const
+		bool containsQuadOfType(enum QuadType type) const
 		{
 			if (m_quads.contains(type))
 				return true;
@@ -2242,11 +2244,11 @@ namespace godot
 			return containsQuadOfType(QuadType::Sea);
 		}
 
-		enum class QuadrantDepth quadrantDepth(void) const
+		enum QuadrantDepth quadrantDepth(void) const
 		{
 			return m_quadrantDepth;
 		}
-		void quadrantDepth(enum class QuadrantDepth p)
+		void quadrantDepth(enum QuadrantDepth p)
 		{
 			m_quadrantDepth = p;
 		}
@@ -2287,7 +2289,7 @@ namespace godot
 			m_canContainSea = i;
 		}
 
-		bool updateForAllChunksForced(enum class QuadType type)
+		bool updateForAllChunksForced(enum QuadType type)
 		{
 			if (containsQuadOfType(type))
 			{
@@ -2296,14 +2298,14 @@ namespace godot
 			else
 				return false;
 		}
-		void updateForAllChunksForced(enum class QuadType type, bool b)
+		void updateForAllChunksForced(enum QuadType type, bool b)
 		{
 			if (containsQuadOfType(type))
 			{
 				m_quads[type]->m_updateForAllChunksForced = b;
 			}
 		}
-		void forceUpdateForAllChunks(enum class QuadType type);
+		void forceUpdateForAllChunks(enum QuadType type);
 
 		bool quadrantReady(void) const
 		{
@@ -2317,12 +2319,12 @@ namespace godot
 		bool managePostHeightsUpdateOperations(bool forceGlobalMapUpdate);
 
 	private:
-		void internalUpdate(Vector3 cameraPosInMap, Quad* quadTreeNode, enum class UpdateStage updateStage, int& numSplitRequired, enum class QuadType type);
+		void internalUpdate(Vector3 cameraPosInMap, Quad* quadTreeNode, enum UpdateStage updateStage, int& numSplitRequired, enum QuadType type);
 
 	private:
-		enum class QuadrantStatus m_status;
+		enum QuadrantStatus m_status;
 		bool m_quadrantReady = false;
-		enum class QuadrantStatus m_prevStatus = QuadrantStatus::uninitialized;
+		enum QuadrantStatus m_prevStatus = QuadrantStatus::uninitialized;
 		TheWorld_Viewer_Utils::MsTimePoint m_lastStatusChange;
 		bool m_isVisible;
 		std::string m_tag;
@@ -2337,7 +2339,7 @@ namespace godot
 		Quadrant::QuadrantTypeInGrid m_quadrantTypeInGrid = Quadrant::QuadrantTypeInGrid::NotSet;
 		int m_numQuadrantsFromCameraQuadrant = -1;
 
-		std::map<enum class QuadType, std::unique_ptr<Quads>> m_quads;
+		std::map<enum QuadType, std::unique_ptr<Quads>> m_quads;
 
 		float m_lastComputedQuadrantDistanceFromCamera = 0;
 		bool m_forceRecalcOptimizationLevel = false;

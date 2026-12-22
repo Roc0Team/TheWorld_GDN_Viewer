@@ -465,13 +465,13 @@ std::string QuadTree::quadrantDepthToString(enum class QuadrantDepth depth)
 
 QuadTree::QuadTree(GDN_TheWorld_Viewer* viewer, TheWorld_Utils::QuadrantPos quadrantPos)
 {
+	m_worldQuadrant = new Quadrant(quadrantPos, viewer, this);
 	setStatus(QuadrantStatus::uninitialized);
 	m_isVisible = false;
 	m_viewer = viewer;
 	m_numSplits = 0;
 	m_numJoins = 0;
 	m_numLeaf = 0;
-	m_worldQuadrant = new Quadrant(quadrantPos, viewer, this);
 	m_GDN_Quadrant = nullptr;
 	m_tag = quadrantPos.getTag();
 	int ret = timespec_get(&m_refreshTime, TIME_UTC);

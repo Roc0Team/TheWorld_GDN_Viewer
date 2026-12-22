@@ -1,0 +1,21 @@
+root = true
+
+[*.{c,cc,cpp,cxx,h,hh,hpp,hxx}]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+[CMakeLists.txt]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+[*.{cmake,sh,gd,gdshader,json,md,txt}]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+[*.{bat,cmd,sln,vcxproj,vcxproj.filters}]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true

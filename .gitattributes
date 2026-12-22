@@ -1,0 +1,25 @@
+# Normalize text files to LF.
+* text=auto eol=lf
+
+# Windows-only scripts and Visual Studio files keep CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sln text eol=crlf
+*.vcxproj text eol=crlf
+*.vcxproj.filters text eol=crlf
+
+# Shell scripts must stay LF.
+*.sh text eol=lf
+
+# Binary assets.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.glb binary
+*.db binary
+*.so binary
+*.dll binary
+*.a binary
+*.lib binary

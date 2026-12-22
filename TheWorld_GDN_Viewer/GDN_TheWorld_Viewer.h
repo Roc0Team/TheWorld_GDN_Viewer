@@ -2163,7 +2163,7 @@ namespace godot
 		{
 			m_allVisibleQuadrantsInitialized = b;
 		}
-		bool recalcAllVisibleQuadrantsInitialized(void);	// ha senso usarlo o conviene usare allVisibleQuadrantInitialized() per evitare di ricalcolarlo più di una volta nel corso di una esecuzione di _process?
+		bool recalcAllVisibleQuadrantsInitialized(void);	// ha senso usarlo o conviene usare allVisibleQuadrantInitialized() per evitare di ricalcolarlo piÃ¹ di una volta nel corso di una esecuzione di _process?
 		void refreshQuadrantsStatistics(void);
 		void resetMaterialParamsForEveryQuadrant(void);
 		void updateMaterialParamsForEveryQuadrant(void);

@@ -2443,7 +2443,7 @@ godot::Ref<godot::Material> ShaderTerrainData::getRegularTerrainMaterial(bool re
 		//String shaderPath = "res://addons/twviewer/shaders/terrain.gdshader";
 		String shaderPath = "res://addons/twviewer/test/terrain.gdshader";
 		//String shaderPath = "res://addons/twviewer/test/terrain_test.gdshader";
-		//m_sendTextureToShader = true;		// ATTENZIONE: commentato perché sembra inutile mandare le singole texture allo shader quando gli mandiamo gli indici delle texture nell'array globale
+		//m_sendTextureToShader = true;		// ATTENZIONE: commentato perchÃ© sembra inutile mandare le singole texture allo shader quando gli mandiamo gli indici delle texture nell'array globale
 		godot::Ref<godot::Shader> shader;
 		if (reload)
 			shader = resLoader->load(shaderPath, "", godot::ResourceLoader::CacheMode::CACHE_MODE_IGNORE);
@@ -5092,7 +5092,7 @@ void Quadrant::releaseTerrainValuesMemory(bool visible)
 	//if (internalDataLocked())		// locked by caller
 	//	return;
 
-	// i buffers durante il caricamento devono essere distrutti appena lavorati perché fanno esaurire la memoria di sistema rallentando notevolmente il caricamento
+	// i buffers durante il caricamento devono essere distrutti appena lavorati perchÃ© fanno esaurire la memoria di sistema rallentando notevolmente il caricamento
 	if (canCacheHeightBuffers())	// set according to camera distance from camera: heights can be cached if distance is under a threshold value because it is supposed splits will be necessary
 	{
 		//manualSave = true;	// DEBUG ONLY

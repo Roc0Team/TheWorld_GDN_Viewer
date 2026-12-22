@@ -11534,7 +11534,7 @@ void GDN_TheWorld_Viewer::process_castRayFromCamera(godot::Camera3D* activeWorld
 
 			std::string text = "";
 			if (!showPositionOnCursorHit())
-				text = "   Dist=" + std::format("{:.2f}", hitDistance) + " quads=" + std::format("{:.2f}", distanceFromCameraInQuads) + " Deg=" + std::format("{:.2f}", degreeWithNorthDirection) + "° pitch=" + std::format("{:.2f}", pitch) + "°";
+				text = "   Dist=" + std::format("{:.2f}", hitDistance) + " quads=" + std::format("{:.2f}", distanceFromCameraInQuads) + " Deg=" + std::format("{:.2f}", degreeWithNorthDirection) + "Â° pitch=" + std::format("{:.2f}", pitch) + "Â°";
 			m_rayFromCameraDrawer->updateLine(m_lineRayFromCameraIdx, globalPosToWorldPos(activeWorldCamera->get_global_position()) + godot::Vector3(0, -1.0f, 0), hitPositionInMap, text);
 			
 			//m_rayFromCameraDrawer->updateSphere(m_sphereRayFromCameraStartIdx, globalPosToWorldPos(rayOrigin), 5);
@@ -11825,7 +11825,7 @@ void GDN_TheWorld_Viewer::trackedMouseHitChanged(godot::Camera3D* activeWorldCam
 						if (m_normalLineIdx != -1 && m_normalSphereIdx != -1)
 						{
 							_normalVisible = true;
-							m_normalDrawer->updateLine(m_normalLineIdx, mouseHitWorldPos, end, std::to_string(int32_t(slope)) + "°", GDN_TheWorld_Drawer::Drawing::LabelPos::end, label3dOffset);
+							m_normalDrawer->updateLine(m_normalLineIdx, mouseHitWorldPos, end, std::to_string(int32_t(slope)) + "Â°", GDN_TheWorld_Drawer::Drawing::LabelPos::end, label3dOffset);
 							m_normalDrawer->updateSphere(m_normalSphereIdx, end, radius);
 						}
 					}
@@ -11845,7 +11845,7 @@ void GDN_TheWorld_Viewer::trackedMouseHitChanged(godot::Camera3D* activeWorldCam
 					//		if (m_normalLineIdx != -1 && m_normalSphereIdx != -1)
 					//		{
 					//			_normalVisible = true;
-					//			m_normalDrawer->updateLine(m_normalLineIdx, mouseHitWorldPos, end, std::to_string(int32_t(slope)) + "°");
+					//			m_normalDrawer->updateLine(m_normalLineIdx, mouseHitWorldPos, end, std::to_string(int32_t(slope)) + "Â°");
 					//			m_normalDrawer->updateSphere(m_normalSphereIdx, end);
 					//		}
 					//	}
@@ -11891,7 +11891,7 @@ void GDN_TheWorld_Viewer::trackedMouseHitChanged(godot::Camera3D* activeWorldCam
 						godot::Vector3 upDirection(0, 1, 0);
 						float pitch = 90 - (upDirection.angle_to(hitDirection) * 180) / TheWorld_Utils::kPi;
 
-						std::string text = "Deg=" + std::format("{:.2f}", degreeWithNorthDirection) + "° pitch=" + std::format("{:.2f}", pitch) + "°";
+						std::string text = "Deg=" + std::format("{:.2f}", degreeWithNorthDirection) + "Â° pitch=" + std::format("{:.2f}", pitch) + "Â°";
 						m_positionDrawer->updateLabel2d(m_labelPositionDirIdx, mouseHitWorldPos, text);
 					}
 

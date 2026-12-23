@@ -193,8 +193,8 @@ namespace godot
 			{
 				m_mode = mode; 
 			}
-			virtual ~SwitchDebugModeAction() {}
-			virtual void exec(Chunk* chunk)
+			~SwitchDebugModeAction() override {}
+			void exec(Chunk* chunk) override
 			{
 				ChunkAction::exec(chunk);
 				if (m_mode != GDN_TheWorld_Globals::ChunkDebugMode::DoNotSet && chunk->isQuadTreeVisible())
@@ -216,8 +216,8 @@ namespace godot
 			{
 				m_material = mat;
 			}
-			virtual ~SetMaterialChunkAction() {}
-			virtual void exec(Chunk* chunk)
+			~SetMaterialChunkAction() override {}
+			void exec(Chunk* chunk) override
 			{
 				ChunkAction::exec(chunk);
 				chunk->setMaterial(m_material);
@@ -230,8 +230,8 @@ namespace godot
 		{
 		public:
 			EnterWorldChunkAction() {}
-			virtual ~EnterWorldChunkAction() {}
-			virtual void exec(Chunk* chunk)
+			~EnterWorldChunkAction() override {}
+			void exec(Chunk* chunk) override
 			{
 				ChunkAction::exec(chunk);
 				chunk->enterWorld();
@@ -243,8 +243,8 @@ namespace godot
 		{
 		public:
 			ExitWorldChunkAction() {}
-			virtual ~ExitWorldChunkAction() {}
-			virtual void exec(Chunk* chunk)
+			~ExitWorldChunkAction() override {}
+			void exec(Chunk* chunk) override
 			{
 				ChunkAction::exec(chunk);
 				chunk->exitWorld();
@@ -260,8 +260,8 @@ namespace godot
 				m_isVisibleInTree = isVisibleInTree; 
 				m_globals = globals;
 			}
-			virtual ~VisibilityChangedChunkAction() {}
-			virtual void exec(Chunk* chunk)
+			~VisibilityChangedChunkAction() override {}
+			void exec(Chunk* chunk) override
 			{
 				ChunkAction::exec(chunk);
 
@@ -288,8 +288,8 @@ namespace godot
 			{
 				m_isVisible = isVisible; 
 			}
-			virtual ~DebugVisibilityChangedChunkAction() {}
-			virtual void exec(Chunk* chunk)
+			~DebugVisibilityChangedChunkAction() override {}
+			void exec(Chunk* chunk) override
 			{
 				ChunkAction::exec(chunk);
 				chunk->setDebugContentVisible(m_isVisible);
@@ -302,8 +302,8 @@ namespace godot
 		{
 		public:
 			TransformChangedChunkAction() {}
-			virtual ~TransformChangedChunkAction() {}
-			virtual void exec(Chunk* chunk)
+			~TransformChangedChunkAction() override {}
+			void exec(Chunk* chunk) override
 			{
 				ChunkAction::exec(chunk);
 				chunk->onGlobalTransformChanged();
@@ -315,8 +315,8 @@ namespace godot
 		{
 		public:
 			DumpChunkAction() {}
-			virtual ~DumpChunkAction() {}
-			virtual void exec(Chunk* chunk)
+			~DumpChunkAction() override {}
+			void exec(Chunk* chunk) override
 			{
 				ChunkAction::exec(chunk);
 				chunk->dump();
@@ -331,8 +331,8 @@ namespace godot
 			{
 				m_isVisible = isVisible; 
 			}
-			virtual ~RefreshChunkAction() {}
-			virtual void exec(Chunk* chunk)
+			~RefreshChunkAction() override {}
+			void exec(Chunk* chunk) override
 			{
 				ChunkAction::exec(chunk);
 				chunk->refresh(m_isVisible);
@@ -345,10 +345,10 @@ namespace godot
 		{
 		public:
 			SeaInfoChangedChunkAction() {}
-			virtual ~SeaInfoChangedChunkAction() {}
-			virtual void preExec(QuadTree* quadTree);
-			virtual void postExec(QuadTree* quadTree);
-			virtual void exec(Chunk* chunk);
+			~SeaInfoChangedChunkAction() override {}
+			void preExec(QuadTree* quadTree) override;
+			void postExec(QuadTree* quadTree) override;
+			void exec(Chunk* chunk) override;
 
 		private:
 		};
@@ -357,10 +357,10 @@ namespace godot
 		{
 		public:
 			TerrainHeightsChangedChunkAction() {}
-			virtual ~TerrainHeightsChangedChunkAction() {}
-			virtual void preExec(QuadTree* quadTree);
-			virtual void postExec(QuadTree* quadTree);
-			virtual void exec(Chunk* chunk);
+			~TerrainHeightsChangedChunkAction() override {}
+			void preExec(QuadTree* quadTree) override;
+			void postExec(QuadTree* quadTree) override;
+			void exec(Chunk* chunk) override;
 
 		private:
 		};
@@ -517,11 +517,11 @@ namespace godot
 		{
 			return m_slotPosZ; 
 		}
-		std::string getIdStr()
+		[[nodiscard]] std::string getIdStr() const
 		{
 			return ChunkPos(m_slotPosX, m_slotPosZ, m_lod).getIdStr(); 
 		};
-		ChunkPos getPos()
+		[[nodiscard]] ChunkPos getPos() const
 		{
 			return ChunkPos(m_slotPosX, m_slotPosZ, m_lod); 
 		}
@@ -588,7 +588,7 @@ namespace godot
 			return m_lastWorldVertCol;
 		}
 		void checkMouseHit();
-		bool checkHit(godot::Vector3 hit);
+		[[nodiscard]] bool checkHit(godot::Vector3 hit) const;
 		void setDistanceFromCamera(float distanceFromCamera);
 		[[nodiscard]] float getDistanceFromCamera() const;
 		Quad* getQuad()
@@ -661,14 +661,14 @@ namespace godot
 	{
 	public:
 		TerrainChunk(int slotPosX, int slotPosZ, int lod, GDN_TheWorld_Viewer* viewer, QuadTree* quadTree, godot::Ref<godot::Material>& mat /*, godot::Ref<godot::Material>& seaMat*/);
-		virtual ~TerrainChunk();
+		~TerrainChunk() override;
 		
-		virtual void terrainHeightsChanged();
-		virtual void seaInfoChanged();
-		virtual bool containsSea();
+		void terrainHeightsChanged() override;
+		void seaInfoChanged() override;
+		bool containsSea() override;
 
 	protected:
-		virtual void checkAndCalcAABB();
+		void checkAndCalcAABB() override;
 
 	protected:
 		int m_containsSea = QUADRANT_SEA_INFO_NOTSET;
@@ -678,29 +678,29 @@ namespace godot
 	{
 	public:
 		DebugTerrainChunk(int slotPosX, int slotPosZ, int lod, GDN_TheWorld_Viewer* viewer, QuadTree* quadTree, godot::Ref<godot::Material>& mat /*, godot::Ref<godot::Material>& seaMat*/);
-		virtual ~DebugTerrainChunk();
+		~DebugTerrainChunk() override;
 
-		virtual void enterWorld();
-		virtual void exitWorld();
-		virtual void onGlobalTransformChanged();
-		virtual void setVisible(bool b);
-		virtual void setDebugContentVisible(bool b);
-		virtual void applyAABB();
+		void enterWorld() override;
+		void exitWorld() override;
+		void onGlobalTransformChanged() override;
+		void setVisible(bool b) override;
+		void setDebugContentVisible(bool b) override;
+		void applyAABB() override;
 		virtual void checkAndCalcDebugMeshAABB();
-		virtual void dump();
-		virtual void setCameraPosInMap(Vector3 cameraPosInMap);
-		virtual void setDebugMode(enum GDN_TheWorld_Globals::ChunkDebugMode mode);
-		virtual void applyDebugMesh();
+		void dump() override;
+		void setCameraPosInMap(Vector3 cameraPosInMap) override;
+		void setDebugMode(enum GDN_TheWorld_Globals::ChunkDebugMode mode) override;
+		void applyDebugMesh() override;
 		//virtual Transform getGlobalTransformOfAABB(void);
-		virtual Transform3D getDebugGlobalTransform();
-		virtual Transform3D getDebugGlobalTransformApplied();
-		virtual AABB getDebugMeshAABB() { return m_debugMeshAABB; };
-		virtual bool isDebugMeshNull();
-		virtual void refresh(bool isVisible);
-		virtual void terrainHeightsChanged();
-		virtual void seaInfoChanged();
-		virtual void update(bool isVisible);
-		virtual void setActive(bool b);
+		Transform3D getDebugGlobalTransform() override;
+		Transform3D getDebugGlobalTransformApplied() override;
+		AABB getDebugMeshAABB() override { return m_debugMeshAABB; };
+		bool isDebugMeshNull() override;
+		void refresh(bool isVisible) override;
+		void terrainHeightsChanged() override;
+		void seaInfoChanged() override;
+		void update(bool isVisible) override;
+		void setActive(bool b) override;
 
 	private:
 		void setDebugMesh(Ref<Mesh> mesh, enum GDN_TheWorld_Globals::ChunkDebugMode debugModeApplied);
@@ -725,14 +725,14 @@ namespace godot
 	{
 	public:
 		SeaChunk(int slotPosX, int slotPosZ, int lod, GDN_TheWorld_Viewer* viewer, QuadTree* quadTree, godot::Ref<godot::Material>& mat /*, godot::Ref<godot::Material>& seaMat*/);
-		virtual ~SeaChunk();
+		~SeaChunk() override;
 
-		virtual void terrainHeightsChanged();
-		virtual void seaInfoChanged();
-		virtual bool containsSea();
+		void terrainHeightsChanged() override;
+		void seaInfoChanged() override;
+		bool containsSea() override;
 
 	protected:
-		virtual void checkAndCalcAABB();
+		void checkAndCalcAABB() override;
 
 	protected:
 		int m_containsSea = QUADRANT_SEA_INFO_NOTSET;

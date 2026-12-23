@@ -277,7 +277,7 @@ namespace godot
 				//
 				// Godot Standard Functions
 				//
-				virtual void _ready() override
+				void _ready() override
 				{
 					m_ready = true;
 				}
@@ -288,7 +288,7 @@ namespace godot
 
 			public:
 				QuadrantOverlay() {}
-				~QuadrantOverlay() {}
+				~QuadrantOverlay() override {}
 				void init(Overlay* overlay)
 				{
 					m_overlay = overlay;
@@ -337,17 +337,17 @@ namespace godot
 			//
 			// Godot Standard Functions
 			//
-			virtual void _ready() override
+			void _ready() override
 			{
 				m_ready = true;
 			}
-			virtual void _process(double _delta) override;
+			void _process(double _delta) override;
 			//virtual void _physics_process(double _delta) override {};
 			//virtual void _input(const Ref<InputEvent>& event) override {}
 			//virtual void _unhandled_input(const Ref<InputEvent>& event) override {}
 
 			Overlay() {}
-			~Overlay()
+			~Overlay() override
 			{
 				deinit();
 			}
@@ -696,25 +696,25 @@ namespace godot
 
 	public:
 		GDN_TheWorld_Edit();
-		~GDN_TheWorld_Edit();
+		~GDN_TheWorld_Edit() override;
 		void init(GDN_TheWorld_Viewer* viewer);
 		void deinit();
 
 		template <class T> T* createControl(godot::Node* parent, std::string name = "", godot::String text = "", std::string signal = "", godot::Object* callableObject = nullptr, std::string callableMethod = "", godot::Variant custom1 = "", godot::Variant custom2 = "", godot::Variant custom3 = "", Color selfModulateColor = Color(0.0f, 0.0f, 0.0f, 0.0f));
 			
-		virtual void threadInit() override {}
-		virtual void threadDeinit() override {}
+		void threadInit() override {}
+		void threadDeinit() override {}
 
 		//
 		// Godot Standard Functions
 		//
-		virtual void _ready() override;
-		virtual void _process(double _delta) override;
-		virtual void _physics_process(double _delta) override;
-		virtual void _input(const Ref<InputEvent>& event) override;
-		virtual void _unhandled_input(const Ref<InputEvent>& event) override;
+		void _ready() override;
+		void _process(double _delta) override;
+		void _physics_process(double _delta) override;
+		void _input(const Ref<InputEvent>& event) override;
+		void _unhandled_input(const Ref<InputEvent>& event) override;
 
-		virtual void replyFromServer(TheWorld_ClientServer::ClientServerExecution& reply) override;
+		void replyFromServer(TheWorld_ClientServer::ClientServerExecution& reply) override;
 
 		//
 		// Test

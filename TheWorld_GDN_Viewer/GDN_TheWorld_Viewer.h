@@ -229,7 +229,7 @@ namespace godot
 
 	public:
 		GDN_TheWorld_MapViewer();
-		~GDN_TheWorld_MapViewer();
+		~GDN_TheWorld_MapViewer() override;
 
 		//
 		// Godot Standard Functions
@@ -283,15 +283,15 @@ namespace godot
 
 	public:
 		GDN_TheWorld_MapViewportContainer();
-		~GDN_TheWorld_MapViewportContainer();
+		~GDN_TheWorld_MapViewportContainer() override;
 
 		//
 		// Godot Standard Functions
 		//
-		virtual void _ready() override;
-		virtual void _process(double _delta) override;
-		virtual void _input(const Ref<InputEvent>& event) override;
-		virtual void _unhandled_input(const Ref<InputEvent>& event) override;
+		void _ready() override;
+		void _process(double _delta) override;
+		void _input(const Ref<InputEvent>& event) override;
+		void _unhandled_input(const Ref<InputEvent>& event) override;
 
 	public:
 		void sizeChanged(godot::Vector2 newSize);
@@ -337,7 +337,7 @@ namespace godot
 
 	public:
 		GDN_TheWorld_MapViewport();
-		~GDN_TheWorld_MapViewport();
+		~GDN_TheWorld_MapViewport() override;
 
 		//
 		// Godot Standard Functions
@@ -564,7 +564,7 @@ namespace godot
 				//virtual void _unhandled_input(const Ref<InputEvent>& event) override;
 
 				MapQuadrantTextureOverride();
-				~MapQuadrantTextureOverride();
+				~MapQuadrantTextureOverride() override;
 
 				void init(MapTextureRect* mapTextureRect, TheWorld_Utils::QuadrantPos& quadrantPos);
 				void freeResource();
@@ -595,7 +595,7 @@ namespace godot
 				//virtual void _unhandled_input(const Ref<InputEvent>& event) override;
 
 				MapQuadrantColorOverride();
-				~MapQuadrantColorOverride();
+				~MapQuadrantColorOverride() override;
 
 				void init(MapTextureRect* mapTextureRect, TheWorld_Utils::QuadrantPos& quadrantPos);
 				void freeResource();
@@ -626,7 +626,7 @@ namespace godot
 				//virtual void _unhandled_input(const Ref<InputEvent>& event) override;
 
 				MapTextureColorOverlay();
-				~MapTextureColorOverlay();
+				~MapTextureColorOverlay() override;
 
 				void init(MapTextureRect* mapTextureRect);
 				void rectStatusChanged();
@@ -851,16 +851,16 @@ namespace godot
 
 	public:
 		GDN_TheWorld_Map();
-		~GDN_TheWorld_Map();
+		~GDN_TheWorld_Map() override;
 
 		//
 		// Godot Standard Functions
 		//
-		virtual void _ready() override;
-		virtual void _process(double _delta) override;
-		virtual void _input(const Ref<InputEvent>& event) override;
-		virtual void _unhandled_input(const Ref<InputEvent>& event) override;
-		virtual void _physics_process(double _delta) override;
+		void _ready() override;
+		void _process(double _delta) override;
+		void _input(const Ref<InputEvent>& event) override;
+		void _unhandled_input(const Ref<InputEvent>& event) override;
+		void _physics_process(double _delta) override;
 
 	public:
 		[[nodiscard]] bool dragBoxOn() const
@@ -878,8 +878,8 @@ namespace godot
 		}
 		void mapGridOn(bool b);
 		void replyFromServer(TheWorld_ClientServer::ClientServerExecution& reply) override;
-		virtual void threadInit() override {}
-		virtual void threadDeinit() override {}
+		void threadInit() override {}
+		void threadDeinit() override {}
 		[[nodiscard]] GDN_TheWorld_MapViewer* getMapViewer() const
 		{
 			return m_mapViewer;
@@ -1060,7 +1060,7 @@ namespace godot
 
 	public:
 		GDN_TheWorld_HudControls() {}
-		~GDN_TheWorld_HudControls() {}
+		~GDN_TheWorld_HudControls() override {}
 
 		void init(GDN_TheWorld_Viewer* viewer);
 		void setPos(godot::Size2& windowSize);
@@ -1106,15 +1106,15 @@ namespace godot
 
 	public:
 		GDN_TheWorld_MapModder();
-		~GDN_TheWorld_MapModder();
+		~GDN_TheWorld_MapModder() override;
 
 		//
 		// Godot Standard Functions
 		//
-		virtual void _ready() override;
-		virtual void _process(double _delta) override;
-		virtual void _physics_process(double _delta) override;
-		virtual void _input(const Ref<InputEvent>& event) override;
+		void _ready() override;
+		void _process(double _delta) override;
+		void _physics_process(double _delta) override;
+		void _input(const Ref<InputEvent>& event) override;
 
 		void custom_ready(GDN_TheWorld_Viewer* viewer, Node* parent, bool debug = false);
 		void debug_process(double _delta);
@@ -1674,7 +1674,7 @@ namespace godot
 			{
 				return idxToString(m_idx);
 			}
-			std::string msg()
+			[[nodiscard]] std::string msg() const
 			{
 				size_t num = 0;
 				size_t averageElapsedFromProcessStart = getAverageElapsedFromProcessStart(num);
@@ -1820,7 +1820,7 @@ namespace godot
 		};
 
 		GDN_TheWorld_Viewer();
-		~GDN_TheWorld_Viewer();
+		~GDN_TheWorld_Viewer() override;
 		[[nodiscard]] bool initRequired() const
 		{
 			return m_initRequired;
@@ -1846,8 +1846,8 @@ namespace godot
 		virtual void createHud();
 		virtual void setPosHud(godot::Size2& windowSize);
 
-		virtual void threadInit() override {}
-		virtual void threadDeinit() override {}
+		void threadInit() override {}
+		void threadDeinit() override {}
 
 		void replyFromServer(TheWorld_ClientServer::ClientServerExecution& reply) override;
 
@@ -1868,10 +1868,10 @@ namespace godot
 		//
 		// Godot Standard Functions
 		//
-		virtual void _ready() override;
-		virtual void _process(double _delta) override;
-		virtual void _physics_process(double _delta) override;
-		virtual void _input(const Ref<InputEvent>& event) override;
+		void _ready() override;
+		void _process(double _delta) override;
+		void _physics_process(double _delta) override;
+		void _input(const Ref<InputEvent>& event) override;
 		
 		void process_impl(double _delta, godot::Camera2D* activeMapCamera, godot::Camera3D* activeWorldCamera);
 
@@ -2141,7 +2141,7 @@ namespace godot
 		[[nodiscard]] int getQuadrantNumWithEnabledCollider() const;
 		[[nodiscard]] int getQuadrantNumWithHiResCollider() const;
 		[[nodiscard]] int getQuadrantNumWithLowResCollider() const;
-		float getDelayDegree();
+		[[nodiscard]] float getDelayDegree() const;
 		void calcDelayDegree();
 		[[nodiscard]] bool allQuadrantsInitialized() const
 		{

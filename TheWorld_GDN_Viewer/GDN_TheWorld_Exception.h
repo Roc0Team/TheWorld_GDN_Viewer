@@ -33,9 +33,9 @@ namespace godot
 				}
 			}
 		};
-		THEWORLD_API ~GDN_TheWorld_Exception() {};
+		THEWORLD_API ~GDN_TheWorld_Exception() override {};
 
-		[[nodiscard]] const char* what() const throw ()
+		[[nodiscard]] const char* what() const throw () override
 		{
 			return m_message.c_str();
 		}

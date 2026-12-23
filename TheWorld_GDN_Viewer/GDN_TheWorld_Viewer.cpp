@@ -15182,7 +15182,7 @@ int GDN_TheWorld_Viewer::getNumInitializedVisibleQuadrants() const
 	return m_numInitializedVisibleQuadrant;
 }
 
-float GDN_TheWorld_Viewer::getDelayDegree()
+float GDN_TheWorld_Viewer::getDelayDegree() const
 {
 	return m_delayDegree;
 }

@@ -405,11 +405,11 @@ namespace TheWorld_ClientServer
 		void queueJob(const std::function<void()>& job, ClientServerExecution* clientServerExecution);
 		virtual void serverThreadInit();
 		virtual void serverThreadDeinit();
-		virtual void threadInit()
+		void threadInit() override
 		{
 			serverThreadInit();
 		}
-		virtual void threadDeinit()
+		void threadDeinit() override
 		{
 			serverThreadDeinit();
 		}

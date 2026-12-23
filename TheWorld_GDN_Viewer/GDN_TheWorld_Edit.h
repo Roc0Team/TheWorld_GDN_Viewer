@@ -34,18 +34,18 @@ namespace godot
 	
 	class GDN_TheWorld_Edit : public godot::Container, public TheWorld_Utils::ThreadInitDeinit, public TheWorld_ClientServer::ClientCallback
 	{
-		GDCLASS(GDN_TheWorld_Edit, Container)
+		GDCLASS(GDN_TheWorld_Edit, Container) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 	public:
 
 		class Overlay : public godot::Node3D
 		{
-			GDCLASS(Overlay, Node3D)
+			GDCLASS(Overlay, Node3D) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 		public:
 			class QuadrantOverlay : public godot::Node3D
 			{
-				GDCLASS(QuadrantOverlay, Node3D)
+				GDCLASS(QuadrantOverlay, Node3D) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 			
 			public:
 			

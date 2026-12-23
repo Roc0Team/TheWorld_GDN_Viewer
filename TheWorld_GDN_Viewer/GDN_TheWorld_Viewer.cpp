@@ -58,7 +58,7 @@ void WorldQuadrantsMap::init(GDN_TheWorld_Viewer* viewer)
 void MapQuadrantImagesMap::init(GDN_TheWorld_Viewer* viewer)
 {
 	m_viewer = viewer;
-	m_imageNumPixelsPerSize = (int32_t)m_viewer->Globals()->resolutionForOptimizationLevel((size_t)MapQuadrantImagesMap::getMapQuadrantOptimizationLevel());
+	m_imageNumPixelsPerSize = static_cast<int32_t>(m_viewer->Globals()->resolutionForOptimizationLevel(static_cast<size_t>(MapQuadrantImagesMap::getMapQuadrantOptimizationLevel())));
 }
 
 //godot::Ref<godot::Image> MapQuadrantImagesMap::getMapImage(TheWorld_Utils::QuadrantPos& quadrantPos)
@@ -457,7 +457,7 @@ void GDN_TheWorld_Map::MapTextureRect::renderImage(godot::Ref<godot::Image> imag
 	m_internalTextureRect->set_texture(tex);
 
 	std::vector<TheWorld_Utils::QuadrantPos> quadrantsPos;
-	m_mapTextureRectPos.getAllContainedQuadrantPos(quadrantsPos, m_map->getMapViewer()->getViewer()->getLevel(), (int)m_map->getMapViewer()->getViewer()->Globals()->numVerticesPerQuadrantSize(), m_map->getMapViewer()->getViewer()->Globals()->gridStepInWU());
+	m_mapTextureRectPos.getAllContainedQuadrantPos(quadrantsPos, m_map->getMapViewer()->getViewer()->getLevel(), static_cast<int>(m_map->getMapViewer()->getViewer()->Globals()->numVerticesPerQuadrantSize()), m_map->getMapViewer()->getViewer()->Globals()->gridStepInWU());
 	for (auto& item : quadrantsPos)
 	{
 		MapQuadrantOverride* mapQuadrantOverride = m_map->getMapQuadrantOverride(item);
@@ -504,9 +504,9 @@ void GDN_TheWorld_Map::MapTextureRect::setStatus(GDN_TheWorld_Map::MapTextureRec
 
 void GDN_TheWorld_Map::MapTextureRect::setInternalImageData(TheWorld_Utils::MemoryBuffer& imageBuffer, std::chrono::system_clock::time_point imageTime)
 {
-	m_internalImageData.resize((int64_t)imageBuffer.size());
+	m_internalImageData.resize(static_cast<int64_t>(imageBuffer.size()));
 	{
-		memcpy((char*)m_internalImageData.ptrw(), imageBuffer .ptr(), imageBuffer.size());
+		memcpy(reinterpret_cast<char*>(m_internalImageData.ptrw()), imageBuffer .ptr(), imageBuffer.size());
 	}
 	m_imageTime = imageTime;
 	m_map->getMapViewer()->getViewer()->forceProcessNewMapQuadrants(true);
@@ -691,7 +691,7 @@ bool GDN_TheWorld_Map::MapTextureRect::renderInternalTexture()
 	if (not internalImageDataValid())
 		return rendered;
 	
-	godot::Ref<godot::Image> rectImage = godot::Image::create_from_data(int32_t(m_mapTextureRectPos.getGlobalSize()), int32_t(m_mapTextureRectPos.getGlobalSize()), false, godot::Image::Format::FORMAT_RGBA8, m_internalImageData);
+	godot::Ref<godot::Image> rectImage = godot::Image::create_from_data(static_cast<int32_t>(m_mapTextureRectPos.getGlobalSize()), static_cast<int32_t>(m_mapTextureRectPos.getGlobalSize()), false, godot::Image::Format::FORMAT_RGBA8, m_internalImageData);
 	saveRectImage(rectImage, m_imageTime);
 	renderImage(rectImage);
 
@@ -740,14 +740,14 @@ bool GDN_TheWorld_Map::MapTextureRect::setMapQuadrantData(const godot::Ref<godot
 	std::chrono::system_clock::time_point moreRecentQuadrantTime;
 	if (rectFull(moreRecentQuadrantTime))
 	{
-		godot::Ref<godot::Image> rectImage = godot::Image::create_empty(int32_t(m_mapTextureRectPos.getNumPixelsPerSize()), int32_t(m_mapTextureRectPos.getNumPixelsPerSize()), false, godot::Image::Format::FORMAT_RGB8);
+		godot::Ref<godot::Image> rectImage = godot::Image::create_empty((m_mapTextureRectPos.getNumPixelsPerSize()), (m_mapTextureRectPos.getNumPixelsPerSize()), false, godot::Image::Format::FORMAT_RGB8);
 
 		for (int32_t y = 0; y < m_mapTextureRectPos.getNumQuadrantsPerSize(); y++)
 			for (int32_t x = 0; x < m_mapTextureRectPos.getNumQuadrantsPerSize(); x++)
 			{
 				QuadrantImage quadrantImage = m_quadrantImages[y][x];
 				godot::Rect2i quadrantImageRect(0, 0, quadrantImage.image()->get_size().x, quadrantImage.image()->get_size().y);
-				godot::Vector2i pos(x * int32_t(m_mapTextureRectPos.getQuadrantGlobalSize()), y * int32_t(m_mapTextureRectPos.getQuadrantGlobalSize()));
+				godot::Vector2i pos(x * static_cast<int32_t>(m_mapTextureRectPos.getQuadrantGlobalSize()), y * static_cast<int32_t>(m_mapTextureRectPos.getQuadrantGlobalSize()));
 				rectImage->blit_rect(quadrantImage.image(), quadrantImageRect, pos);
 			}
 
@@ -1221,7 +1221,7 @@ void GDN_TheWorld_Map::MapQuadrantOverride::internalSetName()
 {
 	constexpr size_t NUM_PADDING_ZEROES = 12;
 	std::string strPosX, strPosZ, strLevel;
-	int32_t posX = int32_t(m_quadrantPos.getLowerXGridVertex()), posZ = int32_t(m_quadrantPos.getLowerZGridVertex()), level = int32_t(m_quadrantPos.getLevel());
+	auto posX = static_cast<int32_t>(m_quadrantPos.getLowerXGridVertex()), posZ = static_cast<int32_t>(m_quadrantPos.getLowerZGridVertex()), level = static_cast<int32_t>(m_quadrantPos.getLevel());
 	if (posX < 0)
 		strPosX = "-" + TheWorld_Utils::padIntValueTo(-posX, NUM_PADDING_ZEROES);
 	else
@@ -1476,7 +1476,7 @@ void GDN_TheWorld_Map::resizeRuler(godot::Vector2 newSize)
 		godot::Node* n = nullptr;
 
 		Camera2D* mapCamera = getMapViewer()->getViewer()->MapCamera();
-		GDN_TheWorld_MapCamera* cam = godot::Object::cast_to<GDN_TheWorld_MapCamera>(mapCamera);
+		auto* cam = godot::Object::cast_to<GDN_TheWorld_MapCamera>(mapCamera);
 
 		float zoomFactor = cam->getZoomFactor();
 
@@ -1489,31 +1489,31 @@ void GDN_TheWorld_Map::resizeRuler(godot::Vector2 newSize)
 		const double MapRulerLineWidth = 3;
 
 		n = m_rulerGroup->find_child("MapRulerLabel", true, false);
-		godot::Label* rulerLabel = godot::Object::cast_to<godot::Label>(n);
+		auto* rulerLabel = godot::Object::cast_to<godot::Label>(n);
 		rulerLabel->set_text(labelText.c_str());
 		int32_t fontSize = rulerLabel->get_theme_font_size("font_size");
-		godot::Vector2 minimumRulerLabelSize(real_t(labelText.size() * fontSize), real_t(fontSize));
+		godot::Vector2 minimumRulerLabelSize(static_cast<real_t>(labelText.size() * fontSize), static_cast<real_t>(fontSize));
 		//rulerLabel->set_size(minimumRulerLabelSize);
 
 		n = m_rulerGroup->find_child("MapRulerHLine", true, false);
-		godot::Line2D* rulerHorizontalLine = godot::Object::cast_to<godot::Line2D>(n);
+		auto* rulerHorizontalLine = godot::Object::cast_to<godot::Line2D>(n);
 		rulerHorizontalLine->clear_points();
 		rulerHorizontalLine->add_point(godot::Vector2(0, 0));
 		rulerHorizontalLine->add_point(godot::Vector2(MapRulerHLineSize, 0));
 
 		n = m_rulerGroup->find_child("MapRulerVLine1", true, false);
-		godot::Line2D* rulerVerticalLine1 = godot::Object::cast_to<godot::Line2D>(n);
+		auto* rulerVerticalLine1 = godot::Object::cast_to<godot::Line2D>(n);
 		rulerVerticalLine1->clear_points();
 		rulerVerticalLine1->add_point(godot::Vector2(0, -MapRulerVLineSize / 2));
 		rulerVerticalLine1->add_point(godot::Vector2(0, MapRulerVLineSize / 2));
 
 		n = m_rulerGroup->find_child("MapRulerVLine2", true, false);
-		godot::Line2D* rulerVerticalLine2 = godot::Object::cast_to<godot::Line2D>(n);
+		auto* rulerVerticalLine2 = godot::Object::cast_to<godot::Line2D>(n);
 		rulerVerticalLine2->clear_points();
 		rulerVerticalLine2->add_point(godot::Vector2(MapRulerHLineSize, -MapRulerVLineSize / 2));
 		rulerVerticalLine2->add_point(godot::Vector2(MapRulerHLineSize, MapRulerVLineSize / 2));
 
-		godot::Vector2 minimumRulerSize(MapRulerHLineSize + float(MapRulerLineWidth), MapRulerVLineSize + fontSize);
+		godot::Vector2 minimumRulerSize(MapRulerHLineSize + static_cast<float>(MapRulerLineWidth), MapRulerVLineSize + fontSize);
 		m_rulerGroupCustomMinimumSize = godot::Vector2(TheWorld_Utils::Utils::max2(minimumRulerLabelSize.x, minimumRulerSize.x), TheWorld_Utils::Utils::max2(minimumRulerLabelSize.y, minimumRulerSize.y));
 
 		godot::Vector2 rulerGroupSize = m_rulerGroupCustomMinimumSize;
@@ -1627,7 +1627,7 @@ void GDN_TheWorld_Map::_physics_process(double _delta)
 		godot::Vector2 mousePosInViewport = viewer->getMousePosInViewport();
 		godot::Vector2 mouseGlobalPos = getMousePosInGlobalCoord(mousePosInViewport);
 		godot::Vector2 mouseWorldPos = globalPosToWorldPos(mouseGlobalPos);
-		m_startDragBoxQuadrantPos = TheWorld_Utils::QuadrantPos(mouseWorldPos.x, mouseWorldPos.y, viewer->getLevel(), (int)Globals()->numVerticesPerQuadrantSize(), Globals()->gridStepInWU());
+		m_startDragBoxQuadrantPos = TheWorld_Utils::QuadrantPos(mouseWorldPos.x, mouseWorldPos.y, viewer->getLevel(), static_cast<int>(Globals()->numVerticesPerQuadrantSize()), Globals()->gridStepInWU());
 	}
 
 	if (stopDragging)
@@ -1635,7 +1635,7 @@ void GDN_TheWorld_Map::_physics_process(double _delta)
 		godot::Vector2 mousePosInViewport = viewer->getMousePosInViewport();
 		godot::Vector2 mouseGlobalPos = getMousePosInGlobalCoord(mousePosInViewport);
 		godot::Vector2 mouseWorldPos = globalPosToWorldPos(mouseGlobalPos);
-		m_endDragBoxQuadrantPos = TheWorld_Utils::QuadrantPos(mouseWorldPos.x, mouseWorldPos.y, viewer->getLevel(), (int)Globals()->numVerticesPerQuadrantSize(), Globals()->gridStepInWU());
+		m_endDragBoxQuadrantPos = TheWorld_Utils::QuadrantPos(mouseWorldPos.x, mouseWorldPos.y, viewer->getLevel(), static_cast<int>(Globals()->numVerticesPerQuadrantSize()), Globals()->gridStepInWU());
 	}
 }
 
@@ -1708,7 +1708,7 @@ void GDN_TheWorld_Map::_input(const Ref<InputEvent>& event)
 		godot::Vector2 mousePosInViewport = viewer->getMousePosInViewport();
 		godot::Vector2 mouseGlobalPos = getMousePosInGlobalCoord(mousePosInViewport);
 		godot::Vector2 mouseWorldPos = globalPosToWorldPos(mouseGlobalPos);
-		m_startDragBoxQuadrantPos = TheWorld_Utils::QuadrantPos(mouseWorldPos.x, mouseWorldPos.y, viewer->getLevel(), (int)Globals()->numVerticesPerQuadrantSize(), Globals()->gridStepInWU());
+		m_startDragBoxQuadrantPos = TheWorld_Utils::QuadrantPos(mouseWorldPos.x, mouseWorldPos.y, viewer->getLevel(), static_cast<int>(Globals()->numVerticesPerQuadrantSize()), Globals()->gridStepInWU());
 	}
 
 	if (stopDragging)
@@ -1716,7 +1716,7 @@ void GDN_TheWorld_Map::_input(const Ref<InputEvent>& event)
 		godot::Vector2 mousePosInViewport = viewer->getMousePosInViewport();
 		godot::Vector2 mouseGlobalPos = getMousePosInGlobalCoord(mousePosInViewport);
 		godot::Vector2 mouseWorldPos = globalPosToWorldPos(mouseGlobalPos);
-		m_endDragBoxQuadrantPos = TheWorld_Utils::QuadrantPos(mouseWorldPos.x, mouseWorldPos.y, viewer->getLevel(), (int)Globals()->numVerticesPerQuadrantSize(), Globals()->gridStepInWU());
+		m_endDragBoxQuadrantPos = TheWorld_Utils::QuadrantPos(mouseWorldPos.x, mouseWorldPos.y, viewer->getLevel(), static_cast<int>(Globals()->numVerticesPerQuadrantSize()), Globals()->gridStepInWU());
 	}
 }
 
@@ -1808,7 +1808,7 @@ void GDN_TheWorld_Map::_process(double _delta)
 			godot::Vector2 mousePosInViewport = viewer->getMousePosInViewport();
 			godot::Vector2 mouseGlobalPos = getMousePosInGlobalCoord(mousePosInViewport);
 			godot::Vector2 mouseWorldPos = globalPosToWorldPos(mouseGlobalPos);
-			TheWorld_Utils::QuadrantPos currentDragBoxQuadrantPos = TheWorld_Utils::QuadrantPos(mouseWorldPos.x, mouseWorldPos.y, viewer->getLevel(), (int)Globals()->numVerticesPerQuadrantSize(), Globals()->gridStepInWU());
+			TheWorld_Utils::QuadrantPos currentDragBoxQuadrantPos = TheWorld_Utils::QuadrantPos(mouseWorldPos.x, mouseWorldPos.y, viewer->getLevel(), static_cast<int>(Globals()->numVerticesPerQuadrantSize()), Globals()->gridStepInWU());
 			godot::Vector2 currentEndDragBoxGlobalPos = worldPosToGlobalPos(godot::Vector2(currentDragBoxQuadrantPos.getLowerXGridVertex() + currentDragBoxQuadrantPos.getSizeInWU(), currentDragBoxQuadrantPos.getLowerZGridVertex() + currentDragBoxQuadrantPos.getSizeInWU()));
 			godot::Vector2 rectSize = currentEndDragBoxGlobalPos - rectPos;
 			if (rectSize.x <= 0)
@@ -1857,7 +1857,7 @@ void GDN_TheWorld_Map::_process(double _delta)
 						for (int z = startQuadrantIndexZ; z <= endQuadrantIndexZ; ++z)
 						{
 							// Select/unselect quadrant at (x, z)
-							TheWorld_Utils::QuadrantPos pos = TheWorld_Utils::QuadrantPos(x, z, viewer->getLevel(), (int)Globals()->numVerticesPerQuadrantSize(), Globals()->gridStepInWU());
+							TheWorld_Utils::QuadrantPos pos = TheWorld_Utils::QuadrantPos(x, z, viewer->getLevel(), static_cast<int>(Globals()->numVerticesPerQuadrantSize()), Globals()->gridStepInWU());
 							if (m_dragBoxType == DragBoxType::Select)
 							{
 								viewer->selectMapQuadrantRef(pos);
@@ -1978,10 +1978,10 @@ void GDN_TheWorld_Map::getScreenTextureRects(std::vector<TheWorld_Utils::MapText
 	else
 		mapCameraGlobalPos = mapCamera->getSavedGlobalPosition();
 	TheWorld_Utils::MapTextureRectPos cameraTextureRectGlobalPos(mapCameraGlobalPos.x, mapCameraGlobalPos.y, viewer->getLevel(), getNumQuadrantsPerSize(), getQuadrantGlobalSize(), getQuadrantWorldSize());
-	int32_t numTextureRectsUpToScreenBorder = (int32_t)ceil((cameraTextureRectGlobalPos.getGlobalLowerPosY() - screenRectInGlobalCoord.position.y) / textureRectSize.y);
-	int32_t numTextureRectsDownToScreenBorder = (int32_t)ceil((screenRectInGlobalCoord.get_end().y - cameraTextureRectGlobalPos.getGlobalHigherPosY()) / textureRectSize.y);
-	int32_t numTextureRectsLeftToScreenBorder = (int32_t)ceil((cameraTextureRectGlobalPos.getGlobalLowerPosX() - screenRectInGlobalCoord.position.x) / textureRectSize.x);
-	int32_t numTextureRectsRightToScreenBorder = (int32_t)ceil((screenRectInGlobalCoord.get_end().x - cameraTextureRectGlobalPos.getGlobalHigherPosX()) / textureRectSize.x);
+	auto numTextureRectsUpToScreenBorder = static_cast<int32_t>(ceil((cameraTextureRectGlobalPos.getGlobalLowerPosY() - screenRectInGlobalCoord.position.y) / textureRectSize.y));
+	int32_t numTextureRectsDownToScreenBorder = static_cast<int32_t>(ceil((screenRectInGlobalCoord.get_end().y - cameraTextureRectGlobalPos.getGlobalHigherPosY()) / textureRectSize.y));
+	auto numTextureRectsLeftToScreenBorder = static_cast<int32_t>(ceil((cameraTextureRectGlobalPos.getGlobalLowerPosX() - screenRectInGlobalCoord.position.x) / textureRectSize.x));
+	int32_t numTextureRectsRightToScreenBorder = static_cast<int32_t>(ceil((screenRectInGlobalCoord.get_end().x - cameraTextureRectGlobalPos.getGlobalHigherPosX()) / textureRectSize.x));
 
 	int lowerIndexY = cameraTextureRectGlobalPos.getIdxY() - numTextureRectsUpToScreenBorder;
 	int higherIndexY = cameraTextureRectGlobalPos.getIdxY() + numTextureRectsDownToScreenBorder;
@@ -2026,7 +2026,7 @@ float GDN_TheWorld_Map::getQuadrantWorldSize()
 float GDN_TheWorld_Map::getQuadrantGlobalSize() const
 {
 	//return float(m_mapViewer->getViewer()->getImageNumPixelsPerSize());
-	return float(m_mapViewer->getViewer()->getImageNumPixelsPerSize() - 1);
+	return static_cast<float>(m_mapViewer->getViewer()->getImageNumPixelsPerSize() - 1);
 }
 
 int32_t GDN_TheWorld_Map::getNumQuadrantsPerSize() const
@@ -2043,7 +2043,7 @@ godot::Vector2i GDN_TheWorld_Map::getTextureRectSize() const
 godot::Vector2i GDN_TheWorld_Map::getImageSize() const
 {
 	//return godot::Vector2i(m_mapViewer->getViewer()->getImageMapResolution(), m_mapViewer->getViewer()->getImageMapResolution());
-	return godot::Vector2i((int32_t)getQuadrantGlobalSize(), (int32_t)getQuadrantGlobalSize());
+	return godot::Vector2i(static_cast<int32_t>(getQuadrantGlobalSize()), static_cast<int32_t>(getQuadrantGlobalSize()));
 }
 
 godot::Vector2 GDN_TheWorld_Map::globalPosToWorldPos(godot::Vector2 globalPos)
@@ -2380,7 +2380,7 @@ void GDN_TheWorld_Map::worldQuadrantsMapReset()
 		if (quadrantOverrideItem.second->quadrantActuallyInWorld())
 		{
 			QuadTree* quadTree = worldQuadrantsMap[quadrantOverrideItem.first].get();
-			mapQuadrantOverride->quadrantDepth(quadTree->quadrantDepth(), int(quadTree->numQuadrantsFromCameraQuadrant()));
+			mapQuadrantOverride->quadrantDepth(quadTree->quadrantDepth(), static_cast<int>(quadTree->numQuadrantsFromCameraQuadrant()));
 			if (quadTree->quadrantReady())
 				mapQuadrantOverride->quadrantReady();
 			else
@@ -2466,7 +2466,7 @@ bool GDN_TheWorld_Map::uploadSelectedTextureRect()
 			TheWorld_Utils::serializeToByteStream<size_t>(imageSize, buffer.ptr() + cursor, size);
 			buffer.adjustCursorAndSize(cursor, size);
 			buffer.reserve(cursor + imageSize);		// to avoid memory overflow
-			memcpy(buffer.ptr() + cursor, (char*)imageData.ptr(), imageSize);
+			memcpy(buffer.ptr() + cursor, const_cast<char*>(reinterpret_cast<const char*>(imageData.ptr())), imageSize);
 			buffer.adjustCursorAndSize(cursor, imageSize);
 
 			numSent++;
@@ -2613,7 +2613,7 @@ void GDN_TheWorld_Map::replyFromServer(TheWorld_ClientServer::ClientServerExecut
 			}
 
 			v = reply.getReplyParam(0);
-			std::vector<unsigned char>* _repliedTextureRects = std::get_if<std::vector<unsigned char>>(&v);
+			auto* _repliedTextureRects = std::get_if<std::vector<unsigned char>>(&v);
 			if (_repliedTextureRects == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::uploadTextureRects did not return a std::vector<unsigned char> as first return param");
@@ -2625,22 +2625,22 @@ void GDN_TheWorld_Map::replyFromServer(TheWorld_ClientServer::ClientServerExecut
 			{
 				size_t size = 0;
 				size_t replyCursor = 1;				// bypassing first byte '0'
-				size_t numRepliedTextureRects = TheWorld_Utils::deserializeFromByteStream<size_t>((BYTE*)repliedTextureRects.c_str() + replyCursor, size);
+				auto numRepliedTextureRects = TheWorld_Utils::deserializeFromByteStream<size_t>(reinterpret_cast<BYTE*>(const_cast<char*>(repliedTextureRects.c_str())) + replyCursor, size);
 				replyCursor += size;
 
 				if (numRepliedTextureRects > 0)
 				{
-					size_t repliedMapTextureRectsBufferSize = TheWorld_Utils::deserializeFromByteStream<size_t>((BYTE*)repliedTextureRects.c_str() + replyCursor, size);
+					auto repliedMapTextureRectsBufferSize = TheWorld_Utils::deserializeFromByteStream<size_t>(reinterpret_cast<BYTE*>(const_cast<char*>(repliedTextureRects.c_str())) + replyCursor, size);
 					replyCursor += size;
 
-					TheWorld_Utils::MemoryBuffer repliedMapTextureRectsBuffer((BYTE*)repliedTextureRects.c_str() + replyCursor, repliedMapTextureRectsBufferSize);
+					TheWorld_Utils::MemoryBuffer repliedMapTextureRectsBuffer(reinterpret_cast<BYTE*>(const_cast<char*>(repliedTextureRects.c_str())) + replyCursor, repliedMapTextureRectsBufferSize);
 
 					std::lock_guard<std::recursive_mutex> lock(m_mapViewer->getViewer()->getMainProcessingMutex());
 
 					size_t repliedMapTextureRectsBufferCursor = 0;
 					for (int32_t idx = 0; idx < numRepliedTextureRects; idx++)
 					{
-						size_t mapTextureRectPosBufferSize = TheWorld_Utils::deserializeFromByteStream<size_t>(repliedMapTextureRectsBuffer.ptr() + repliedMapTextureRectsBufferCursor, size);
+						auto mapTextureRectPosBufferSize = TheWorld_Utils::deserializeFromByteStream<size_t>(repliedMapTextureRectsBuffer.ptr() + repliedMapTextureRectsBufferCursor, size);
 						repliedMapTextureRectsBufferCursor += size;
 
 						TheWorld_Utils::MemoryBuffer mapTextureRectPosBuffer(repliedMapTextureRectsBuffer.ptr() + repliedMapTextureRectsBufferCursor, mapTextureRectPosBufferSize);
@@ -2677,7 +2677,7 @@ void GDN_TheWorld_Map::replyFromServer(TheWorld_ClientServer::ClientServerExecut
 			}
 
 			v = reply.getReplyParam(0);
-			std::vector<unsigned char>* _repliedTextureRects = std::get_if<std::vector<unsigned char>>(&v);
+			auto* _repliedTextureRects = std::get_if<std::vector<unsigned char>>(&v);
 			if (_repliedTextureRects == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::uploadTextureRects did not return a std::vector<unsigned char> as first return param");
@@ -2689,15 +2689,15 @@ void GDN_TheWorld_Map::replyFromServer(TheWorld_ClientServer::ClientServerExecut
 			{
 				size_t size = 0;
 				size_t replyCursor = 1;				// bypassing first byte '0'
-				size_t numRepliedTextureRects = TheWorld_Utils::deserializeFromByteStream<size_t>((BYTE*)repliedTextureRects.c_str() + replyCursor, size);
+				auto numRepliedTextureRects = TheWorld_Utils::deserializeFromByteStream<size_t>(reinterpret_cast<BYTE*>(const_cast<char*>(repliedTextureRects.c_str())) + replyCursor, size);
 				replyCursor += size;
 
 				if (numRepliedTextureRects > 0)
 				{
-					size_t repliedMapTextureRectsBufferSize = TheWorld_Utils::deserializeFromByteStream<size_t>((BYTE*)repliedTextureRects.c_str() + replyCursor, size);
+					auto repliedMapTextureRectsBufferSize = TheWorld_Utils::deserializeFromByteStream<size_t>(reinterpret_cast<BYTE*>(const_cast<char*>(repliedTextureRects.c_str())) + replyCursor, size);
 					replyCursor += size;
 
-					TheWorld_Utils::MemoryBuffer repliedMapTextureRectsBuffer((BYTE*)repliedTextureRects.c_str() + replyCursor, repliedMapTextureRectsBufferSize);
+					TheWorld_Utils::MemoryBuffer repliedMapTextureRectsBuffer(reinterpret_cast<BYTE*>(const_cast<char*>(repliedTextureRects.c_str())) + replyCursor, repliedMapTextureRectsBufferSize);
 
 					std::lock_guard<std::recursive_mutex> lock(m_mapViewer->getViewer()->getMainProcessingMutex());
 
@@ -2705,7 +2705,7 @@ void GDN_TheWorld_Map::replyFromServer(TheWorld_ClientServer::ClientServerExecut
 					for (int32_t idx = 0; idx < numRepliedTextureRects; idx++)
 					{
 						// TheWorld_Utils::MapTextureRectPos
-						size_t mapTextureRectPosBufferSize = TheWorld_Utils::deserializeFromByteStream<size_t>(repliedMapTextureRectsBuffer.ptr() + repliedMapTextureRectsBufferCursor, size);
+						auto mapTextureRectPosBufferSize = TheWorld_Utils::deserializeFromByteStream<size_t>(repliedMapTextureRectsBuffer.ptr() + repliedMapTextureRectsBufferCursor, size);
 						repliedMapTextureRectsBufferCursor += size;
 						TheWorld_Utils::MemoryBuffer mapTextureRectPosBuffer(repliedMapTextureRectsBuffer.ptr() + repliedMapTextureRectsBufferCursor, mapTextureRectPosBufferSize);
 						repliedMapTextureRectsBufferCursor += mapTextureRectPosBufferSize;
@@ -2713,7 +2713,7 @@ void GDN_TheWorld_Map::replyFromServer(TheWorld_ClientServer::ClientServerExecut
 						mapTextureRectPos.deserialize(mapTextureRectPosBuffer);
 
 						// Image Buffer
-						size_t imageBufferSize = TheWorld_Utils::deserializeFromByteStream<size_t>(repliedMapTextureRectsBuffer.ptr() + repliedMapTextureRectsBufferCursor, size);
+						auto imageBufferSize = TheWorld_Utils::deserializeFromByteStream<size_t>(repliedMapTextureRectsBuffer.ptr() + repliedMapTextureRectsBufferCursor, size);
 						repliedMapTextureRectsBufferCursor += size;
 						TheWorld_Utils::MemoryBuffer imageBuffer;
 						if (imageBufferSize > 0)
@@ -2723,7 +2723,7 @@ void GDN_TheWorld_Map::replyFromServer(TheWorld_ClientServer::ClientServerExecut
 						}
 
 						// Image Time
-						std::chrono::system_clock::time_point imageTime = TheWorld_Utils::deserializeFromByteStream<std::chrono::system_clock::time_point>(repliedMapTextureRectsBuffer.ptr() + repliedMapTextureRectsBufferCursor, size);
+						auto imageTime = TheWorld_Utils::deserializeFromByteStream<std::chrono::system_clock::time_point>(repliedMapTextureRectsBuffer.ptr() + repliedMapTextureRectsBufferCursor, size);
 						repliedMapTextureRectsBufferCursor += size;
 
 						if (m_mapTextureRectContainer.contains(mapTextureRectPos) and m_mapTextureRectContainer[mapTextureRectPos]->CheckFromServerInProgress())
@@ -2925,7 +2925,7 @@ void GDN_TheWorld_Map::setWorldFlag(godot::String name, godot::Color c, bool set
 	if (worldFlag != nullptr)
 	{
 		godot::Camera3D* worldCamera = getMapViewer()->getViewer()->getWorldCamera2(true);
-		GDN_TheWorld_Camera* cam = godot::Object::cast_to<GDN_TheWorld_Camera>(worldCamera);
+		auto* cam = godot::Object::cast_to<GDN_TheWorld_Camera>(worldCamera);
 		if (cam != nullptr)
 		{
 			godot::Transform3D worldTransform = cam->getWorldTransform();
@@ -3598,12 +3598,12 @@ void GDN_TheWorld_MapModder::startProcessing()
 	m_mapModderViewport->set_use_own_world_3d(true);
 	if (m_initialized == MapType::initializedForGlobalmap)
 	{
-		m_mapModderViewport->set_size(godot::Vector2i(int32_t(m_tileSize + 1), int32_t(m_tileSize + 1)));
+		m_mapModderViewport->set_size(godot::Vector2i(static_cast<int32_t>(m_tileSize + 1), static_cast<int32_t>(m_tileSize + 1)));
 		m_mapModderViewport->set_update_mode(godot::SubViewport::UpdateMode::UPDATE_ALWAYS);
 		m_mapModderViewport->set_debug_draw(godot::Viewport::DebugDraw::DEBUG_DRAW_UNSHADED);
 
 		// assume square buffer
-		m_imageSize = (size_t)sqrt(float(m_quadTree->getQuadrant()->getFloat32HeightsBuffer().size() / sizeof(float)));
+		m_imageSize = static_cast<size_t>(sqrt(static_cast<float>(m_quadTree->getQuadrant()->getFloat32HeightsBuffer().size() / sizeof(float))));
 		my_assert(size_t(pow((float)m_imageSize, 2) * sizeof(float)) == m_quadTree->getQuadrant()->getFloat32HeightsBuffer().size());	// verify buffer is square
 	}
 	//else
@@ -3627,7 +3627,7 @@ void GDN_TheWorld_MapModder::startProcessing()
 	my_assert(viewportSize.x == viewportSize.y);
 	my_assert(m_imageSize >= viewportSize.x);
 
-	size_t numFullTiles = (size_t)std::floor(float(m_imageSize) / float(m_tileSize));
+	auto numFullTiles = static_cast<size_t>(std::floor(static_cast<float>(m_imageSize) / static_cast<float>(m_tileSize)));
 
 	{
 		TheWorld_Utils::GuardProfiler profiler(std::string("MapModder startProcessing 1.1 ") + __FUNCTION__, "Put tiles in queue");
@@ -3686,10 +3686,10 @@ void GDN_TheWorld_MapModder::startProcessing()
 			m_mapModderViewport->add_child(m_terrainPlane);
 
 			{
-				const int32_t numVerticesPerTile = (int32_t)m_tileSize;
+				const auto numVerticesPerTile = static_cast<int32_t>(m_tileSize);
 				const size_t numVerticesPerQuadrant = m_viewer->Globals()->heightmapResolution();
 				//godot::Ref<godot::Mesh> mesh = MeshCache::makeNewFlatChunk(numVerticesPerTile, 0, float(quadrantSize / numVerticesPerTile) * gridStepInWU);
-				godot::Ref<godot::Mesh> mesh = MeshCache::makeNewFlatChunk(numVerticesPerTile, 0, float(numVerticesPerQuadrant / numVerticesPerTile));
+				godot::Ref<godot::Mesh> mesh = MeshCache::makeNewFlatChunk(numVerticesPerTile, 0, static_cast<float>(numVerticesPerQuadrant / numVerticesPerTile));
 				//const int32_t planeResolution = 16;	// WARNING: reducing number of vertices will result very imprecise because, for optimizing normal viewport, splatmap is fetched in vertex shader rather than
 														// in fragment shader (less time) but for this reason splatmap values will result from an interpolation of real splatmap values being very imprecise
 														// calculating globalmap we need more precise calculation of splatmap values so, to use same shader, we have to increment the number of vertices to reduce interpolation effects
@@ -3702,8 +3702,8 @@ void GDN_TheWorld_MapModder::startProcessing()
 			//m_camera->set_projection(godot::Camera3D::ProjectionType::PROJECTION_ORTHOGONAL);
 			m_camera->set_projection(godot::Camera3D::ProjectionType::PROJECTION_PERSPECTIVE);
 			godot::Vector2i viewportSize = m_mapModderViewport->get_size();
-			m_cameraAltitude = (float)m_tileSize * 1.3f;
-			m_camera->set_size(float(viewportSize.x));
+			m_cameraAltitude = static_cast<float>(m_tileSize) * 1.3f;
+			m_camera->set_size(static_cast<float>(viewportSize.x));
 			m_camera->set_near(0.5f);		// 0.1f
 			m_camera->set_far(m_viewer->Globals()->heightmapSizeInWUs() + m_cameraAltitude);	// 20000.0f
 			m_camera->set_current(true);
@@ -3758,7 +3758,7 @@ void GDN_TheWorld_MapModder::startProcessing()
 			//material->set_shader_parameter(SHADER_PARAM_GENERATE_GLOBAL_MAP, true);
 			material->set_shader_parameter(SHADER_PARAM_GRID_STEP_OPTLVL_ZERO, gridStepInWU);
 			material->set_shader_parameter(SHADER_PARAM_MOUSE_HIT_UV_QUADRANT, godot::Vector2(-1, -1));
-			material->set_shader_parameter(SHADER_PARAM_EDITMODE_SELECTED, float(0.0f));
+			material->set_shader_parameter(SHADER_PARAM_EDITMODE_SELECTED, (0.0f));
 			material->set_shader_parameter(SHADER_PARAM_MOUSE_GRID_ON, false);
 			material->set_shader_parameter(SHADER_PARAM_QUAD_BORDER_LINE_THICKNESS, m_viewer->getShaderParamQuadBorderLineThickness());
 			godot::Transform3D t(godot::Basis(), godot::Vector3(0.0f, 0.0f, 0.0f));
@@ -3865,7 +3865,7 @@ void GDN_TheWorld_MapModder::startProcessing()
 				//else
 				{
 					material->set_shader_parameter(SHADER_PARAM_TERRAIN_HEIGHTMAP, heightmapTexture);
-					material->set_shader_parameter(SHADER_EXTRA_VERTICES_ON_HEIGHTMAP, size_t(0));
+					material->set_shader_parameter(SHADER_EXTRA_VERTICES_ON_HEIGHTMAP, static_cast<size_t>(0));
 				}
 			}
 
@@ -3878,7 +3878,7 @@ void GDN_TheWorld_MapModder::startProcessing()
 			//material->set_shader_parameter(SHADER_PARAM_USE_GLOBALMAP, false);			// Disable forced use of globalmap
 			material->set_shader_parameter(SHADER_PARAM_COLORMAP_OPACITY_PER_TEXTURE, godot::Plane(1.0f, 1.0f, 1.0f, 1.0f));	// Notset
 			material->set_shader_parameter(SHADER_PARAM_FORCE_ELEVATION_0, true);
-			material->set_shader_parameter(SHADER_PARAM_VERTICES_PER_CHUNK, (float)m_viewer->Globals()->numVerticesPerChuckSide() + 1.0f);
+			material->set_shader_parameter(SHADER_PARAM_VERTICES_PER_CHUNK, static_cast<float>(m_viewer->Globals()->numVerticesPerChuckSide()) + 1.0f);
 			//material->set_shader_parameter(SHADER_PARAM_VERTICES_PER_QUADRANT, (float)m_viewer->Globals()->numVerticesPerQuadrantSize());
 
 			terrainPlaneMaterial = material;
@@ -3892,10 +3892,10 @@ void GDN_TheWorld_MapModder::startProcessing()
 			m_mapModderViewport->add_child(m_seaPlane);
 
 			{
-				const int32_t numVerticesPerTile = (int32_t)m_tileSize;
+				const auto numVerticesPerTile = static_cast<int32_t>(m_tileSize);
 				const size_t numVerticesPerQuadrant = m_viewer->Globals()->heightmapResolution();
 				//godot::Ref<godot::Mesh> mesh = MeshCache::makeNewFlatChunk(numVerticesPerTile, 0, float(m_tileSize / numVerticesPerTile) * gridStepInWU);
-				godot::Ref<godot::Mesh> mesh = MeshCache::makeNewFlatChunk(numVerticesPerTile, 0, float(numVerticesPerQuadrant / numVerticesPerTile));
+				godot::Ref<godot::Mesh> mesh = MeshCache::makeNewFlatChunk(numVerticesPerTile, 0, static_cast<float>(numVerticesPerQuadrant / numVerticesPerTile));
 				//const int32_t planeResolution = 16;	// WARNING: reducing number of vertices will result very imprecise because, for optimizing normal viewport, splatmap is fetched in vertex shader rather than
 														// in fragment shader (less time) but for this reason splatmap values will result from an interpolation of real splatmap values being very imprecise
 														// calculating globalmap we need more precise calculation of splatmap values so, to use same shader, we have to increment the number of vertices to reduce interpolation effects
@@ -3909,7 +3909,7 @@ void GDN_TheWorld_MapModder::startProcessing()
 			{
 				TheWorld_Utils::GuardProfiler profiler(std::string("MapModder startProcessing 1.7 ") + __FUNCTION__, "globalmap Material stuff");
 
-				int numVerticesPerQuadrantSize = (int)m_viewer->Globals()->numVerticesPerQuadrantSize();
+				int numVerticesPerQuadrantSize = static_cast<int>(m_viewer->Globals()->numVerticesPerQuadrantSize());
 
 				godot::Ref<godot::ShaderMaterial> currentMaterial = m_quadTree->getQuadrant()->getShaderTerrainData()->getGlobalmapSeaMaterial();
 				godot::Ref<godot::ShaderMaterial> material = memnew(godot::ShaderMaterial);
@@ -3917,9 +3917,9 @@ void GDN_TheWorld_MapModder::startProcessing()
 				material->set_shader_parameter(SHADER_PARAM_GENERATE_GLOBAL_MAP, true);
 				material->set_shader_parameter(SHADER_PARAM_GRID_STEP_OPTLVL_ZERO, gridStepInWU);
 				material->set_shader_parameter(SHADER_PARAM_MOUSE_HIT_UV_QUADRANT, godot::Vector2(-1, -1));
-				material->set_shader_parameter(SHADER_PARAM_EDITMODE_SELECTED, float(0.0f));
+				material->set_shader_parameter(SHADER_PARAM_EDITMODE_SELECTED, (0.0f));
 				material->set_shader_parameter(SHADER_PARAM_QUADRANT_SIZE, m_viewer->Globals()->heightmapSizeInWUs());
-				material->set_shader_parameter(SHADER_PARAM_VERTICES_PER_CHUNK, (float)numVerticesPerQuadrantSize);	// useless as it is used in show chunks mode which is inhibited when generating global map
+				material->set_shader_parameter(SHADER_PARAM_VERTICES_PER_CHUNK, static_cast<float>(numVerticesPerQuadrantSize));	// useless as it is used in show chunks mode which is inhibited when generating global map
 				//material->set_shader_parameter(SHADER_PARAM_VERTICES_PER_QUADRANT, (float)numVerticesPerQuadrantSize);
 				material->set_shader_parameter(SHADER_PARAM_MOUSE_GRID_ON, false);
 				material->set_shader_parameter(SHADER_PARAM_QUAD_BORDER_LINE_THICKNESS, m_viewer->getShaderParamQuadBorderLineThickness());
@@ -4263,15 +4263,15 @@ void GDN_TheWorld_MapModder::_process(double _delta)
 		{
 			//godot::Ref<godot::Image> im = godot::Image::create((int32_t)m_imageSize, (int32_t)m_imageSize, false, viewportImageFormat);
 			//m_outImage = im;
-			m_outImage = godot::Image::create((int32_t)m_imageSize, (int32_t)m_imageSize, false, viewportImageFormat);
+			m_outImage = godot::Image::create(static_cast<int32_t>(m_imageSize), static_cast<int32_t>(m_imageSize), false, viewportImageFormat);
 			m_outImageValid = true;
 		}
 
-		godot::Vector2i pos = m_currentTile * (int32_t)m_tileSize;
+		godot::Vector2i pos = m_currentTile * static_cast<int32_t>(m_tileSize);
 		int32_t w = viewportImage->get_width();
 		int32_t h = viewportImage->get_height();
 		// pixels on border (border size = m_viewportBorder) are colculated but are ignored as they exceed the tile
-		m_outImage->blit_rect(viewportImage, godot::Rect2i((int32_t)m_viewportBorder, (int32_t)m_viewportBorder, w - (int32_t)m_viewportBorder, h - (int32_t)m_viewportBorder), pos);
+		m_outImage->blit_rect(viewportImage, godot::Rect2i(static_cast<int32_t>(m_viewportBorder), static_cast<int32_t>(m_viewportBorder), w - static_cast<int32_t>(m_viewportBorder), h - static_cast<int32_t>(m_viewportBorder)), pos);
 
 		if (m_tiles.contains(m_currentTile) && m_tiles[m_currentTile] == c_tileStatusProcessing)
 			m_tiles.erase(m_currentTile);
@@ -4289,8 +4289,8 @@ void GDN_TheWorld_MapModder::_process(double _delta)
 			if (m_initialized == MapType::initializedForGlobalmap)
 			{
 				float gridStepInWU = m_viewer->Globals()->gridStepInWU();
-				godot::Vector2 origin = tile * (int32_t)m_tileSize;
-				godot::Vector2 center = origin + (0.5f * godot::Vector2((float)m_mapModderViewport->get_size().x, (float)m_mapModderViewport->get_size().y));
+				godot::Vector2 origin = tile * static_cast<int32_t>(m_tileSize);
+				godot::Vector2 center = origin + (0.5f * godot::Vector2(static_cast<float>(m_mapModderViewport->get_size().x), static_cast<float>(m_mapModderViewport->get_size().y)));
 				origin *= gridStepInWU;
 				center *= gridStepInWU;
 				m_camera->set_position(godot::Vector3(center.x, m_cameraAltitude, center.y));
@@ -4300,7 +4300,7 @@ void GDN_TheWorld_MapModder::_process(double _delta)
 			}
 			else
 			{
-				godot::Vector2 pos = (godot::Vector2((float)tile.x, (float)tile.y) * (float)m_tileSize * -1) + godot::Vector2((float)m_viewportBorder, (float)m_viewportBorder);
+				godot::Vector2 pos = (godot::Vector2(static_cast<float>(tile.x), static_cast<float>(tile.y)) * static_cast<float>(m_tileSize) * -1) + godot::Vector2(static_cast<float>(m_viewportBorder), static_cast<float>(m_viewportBorder));
 				m_map->set_position(pos);
 				m_mapModderViewport->set_update_mode(godot::SubViewport::UpdateMode::UPDATE_ONCE);
 			}
@@ -4313,7 +4313,7 @@ void GDN_TheWorld_MapModder::_process(double _delta)
 		{
 			set_process(false);
 			if (m_signalRequired)
-				call_deferred("emit_signal", "tw_modder_work_done", (int32_t)m_initialized, m_quadTree->getQuadrant()->getPos().getLowerXGridVertex(), m_quadTree->getQuadrant()->getPos().getLowerZGridVertex(), m_quadTree->getQuadrant()->getPos().getNumVerticesPerSize(), m_quadTree->getQuadrant()->getPos().getLevel(), m_quadTree->getQuadrant()->getPos().getGridStepInWU());
+				call_deferred("emit_signal", "tw_modder_work_done", static_cast<int32_t>(m_initialized), m_quadTree->getQuadrant()->getPos().getLowerXGridVertex(), m_quadTree->getQuadrant()->getPos().getLowerZGridVertex(), m_quadTree->getQuadrant()->getPos().getNumVerticesPerSize(), m_quadTree->getQuadrant()->getPos().getLevel(), m_quadTree->getQuadrant()->getPos().getGridStepInWU());
 		}
 	}
 }
@@ -4339,7 +4339,7 @@ void GDN_TheWorld_Viewer::ProcessSteps::finalizeCurrentExecution()
 	size_t previousStepElapsedFromProcessStart = 0;
 	for (auto& processStep : stepsInLastExecutionSortedByPartialElapsed)
 	{
-		m_steps[int(processStep.getIdx())].finalizeCurrentExecution(previousStepElapsedFromProcessStart);
+		m_steps[static_cast<int>(processStep.getIdx())].finalizeCurrentExecution(previousStepElapsedFromProcessStart);
 	}
 
 	if (m_stepsOrder.empty())
@@ -4347,7 +4347,7 @@ void GDN_TheWorld_Viewer::ProcessSteps::finalizeCurrentExecution()
 		for (auto& processStep : stepsInLastExecutionSortedByPartialElapsed)
 		{
 			m_stepsOrder.push_back(processStep.getIdx());
-			m_steps[int(processStep.getIdx())].setInOrdering(true);
+			m_steps[static_cast<int>(processStep.getIdx())].setInOrdering(true);
 		}
 	}
 	else
@@ -4358,8 +4358,8 @@ void GDN_TheWorld_Viewer::ProcessSteps::finalizeCurrentExecution()
 			{
 				if (stepsInLastExecutionSortedByPartialElapsed.size() > idx + 1)
 				{ 
-					std::list<ProcessStep::ProcessStepIdx>::iterator itNext = m_stepsOrder.end();
-					for (std::list<ProcessStep::ProcessStepIdx>::iterator it = m_stepsOrder.begin(); it != m_stepsOrder.end(); it++)
+					auto itNext = m_stepsOrder.end();
+					for (auto it = m_stepsOrder.begin(); it != m_stepsOrder.end(); it++)
 					{
 						if (*it == stepsInLastExecutionSortedByPartialElapsed[idx + 1].getIdx())
 						{
@@ -4370,7 +4370,7 @@ void GDN_TheWorld_Viewer::ProcessSteps::finalizeCurrentExecution()
 					if (itNext != m_stepsOrder.end())
 					{
 						m_stepsOrder.insert(itNext, stepsInLastExecutionSortedByPartialElapsed[idx].getIdx());
-						m_steps[int(stepsInLastExecutionSortedByPartialElapsed[idx].getIdx())].setInOrdering(true);
+						m_steps[static_cast<int>(stepsInLastExecutionSortedByPartialElapsed[idx].getIdx())].setInOrdering(true);
 					}
 				}
 			}
@@ -4674,7 +4674,7 @@ void GDN_TheWorld_Viewer::quadrantModderWorkDone(int32_t map_type, float x, floa
 	
 	bool save = false;
 
-	enum GDN_TheWorld_MapModder::MapType mapType = (enum GDN_TheWorld_MapModder::MapType)map_type;
+	auto mapType = static_cast<enum GDN_TheWorld_MapModder::MapType>(map_type);
 	if (mapType == GDN_TheWorld_MapModder::MapType::initializedForGlobalmap)
 	{
 		TheWorld_Utils::MemoryBuffer* cookedGlobalmap = mapModder->getOutBuffer();
@@ -4685,7 +4685,7 @@ void GDN_TheWorld_Viewer::quadrantModderWorkDone(int32_t map_type, float x, floa
 		//memcpy(globalmapBuffer.ptr(), cookedGlobalmap->ptr(), cookedGlobalmap->size());
 		//globalmapBuffer.adjustSize(cookedGlobalmap->size());
 
-		size_t imageResolution = Globals()->resolutionForOptimizationLevel((size_t)MapQuadrantImagesMap::getMapQuadrantOptimizationLevel());
+		size_t imageResolution = Globals()->resolutionForOptimizationLevel(static_cast<size_t>(MapQuadrantImagesMap::getMapQuadrantOptimizationLevel()));
 		godot::Ref<godot::Image> quadrantMapImage = MapQuadrantImage::quadrantMapBufferToQuadrantMapImage(*cookedGlobalmap, Globals()->numVerticesPerQuadrantSize(), imageResolution);
 		godot::PackedByteArray quadrantMapImageData = quadrantMapImage->get_data();
 		//std::string outFileName = quadTree->getQuadrant()->getCacheFilePath() + ".map2.png";	// DEBUG
@@ -4695,7 +4695,7 @@ void GDN_TheWorld_Viewer::quadrantModderWorkDone(int32_t map_type, float x, floa
 		globalmapBuffer.serializeToBufferAndTruncate<int32_t>(quadrantMapImage->get_width(), offset);
 		globalmapBuffer.serializeToBufferAndTruncate<int32_t>(quadrantMapImage->get_format(), offset);
 		globalmapBuffer.serializeToBufferAndTruncate<int64_t>(quadrantMapImageData.size(), offset);
-		globalmapBuffer.serializeToBufferAndTruncate((BYTE*)quadrantMapImageData.ptr(), quadrantMapImageData.size(), offset);
+		globalmapBuffer.serializeToBufferAndTruncate(const_cast<BYTE*>(quadrantMapImageData.ptr()), quadrantMapImageData.size(), offset);
 
 		mapModder->deinitRequired(true);
 
@@ -4904,7 +4904,7 @@ constexpr float SATELLITE_VIEW_CONTROL_DISTANCE_FROM_BORDER = 5;
 
 void GDN_TheWorld_Viewer::setEditor3dOverlay(godot::Object* editor3dOverlay)
 {
-	m_editor3dOverlay = (godot::Control*)editor3dOverlay;
+	m_editor3dOverlay = static_cast<godot::Control*>(editor3dOverlay);
 	
 	// putting hudControls child of editor3dOverlay makes overlay gui hang
 	if (isInEditor() and m_editor3dOverlay != nullptr)
@@ -5707,15 +5707,15 @@ void GDN_TheWorld_Viewer::adjustEnvironment()
 		getChildrenOfType<godot::WorldEnvironment>(worldEnvironmentNodes);
 		if (worldEnvironmentNodes.size() > 0)
 		{
-			godot::WorldEnvironment* worldEnv = godot::Object::cast_to<godot::WorldEnvironment>(worldEnvironmentNodes[0]);
+			auto* worldEnv = godot::Object::cast_to<godot::WorldEnvironment>(worldEnvironmentNodes[0]);
 			if (worldEnv != nullptr)
 			{
 				godot::Ref<godot::Environment> env = worldEnv->get_environment();
 				if (env != nullptr)
 				{
 					float fogDistanceFactor = Globals()->getParamFogDistanceFactor();
-					float fogDepthBegin = float(50000 / 12) * getMaxDepthQuadOnPerimeter() * fogDistanceFactor;	// 53000
-					float fogDepthEnd = float(60000 / 12) * getMaxDepthQuadOnPerimeter() * fogDistanceFactor;
+					float fogDepthBegin = static_cast<float>(50000 / 12) * getMaxDepthQuadOnPerimeter() * fogDistanceFactor;	// 53000
+					float fogDepthEnd = static_cast<float>(60000 / 12) * getMaxDepthQuadOnPerimeter() * fogDistanceFactor;
 					env->set_fog_enabled(Globals()->getParamShowFog());
 					env->set_fog_mode(godot::Environment::FogMode::FOG_MODE_DEPTH);
 					env->set_fog_density(1.0);
@@ -5731,12 +5731,12 @@ void GDN_TheWorld_Viewer::adjustEnvironment()
 void GDN_TheWorld_Viewer::preDeinit()
 {
 	enum TheWorldStatus status = Globals()->status();
-	if ((int)status >= (int)TheWorldStatus::worldDeployInProgress)
+	if (static_cast<int>(status) >= static_cast<int>(TheWorldStatus::worldDeployInProgress))
 	{
-		while ((int)Globals()->status() >= (int)TheWorldStatus::worldDeployInProgress)
+		while (static_cast<int>(Globals()->status()) >= static_cast<int>(TheWorldStatus::worldDeployInProgress))
 		{
 			status = Globals()->status();
-			if ((int)status < (int)TheWorldStatus::worldUnDeployInProgress)
+			if (static_cast<int>(status) < static_cast<int>(TheWorldStatus::worldUnDeployInProgress))
 				undeployWorld();
 
 			status = Globals()->status();
@@ -5834,7 +5834,7 @@ void GDN_TheWorld_Viewer::deinit()
 		//{
 		// useless as at this point m_worldQuadrantsMap is empty because it has been cleared during undeploy reply from server
 		std::lock_guard<std::recursive_mutex> lock(m_mtxQuadrantsAndMainProcessing);
-		for (WorldQuadrantsMap::iterator itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
+		for (auto itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
 		{
 			if (!itQuadTree->second->isValid())
 				continue;
@@ -5908,7 +5908,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 		if (method == THEWORLD_CLIENTSERVER_METHOD_MAPM_SYNC)
 		{
 			ClientServerVariant v = reply.getInputParam(3);
-			std::vector<unsigned char>* _clientQuadrants = std::get_if<std::vector<unsigned char>>(&v);
+			auto* _clientQuadrants = std::get_if<std::vector<unsigned char>>(&v);
 			if (_clientQuadrants != nullptr)
 			{
 				std::string clientQuadrants((*_clientQuadrants).begin(), (*_clientQuadrants).end());
@@ -5935,7 +5935,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 				GDN_TheWorld_Globals* globals = Globals();
 				if (globals != nullptr)
 				{
-					std::string msg = std::string("GDN_TheWorld_Viewer::replyFromServer - ") + THEWORLD_CLIENTSERVER_METHOD_MAPM_GETQUADRANTBUFFER + " - Status=" + std::to_string(int(status)) + " (" + globals->statusStr(status) + "): cannot proceed deploying quadrant";
+					std::string msg = std::string("GDN_TheWorld_Viewer::replyFromServer - ") + THEWORLD_CLIENTSERVER_METHOD_MAPM_GETQUADRANTBUFFER + " - Status=" + std::to_string(static_cast<int>(status)) + " (" + globals->statusStr(status) + "): cannot proceed deploying quadrant";
 					globals->debugPrint(msg.c_str());
 				}
 			}
@@ -6413,7 +6413,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 			}
 			float cameraRoll = *_cameraRoll;
 
-			TheWorld_Utils::QuadrantPos quadrantPos(cameraPosX, cameraPosZ, level, (int)numVerticesPerSize, gridStepInWU);
+			TheWorld_Utils::QuadrantPos quadrantPos(cameraPosX, cameraPosZ, level, static_cast<int>(numVerticesPerSize), gridStepInWU);
 			quadrantPos.setTag("Camera");
 
 			size_t maxThreads;
@@ -6546,7 +6546,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 			{
 				std::lock_guard<std::recursive_mutex> lock(m_mtxQuadrantsAndMainProcessing);
 
-				for (WorldQuadrantsMap::iterator itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
+				for (auto itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
 				{
 					if (!itQuadTree->second->isValid())
 						continue;
@@ -6616,7 +6616,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 			}
 
 			v = reply.getInputParam(3);
-			std::vector<unsigned char>* _clientQuadrants = std::get_if<std::vector<unsigned char>>(&v);
+			auto* _clientQuadrants = std::get_if<std::vector<unsigned char>>(&v);
 			if (_clientQuadrants == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::sync did not return a std::vector<unsigned char> as fourth input param");
@@ -6625,7 +6625,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 			std::string clientQuadrants((*_clientQuadrants).begin(), (*_clientQuadrants).end());
 
 			v = reply.getInputParam(5);
-			std::vector<unsigned char>* _mapTextureRects = std::get_if<std::vector<unsigned char>>(&v);
+			auto* _mapTextureRects = std::get_if<std::vector<unsigned char>>(&v);
 			if (_mapTextureRects == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::sync did not return a std::vector<unsigned char> as sisxth input param");
@@ -6634,7 +6634,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 			std::string mapTextureRects((*_mapTextureRects).begin(), (*_mapTextureRects).end());
 
 			v = reply.getReplyParam(0);
-			std::vector<unsigned char>* _replyClientQuadrants = std::get_if<std::vector<unsigned char>>(&v);
+			auto* _replyClientQuadrants = std::get_if<std::vector<unsigned char>>(&v);
 			if (_replyClientQuadrants == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::sync did not return a std::vector<unsigned char> as first return param");
@@ -6643,7 +6643,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 			std::string replyClientQuadrants((*_replyClientQuadrants).begin(), (*_replyClientQuadrants).end());
 
 			v = reply.getReplyParam(1);
-			std::vector<unsigned char>* _replyProceGenStatus = std::get_if<std::vector<unsigned char>>(&v);
+			auto* _replyProceGenStatus = std::get_if<std::vector<unsigned char>>(&v);
 			if (_replyProceGenStatus == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::sync did not return a std::vector<unsigned char> as second return param");
@@ -6652,7 +6652,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 			std::string replyProceGenStatus((*_replyProceGenStatus).begin(), (*_replyProceGenStatus).end());
 
 			v = reply.getReplyParam(2);
-			std::vector<unsigned char>* _replyExtraQuadrants = std::get_if<std::vector<unsigned char>>(&v);
+			auto* _replyExtraQuadrants = std::get_if<std::vector<unsigned char>>(&v);
 			if (_replyExtraQuadrants == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::sync did not return a std::vector<unsigned char> as third return param");
@@ -6661,7 +6661,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 			std::string replyExtraQuadrants((*_replyExtraQuadrants).begin(), (*_replyExtraQuadrants).end());
 
 			v = reply.getReplyParam(3);
-			std::vector<unsigned char>* _replyMapTextureRects = std::get_if<std::vector<unsigned char>>(&v);
+			auto* _replyMapTextureRects = std::get_if<std::vector<unsigned char>>(&v);
 			if (_replyMapTextureRects == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::sync did not return a std::vector<unsigned char> as fourth return param");
@@ -6680,11 +6680,11 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 					//size_t l1 = clientQuadrants.size();	// DEBUG
 					//size_t l2 = replyQuadrants.size();	// DEBUG
 					size_t clientQuadrantsCursor = 1;	// bypassing first byte '0'
-					size_t numClientQuadrants = TheWorld_Utils::deserializeFromByteStream<size_t>((BYTE*)clientQuadrants.c_str() + clientQuadrantsCursor, size);
+					auto numClientQuadrants = TheWorld_Utils::deserializeFromByteStream<size_t>(reinterpret_cast<BYTE*>(const_cast<char*>(clientQuadrants.c_str())) + clientQuadrantsCursor, size);
 					clientQuadrantsCursor += size;
 
 					size_t replyCursor = 1;				// bypassing first byte '0'
-					size_t numReplyQuadrants = TheWorld_Utils::deserializeFromByteStream<size_t>((BYTE*)replyClientQuadrants.c_str() + replyCursor, size);
+					auto numReplyQuadrants = TheWorld_Utils::deserializeFromByteStream<size_t>(reinterpret_cast<BYTE*>(const_cast<char*>(replyClientQuadrants.c_str())) + replyCursor, size);
 					replyCursor += size;
 
 					if (numClientQuadrants != numReplyQuadrants)
@@ -6694,22 +6694,22 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 					{
 						for (size_t idx = 0; idx < numClientQuadrants; idx++)
 						{
-							size_t quadrantPosSize = TheWorld_Utils::deserializeFromByteStream<size_t>((BYTE*)clientQuadrants.c_str() + clientQuadrantsCursor, size);
+							auto quadrantPosSize = TheWorld_Utils::deserializeFromByteStream<size_t>(reinterpret_cast<BYTE*>(const_cast<char*>(clientQuadrants.c_str())) + clientQuadrantsCursor, size);
 							clientQuadrantsCursor += size;
 
-							TheWorld_Utils::MemoryBuffer tmpBuffer((BYTE*)clientQuadrants.c_str() + clientQuadrantsCursor, quadrantPosSize);
+							TheWorld_Utils::MemoryBuffer tmpBuffer(reinterpret_cast<BYTE*>(const_cast<char*>(clientQuadrants.c_str())) + clientQuadrantsCursor, quadrantPosSize);
 							clientQuadrantsCursor += quadrantPosSize;
 
 							TheWorld_Utils::QuadrantPos pos;
 							pos.deserialize(tmpBuffer);
 
-							size_t meshIdSize = TheWorld_Utils::deserializeFromByteStream<size_t>((BYTE*)clientQuadrants.c_str() + clientQuadrantsCursor, size);
+							auto meshIdSize = TheWorld_Utils::deserializeFromByteStream<size_t>(reinterpret_cast<BYTE*>(const_cast<char*>(clientQuadrants.c_str())) + clientQuadrantsCursor, size);
 							clientQuadrantsCursor += size;
 
-							std::string clientMeshId((char*)clientQuadrants.c_str() + clientQuadrantsCursor, meshIdSize);
+							std::string clientMeshId(const_cast<char*>(clientQuadrants.c_str()) + clientQuadrantsCursor, meshIdSize);
 							clientQuadrantsCursor += meshIdSize;
 
-							bool quadrantRefreshNeeded = TheWorld_Utils::deserializeFromByteStream<bool>((BYTE*)replyClientQuadrants.c_str() + replyCursor, size);
+							bool quadrantRefreshNeeded = TheWorld_Utils::deserializeFromByteStream<bool>(reinterpret_cast<BYTE*>(const_cast<char*>(replyClientQuadrants.c_str())) + replyCursor, size);
 							replyCursor += size;
 
 							if (quadrantRefreshNeeded)
@@ -6742,31 +6742,31 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 					size_t size = 0;
 
 					size_t mapTextureRectsCursor = 1;	// bypassing first byte '0'
-					TheWorld_Utils::deserializeFromByteStream<size_t>((BYTE*)mapTextureRects.c_str() + mapTextureRectsCursor, size);
+					TheWorld_Utils::deserializeFromByteStream<size_t>(reinterpret_cast<BYTE*>(const_cast<char*>(mapTextureRects.c_str())) + mapTextureRectsCursor, size);
 					mapTextureRectsCursor += size;
 
 					size_t replyMapTextureRectsCursor = 1;	// bypassing first byte '0'
-					size_t numMapTextureRectsReplied = TheWorld_Utils::deserializeFromByteStream<size_t>((BYTE*)replyMapTextureRects.c_str() + replyMapTextureRectsCursor, size);
+					auto numMapTextureRectsReplied = TheWorld_Utils::deserializeFromByteStream<size_t>(reinterpret_cast<BYTE*>(const_cast<char*>(replyMapTextureRects.c_str())) + replyMapTextureRectsCursor, size);
 					replyMapTextureRectsCursor += size;
 
 					for (int idx = 0; idx < numMapTextureRectsReplied; idx++)
 					{
-						size_t mapTextureRectPosSize = TheWorld_Utils::deserializeFromByteStream<size_t>((BYTE*)mapTextureRects.c_str() + mapTextureRectsCursor, size);
+						auto mapTextureRectPosSize = TheWorld_Utils::deserializeFromByteStream<size_t>(reinterpret_cast<BYTE*>(const_cast<char*>(mapTextureRects.c_str())) + mapTextureRectsCursor, size);
 						mapTextureRectsCursor += size;
 
-						TheWorld_Utils::MemoryBuffer tmpBuffer((BYTE*)mapTextureRects.c_str() + mapTextureRectsCursor, mapTextureRectPosSize);
+						TheWorld_Utils::MemoryBuffer tmpBuffer(reinterpret_cast<BYTE*>(const_cast<char*>(mapTextureRects.c_str())) + mapTextureRectsCursor, mapTextureRectPosSize);
 						mapTextureRectsCursor += mapTextureRectPosSize;
 
 						TheWorld_Utils::MapTextureRectPos pos;
 						pos.deserialize(tmpBuffer);
 
-						size_t fileTimeSize = TheWorld_Utils::deserializeFromByteStream<size_t>((BYTE*)mapTextureRects.c_str() + mapTextureRectsCursor, size);
+						auto fileTimeSize = TheWorld_Utils::deserializeFromByteStream<size_t>(reinterpret_cast<BYTE*>(const_cast<char*>(mapTextureRects.c_str())) + mapTextureRectsCursor, size);
 						mapTextureRectsCursor += size;
 
 						std::string fileTime(mapTextureRects.c_str() + mapTextureRectsCursor, fileTimeSize);
 						mapTextureRectsCursor += fileTimeSize;
 
-						bool refreshRequired = TheWorld_Utils::deserializeFromByteStream<bool>((BYTE*)replyMapTextureRects.c_str() + replyMapTextureRectsCursor, size);
+						bool refreshRequired = TheWorld_Utils::deserializeFromByteStream<bool>(reinterpret_cast<BYTE*>(const_cast<char*>(replyMapTextureRects.c_str())) + replyMapTextureRectsCursor, size);
 						replyMapTextureRectsCursor += size;
 
 						if (refreshRequired)
@@ -6791,14 +6791,14 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 				{
 					size_t size = 0;
 					size_t proceGenStatusCursor = 0;
-					size_t numProceGenStatus = TheWorld_Utils::deserializeFromByteStream<size_t>((BYTE*)replyProceGenStatus.c_str() + proceGenStatusCursor, size);
+					auto numProceGenStatus = TheWorld_Utils::deserializeFromByteStream<size_t>(reinterpret_cast<BYTE*>(const_cast<char*>(replyProceGenStatus.c_str())) + proceGenStatusCursor, size);
 					proceGenStatusCursor += size;
 					if (numProceGenStatus > 0)
 					{
 						bool _serverGenerationInProgress = false;
 						for (int idx = 0; idx < numProceGenStatus; idx++)
 						{
-							TheWorld_Utils::MapManagerProceduralGenerationStatus procGenStatus = TheWorld_Utils::deserializeFromByteStream<TheWorld_Utils::MapManagerProceduralGenerationStatus>((BYTE*)replyProceGenStatus.c_str() + proceGenStatusCursor, size);
+							auto procGenStatus = TheWorld_Utils::deserializeFromByteStream<TheWorld_Utils::MapManagerProceduralGenerationStatus>(reinterpret_cast<BYTE*>(const_cast<char*>(replyProceGenStatus.c_str())) + proceGenStatusCursor, size);
 							proceGenStatusCursor += size;
 							if (procGenStatus.m_proceduralProcessingInProgress or procGenStatus.m_numQuadrantsToElabClientSide > 0)
 								_serverGenerationInProgress = true;
@@ -6831,15 +6831,15 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 				{
 					size_t size = 0;
 					size_t extraQuadrantsCursor = 0;
-					size_t numExtraQuadrants = TheWorld_Utils::deserializeFromByteStream<size_t>((BYTE*)replyExtraQuadrants.c_str() + extraQuadrantsCursor, size);
+					auto numExtraQuadrants = TheWorld_Utils::deserializeFromByteStream<size_t>(reinterpret_cast<BYTE*>(const_cast<char*>(replyExtraQuadrants.c_str())) + extraQuadrantsCursor, size);
 					extraQuadrantsCursor += size;
 
 					for (int idx = 0; idx < numExtraQuadrants; idx++)
 					{
-						size_t posSize = TheWorld_Utils::deserializeFromByteStream<size_t>((BYTE*)replyExtraQuadrants.c_str() + extraQuadrantsCursor, size);
+						auto posSize = TheWorld_Utils::deserializeFromByteStream<size_t>(reinterpret_cast<BYTE*>(const_cast<char*>(replyExtraQuadrants.c_str())) + extraQuadrantsCursor, size);
 						extraQuadrantsCursor += size;
 
-						TheWorld_Utils::MemoryBuffer tmpBuffer((BYTE*)replyExtraQuadrants.c_str() + extraQuadrantsCursor, posSize);
+						TheWorld_Utils::MemoryBuffer tmpBuffer(reinterpret_cast<BYTE*>(const_cast<char*>(replyExtraQuadrants.c_str())) + extraQuadrantsCursor, posSize);
 						extraQuadrantsCursor += posSize;
 
 						TheWorld_Utils::QuadrantPos pos;
@@ -6999,7 +6999,7 @@ QuadTree* GDN_TheWorld_Viewer::getCameraQuadrant(godot::Camera3D* camera)
 		camera = getWorldCamera2(true);
 	godot::Vector3 cameraGlobalPos = camera->get_global_position();
 	godot::Vector3 cameraWorldPos = globalPosToWorldPos(cameraGlobalPos);
-	TheWorld_Utils::QuadrantPos quadrantPos(cameraWorldPos.x, cameraWorldPos.z, m_worldViewerLevel, (int)globals->numVerticesPerQuadrantSize(), globals->gridStepInWU());
+	TheWorld_Utils::QuadrantPos quadrantPos(cameraWorldPos.x, cameraWorldPos.z, m_worldViewerLevel, static_cast<int>(globals->numVerticesPerQuadrantSize()), globals->gridStepInWU());
 	std::lock_guard<std::recursive_mutex> lock(m_mtxQuadrantsAndMainProcessing);
 	if (m_worldQuadrantsMap.contains(quadrantPos))
 	{
@@ -7047,7 +7047,7 @@ bool GDN_TheWorld_Viewer::setWorldCameraWorldPos(godot::Vector2 worldPos, float 
 		float cameraAltitude = altitudeFromTerrain;
 
 		// get quadrant containing requested pos
-		TheWorld_Utils::QuadrantPos quadrantPos(worldPos.x, worldPos.y, m_worldViewerLevel, (int)globals->numVerticesPerQuadrantSize(), globals->gridStepInWU());
+		TheWorld_Utils::QuadrantPos quadrantPos(worldPos.x, worldPos.y, m_worldViewerLevel, static_cast<int>(globals->numVerticesPerQuadrantSize()), globals->gridStepInWU());
 		std::lock_guard<std::recursive_mutex> lock(m_mtxQuadrantsAndMainProcessing);
 		if (m_worldQuadrantsMap.contains(quadrantPos))
 		{
@@ -7108,7 +7108,7 @@ bool GDN_TheWorld_Viewer::setWorldCameraWorldPos(godot::Vector2 worldPos, float 
 			checkNewVisibleQuadrantsRectSize(newCameraT, oldCameraT);
 			if (adjustPositionOnTerrain)
 			{
-				GDN_TheWorld_Camera* cam = godot::Object::cast_to<GDN_TheWorld_Camera>(activeWorldCamera);
+				auto* cam = godot::Object::cast_to<GDN_TheWorld_Camera>(activeWorldCamera);
 				if (cam != nullptr)
 				{
 					cam->adjustPositionOnTerrainRequired(true, overSea);
@@ -7149,7 +7149,7 @@ void GDN_TheWorld_Viewer::doSelectWorldQuadrant(TheWorld_Utils::QuadrantPos& pos
 	if (not sameQuadrant)
 	{
 		std::lock_guard<std::recursive_mutex> lock(m_mtxQuadrantsAndMainProcessing);
-		WorldQuadrantsMap::iterator it = m_worldQuadrantsMap.find(pos);
+		auto it = m_worldQuadrantsMap.find(pos);
 		if (it != m_worldQuadrantsMap.end() && !it->second->statusToErase())
 		{
 			_doSelectWorldQuadrant(pos, it->second.get());
@@ -7260,7 +7260,7 @@ void GDN_TheWorld_Viewer::doDeselectWorldQuadrant()
 	
 	{
 		std::lock_guard<std::recursive_mutex> lock(m_mtxQuadrantsAndMainProcessing);
-		WorldQuadrantsMap::iterator it = m_worldQuadrantsMap.find(m_selectedWorldQuadrantPos);
+		auto it = m_worldQuadrantsMap.find(m_selectedWorldQuadrantPos);
 		if (it != m_worldQuadrantsMap.end() && !it->second->statusToErase())
 		{
 			it->second->setEditModeQuadrantSelected(false);
@@ -7308,7 +7308,7 @@ void GDN_TheWorld_Viewer::toggleWorldQuadrantSelected()
 				godot::Vector2 mousePosInViewport = getMousePosInViewport();;
 				godot::Vector2 mouseGlobalPos = map->getMousePosInGlobalCoord(mousePosInViewport);
 				godot::Vector2 mouseWorldPos = map->globalPosToWorldPos(mouseGlobalPos);
-				TheWorld_Utils::QuadrantPos pos(mouseWorldPos.x, mouseWorldPos.y, m_worldViewerLevel, (int)Globals()->numVerticesPerQuadrantSize(), Globals()->gridStepInWU());
+				TheWorld_Utils::QuadrantPos pos(mouseWorldPos.x, mouseWorldPos.y, m_worldViewerLevel, static_cast<int>(Globals()->numVerticesPerQuadrantSize()), Globals()->gridStepInWU());
 				selectMapQuadrantRef(pos);
 				selectWorldQuadrantRef(pos);
 			}
@@ -7331,7 +7331,7 @@ void GDN_TheWorld_Viewer::_input(const Ref<InputEvent>& event)
 	if (globals == nullptr)
 		return;
 
-	if ((int)globals->status() < (int)TheWorldStatus::sessionInitialized)
+	if (static_cast<int>(globals->status()) < static_cast<int>(TheWorldStatus::sessionInitialized))
 		return;
 
 	std::lock_guard<std::recursive_mutex> lock(m_mtxQuadrantsAndMainProcessing);
@@ -7517,7 +7517,7 @@ void GDN_TheWorld_Viewer::toggleMapView()
 			Camera2D* mapCamera = MapCamera();
 			if (worldCamera != nullptr and mapCamera != nullptr)
 			{
-				GDN_TheWorld_Camera* cam = godot::Object::cast_to<GDN_TheWorld_Camera>(worldCamera);
+				auto* cam = godot::Object::cast_to<GDN_TheWorld_Camera>(worldCamera);
 				if (cam != nullptr)
 				{
 					GDN_TheWorld_Map* map = Map();
@@ -7616,7 +7616,7 @@ void GDN_TheWorld_Viewer::mapMode(bool b)
 			if (mapCamera != nullptr)
 			{
 				mapCamera->set_enabled(true);
-				GDN_TheWorld_MapCamera* mapCamera1 = Object::cast_to<GDN_TheWorld_MapCamera>(mapCamera);
+				auto* mapCamera1 = Object::cast_to<GDN_TheWorld_MapCamera>(mapCamera);
 				if (mapCamera1 != nullptr)
 					mapCamera1->resetInputEvents();
 			}
@@ -7877,7 +7877,7 @@ void GDN_TheWorld_Viewer::rotateDrawingMode()
 {
 	godot::Viewport* vp = get_viewport();
 	godot::Viewport::DebugDraw dd = vp->get_debug_draw();
-	vp->set_debug_draw( (godot::Viewport::DebugDraw)((dd + 1) % 26));
+	vp->set_debug_draw( static_cast<godot::Viewport::DebugDraw>((dd + 1) % 26));
 	m_debugDraw = vp->get_debug_draw();
 }
 
@@ -8105,7 +8105,7 @@ void GDN_TheWorld_Viewer::_notification(int p_what)
 			//if (m_initialWorldViewerPosSet)
 			//{
 			std::lock_guard<std::recursive_mutex> lock(m_mtxQuadrantsAndMainProcessing);
-			for (WorldQuadrantsMap::iterator itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
+			for (auto itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
 			{
 				if (!itQuadTree->second->isValid())
 					continue;
@@ -8212,7 +8212,7 @@ String GDN_TheWorld_Viewer::getDebugDrawMode() const
 	else if (m_debugDraw == Viewport::DebugDraw::DEBUG_DRAW_MOTION_VECTORS)
 		return "DEBUG_DRAW_MOTION_VECTORS";
 	else
-		return std::to_string(int(m_debugDraw)).c_str();
+		return std::to_string(static_cast<int>(m_debugDraw)).c_str();
 }
 
 String GDN_TheWorld_Viewer::getChunkDebugModeStr() const
@@ -8238,14 +8238,14 @@ void GDN_TheWorld_Viewer::setMinDepthQuadOnPerimeter(int depth)
 			setMaxDepthQuadOnPerimeter(m_minDepthQuadOnPerimeter);
 		m_lastProcessedWorldCameraPosForQuadrants = godot::Vector3();
 		m_lastProcessedWorldCameraPosForChunks = godot::Vector3();
-		if ((int)Globals()->status() >= (int)TheWorldStatus::worldDeployInProgress)
+		if (static_cast<int>(Globals()->status()) >= static_cast<int>(TheWorldStatus::worldDeployInProgress))
 			recalcGridOfQuadrantsInViewNeeded(true);
 	}
 }
 
 int GDN_TheWorld_Viewer::getMinDepthQuadOnPerimeter() const
 {
-	return (int)m_minDepthQuadOnPerimeter;
+	return m_minDepthQuadOnPerimeter;
 }
 
 void GDN_TheWorld_Viewer::setCacheQuadOnPerimeter(int cache)
@@ -8257,14 +8257,14 @@ void GDN_TheWorld_Viewer::setCacheQuadOnPerimeter(int cache)
 		m_cacheQuadOnPerimeter = cache;
 		m_lastProcessedWorldCameraPosForQuadrants = godot::Vector3();
 		m_lastProcessedWorldCameraPosForChunks = godot::Vector3();
-		if ((int)Globals()->status() >= (int)TheWorldStatus::worldDeployInProgress)
+		if (static_cast<int>(Globals()->status()) >= static_cast<int>(TheWorldStatus::worldDeployInProgress))
 			recalcGridOfQuadrantsInViewNeeded(true);
 	}
 }
 
 int GDN_TheWorld_Viewer::getCacheQuadOnPerimeter() const
 {
-	return (int)m_cacheQuadOnPerimeter;
+	return m_cacheQuadOnPerimeter;
 }
 
 void GDN_TheWorld_Viewer::setMaxDepthQuadOnPerimeter(int depth)
@@ -8278,7 +8278,7 @@ void GDN_TheWorld_Viewer::setMaxDepthQuadOnPerimeter(int depth)
 			setMinDepthQuadOnPerimeter(m_maxDepthQuadOnPerimeter);
 		m_lastProcessedWorldCameraPosForQuadrants = godot::Vector3();
 		m_lastProcessedWorldCameraPosForChunks = godot::Vector3();
-		if ((int)Globals()->status() >= (int)TheWorldStatus::worldDeployInProgress)
+		if (static_cast<int>(Globals()->status()) >= static_cast<int>(TheWorldStatus::worldDeployInProgress))
 			recalcGridOfQuadrantsInViewNeeded(true);
 		if(m_maxDepthQuadOnPerimeter >= 0)
 			adjustEnvironmentRequired(true);
@@ -8474,7 +8474,7 @@ String GDN_TheWorld_Viewer::getInfoCamera()
 
 	std::string info;
 
-	info = "znear=" + std::to_string(z_near) + " zfar=" + std::to_string(z_far) + " size=" + std::to_string(size) + " offset=" + std::to_string(h_offset) + "," + std::to_string(v_offset) + " fov=" + std::to_string(fov) + " keep_aspect=" + std::to_string(int(keepAspect));
+	info = "znear=" + std::to_string(z_near) + " zfar=" + std::to_string(z_far) + " size=" + std::to_string(size) + " offset=" + std::to_string(h_offset) + "," + std::to_string(v_offset) + " fov=" + std::to_string(fov) + " keep_aspect=" + std::to_string(static_cast<int>(keepAspect));
 
 	return info.c_str();
 }
@@ -8488,7 +8488,7 @@ int GDN_TheWorld_Viewer::getCameraProjectionMode()
 
 	godot::Camera3D::ProjectionType projection = camera->get_projection();
 
-	return (int)projection;
+	return static_cast<int>(projection);
 }
 
 size_t GDN_TheWorld_Viewer::numQuadrantsPerGridSize() const
@@ -8679,7 +8679,7 @@ bool GDN_TheWorld_Viewer::recalcGridOfQuadrantsInView()
 			// ... add vertical (Z axis) quadrants up
 			for (size_t i = 0; i < m_numVisibleQuadrantOnPerimeterOnNorthSide + m_numCacheQuadrantOnPerimeter; i++)
 			{
-				TheWorld_Utils::QuadrantPos q = quadrantPosNeededInView[idx].getQuadrantPos(TheWorld_Utils::QuadrantPos::DirectionSlot::ZMinus, 1 + int(i));
+				TheWorld_Utils::QuadrantPos q = quadrantPosNeededInView[idx].getQuadrantPos(TheWorld_Utils::QuadrantPos::DirectionSlot::ZMinus, 1 + static_cast<int>(i));
 				q.setTag(quadrantPosNeededInView[idx].getTag() + " Z-" + std::to_string(1 + i));
 				quadrantPosNeededInView.push_back(q);
 				if (numQuadrantsFromCameraQuadrant[idx] <= m_minVisibleQuadrantOnPerimeter and i < m_minVisibleQuadrantOnPerimeter)
@@ -8701,7 +8701,7 @@ bool GDN_TheWorld_Viewer::recalcGridOfQuadrantsInView()
 			// ... add vertical (Z axis) quadrants down
 			for (size_t i = 0; i < m_numVisibleQuadrantOnPerimeterOnSouthSide + m_numCacheQuadrantOnPerimeter; i++)
 			{
-				TheWorld_Utils::QuadrantPos q = quadrantPosNeededInView[idx].getQuadrantPos(TheWorld_Utils::QuadrantPos::DirectionSlot::ZPlus, 1 + int(i));
+				TheWorld_Utils::QuadrantPos q = quadrantPosNeededInView[idx].getQuadrantPos(TheWorld_Utils::QuadrantPos::DirectionSlot::ZPlus, 1 + static_cast<int>(i));
 				q.setTag(quadrantPosNeededInView[idx].getTag() + " Z+" + std::to_string(1 + i));
 				quadrantPosNeededInView.push_back(q);
 				if (numQuadrantsFromCameraQuadrant[idx] <= m_minVisibleQuadrantOnPerimeter and i < m_minVisibleQuadrantOnPerimeter)
@@ -8747,7 +8747,7 @@ bool GDN_TheWorld_Viewer::recalcGridOfQuadrantsInView()
 			size_t size = quadrantPosNeededInView.size();
 			for (int idx = 0; idx < size; idx++)
 			{
-				WorldQuadrantsMap::iterator it = m_worldQuadrantsMap.find(quadrantPosNeededInView[idx]);
+				auto it = m_worldQuadrantsMap.find(quadrantPosNeededInView[idx]);
 				if (it == m_worldQuadrantsMap.end())
 				{
 					//TheWorld_Utils::GuardProfiler profiler(std::string("recalcGridOfQuadrantsInView 1.1.1.1 ") + __FUNCTION__, "Adjust Quadtrees: recalc quadrants (create new quads)");
@@ -8814,7 +8814,7 @@ bool GDN_TheWorld_Viewer::recalcGridOfQuadrantsInView()
 			//TheWorld_Utils::GuardProfiler profiler(std::string("recalcGridOfQuadrantsInView 1.1.2 ") + __FUNCTION__, "Adjust Quadtrees: recalc quadrants (second loop)");
 
 			// look for the quadrant to delete (the ones not refreshed)
-			for (WorldQuadrantsMap::iterator itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
+			for (auto itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
 			{
 				//size_t distanceInPerimeterFromCameraQuadrant = itQuadTree->second->getQuadrant()->getPos().distanceInPerimeter(m_computedWorldCameraQuadrantPos);
 
@@ -8967,7 +8967,7 @@ bool GDN_TheWorld_Viewer::isInputEventTracked(TrackedInputEvent::TrackedInputEve
 	{
 		if (trackedInputEvent != nullptr)
 		{
-			TrackedInputEventContainer::iterator it = inputEvents->find(event);
+			auto it = inputEvents->find(event);
 			*trackedInputEvent = it->first;
 		}
 		return true;
@@ -9137,7 +9137,7 @@ void GDN_TheWorld_Viewer::_process(double _delta)
 
 		compressTrackedInputEvents();
 
-		if ((int)globals->status() < (int)TheWorldStatus::sessionInitialized)
+		if (static_cast<int>(globals->status()) < static_cast<int>(TheWorldStatus::sessionInitialized))
 			return;
 
 		if (!getCachedCustomWorldCamera() || !m_initialWorldViewerPosSet)
@@ -9390,14 +9390,14 @@ void GDN_TheWorld_Viewer::process_impl(double _delta, godot::Camera2D* activeMap
 		if (IS_EDITOR_HINT())
 			worldCameraWorldPos = activeWorldCamera->get_global_transform().get_origin();
 		else
-			worldCameraWorldPos = ((GDN_TheWorld_Camera*)activeWorldCamera)->getWorldPos();
+			worldCameraWorldPos = (static_cast<GDN_TheWorld_Camera*>(activeWorldCamera))->getWorldPos();
 	}
 	godot::Vector2 mapCameraWorldPos;
 	{
 		if (IS_EDITOR_HINT())
 			mapCameraWorldPos = activeMapCamera->get_global_transform().get_origin();
 		else
-			mapCameraWorldPos = ((GDN_TheWorld_MapCamera*)activeMapCamera)->getCameraWorldPos();
+			mapCameraWorldPos = (static_cast<GDN_TheWorld_MapCamera*>(activeMapCamera))->getCameraWorldPos();
 	}
 
 	bool processCameraPosForQuadrants = true;
@@ -9417,14 +9417,14 @@ void GDN_TheWorld_Viewer::process_impl(double _delta, godot::Camera2D* activeMap
 		}
 		else
 		{
-			float distance = (float)worldCameraWorldPos.distance_to(m_lastProcessedWorldCameraPosForQuadrants);
+			auto distance = static_cast<float>(worldCameraWorldPos.distance_to(m_lastProcessedWorldCameraPosForQuadrants));
 			float threshold = globals->getRefreshQuadrantTreeThreshold();
 			if (m_lastProcessedWorldCameraPosForQuadrants == godot::Vector3() || distance > threshold)
 			{
 				m_lastProcessedWorldCameraPosForQuadrants = worldCameraWorldPos;
 				processCameraPosForQuadrants = true;
 			}
-			distance = (float)worldCameraWorldPos.distance_to(m_lastProcessedWorldCameraPosForChunks);
+			distance = static_cast<float>(worldCameraWorldPos.distance_to(m_lastProcessedWorldCameraPosForChunks));
 			threshold = globals->getRefreshChunkLodThreshold();
 			if (m_lastProcessedWorldCameraPosForChunks == godot::Vector3() || distance > threshold)
 			{
@@ -9504,7 +9504,7 @@ void GDN_TheWorld_Viewer::process_impl(double _delta, godot::Camera2D* activeMap
 		{
 			if (m_initialWorldViewerPosSet)
 			{
-				for (WorldQuadrantsMap::iterator itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
+				for (auto itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
 				{
 					if (!itQuadTree->second->isValid())
 						continue;
@@ -9524,7 +9524,7 @@ void GDN_TheWorld_Viewer::process_impl(double _delta, godot::Camera2D* activeMap
 		{
 			if (m_initialWorldViewerPosSet)
 			{
-				for (WorldQuadrantsMap::iterator itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
+				for (auto itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
 				{
 					Chunk::SwitchDebugModeAction action(m_requiredChunkDebugMode);
 					itQuadTree->second->ForAllChunk(action, QuadType::NotSet);
@@ -9591,7 +9591,7 @@ void GDN_TheWorld_Viewer::process_mapModeInputEvents()
 						godot::Vector2 mousePosInViewport = trackedInputEvent.mousePosInViewport();
 						godot::Vector2 mouseGlobalPos = map->getMousePosInGlobalCoord(mousePosInViewport);
 						godot::Vector2 mouseWorldPos = map->globalPosToWorldPos(mouseGlobalPos);
-						TheWorld_Utils::QuadrantPos pos(mouseWorldPos.x, mouseWorldPos.y, m_worldViewerLevel, (int)Globals()->numVerticesPerQuadrantSize(), Globals()->gridStepInWU());
+						TheWorld_Utils::QuadrantPos pos(mouseWorldPos.x, mouseWorldPos.y, m_worldViewerLevel, static_cast<int>(Globals()->numVerticesPerQuadrantSize()), Globals()->gridStepInWU());
 						addClearOverrideMapQuadrantRef(pos);
 					}
 				}
@@ -9604,7 +9604,7 @@ void GDN_TheWorld_Viewer::process_mapModeInputEvents()
 					godot::Vector2 mousePosInViewport = trackedInputEvent.mousePosInViewport();
 					godot::Vector2 mouseGlobalPos = map->getMousePosInGlobalCoord(mousePosInViewport);
 					godot::Vector2 mouseWorldPos = map->globalPosToWorldPos(mouseGlobalPos);
-					TheWorld_Utils::QuadrantPos pos(mouseWorldPos.x, mouseWorldPos.y, m_worldViewerLevel, (int)Globals()->numVerticesPerQuadrantSize(), Globals()->gridStepInWU());
+					TheWorld_Utils::QuadrantPos pos(mouseWorldPos.x, mouseWorldPos.y, m_worldViewerLevel, static_cast<int>(Globals()->numVerticesPerQuadrantSize()), Globals()->gridStepInWU());
 
 					GDN_TheWorld_Map::MapQuadrantOverride* MapQuadrantOverride = map->getMapQuadrantOverride(pos);
 					if (MapQuadrantOverride != nullptr and MapQuadrantOverride->getTerrainType() != TheWorld_Utils::TerrainEdit::TerrainType::notset)
@@ -9626,7 +9626,7 @@ void GDN_TheWorld_Viewer::process_mapModeInputEvents()
 					godot::Vector2 mousePosInViewport = trackedInputEvent.mousePosInViewport();
 					godot::Vector2 mouseGlobalPos = map->getMousePosInGlobalCoord(mousePosInViewport);
 					godot::Vector2 mouseWorldPos = map->globalPosToWorldPos(mouseGlobalPos);
-					TheWorld_Utils::QuadrantPos pos(mouseWorldPos.x, mouseWorldPos.y, m_worldViewerLevel, (int)Globals()->numVerticesPerQuadrantSize(), Globals()->gridStepInWU());
+					TheWorld_Utils::QuadrantPos pos(mouseWorldPos.x, mouseWorldPos.y, m_worldViewerLevel, static_cast<int>(Globals()->numVerticesPerQuadrantSize()), Globals()->gridStepInWU());
 					selectMapQuadrantRef(pos);
 					selectWorldQuadrantRef(pos);
 				}
@@ -9649,7 +9649,7 @@ void GDN_TheWorld_Viewer::process_mapModeInputEvents()
 			Camera2D* mapCamera = MapCamera();
 			if (mapCamera != nullptr)
 			{
-				GDN_TheWorld_MapCamera* cam = godot::Object::cast_to<GDN_TheWorld_MapCamera>(mapCamera);
+				auto* cam = godot::Object::cast_to<GDN_TheWorld_MapCamera>(mapCamera);
 				mouseOffsetFromScreencenter *= (1 / cam->getZoomFactor());
 				godot::Vector2 globalCameraScreencenterPos = mapCamera->get_screen_center_position();
 				godot::Vector2 desideredCameraGlobalPos = globalCameraScreencenterPos + mouseOffsetFromScreencenter;
@@ -10702,7 +10702,7 @@ bool GDN_TheWorld_Viewer::process_updateGridDimension(GDN_TheWorld_Globals* glob
 
 		if (recalcGridOfQuadrantsInViewNeeded())
 		{
-			GDN_TheWorld_Camera* cam = godot::Object::cast_to<GDN_TheWorld_Camera>(activeWorldCamera);
+			auto* cam = godot::Object::cast_to<GDN_TheWorld_Camera>(activeWorldCamera);
 			if (cam != nullptr)
 				cam->forceRecalcCameraFar();
 		}
@@ -10746,7 +10746,7 @@ void GDN_TheWorld_Viewer::process_updateWorldCameraQuadrant(GDN_TheWorld_Globals
 	if (worldCameraQuadrantPos.empty())	// not found camera-quad-tree ...
 	{
 		// ... we create new quad tree containing camera
-		float x = (float)worldCameraWorldPos.x, z = (float)worldCameraWorldPos.z;
+		auto x = static_cast<float>(worldCameraWorldPos.x), z = static_cast<float>(worldCameraWorldPos.z);
 		float _gridStepInWU = globals->gridStepInWU();
 		TheWorld_Utils::QuadrantPos q(x, z, m_worldViewerLevel, m_numWorldVerticesPerSize, _gridStepInWU);
 		worldCameraQuadrantPos = q;
@@ -10759,7 +10759,7 @@ void GDN_TheWorld_Viewer::process_updateWorldCameraQuadrant(GDN_TheWorld_Globals
 
 	// if forced or the camera has changed quadrant the cache is repopulated
 	//m_computedWorldCameraQuadrantPos = quadrantPosNeeded[0];	// DEBUG
-	if ((m_refreshQuadTreeMap || !m_computedWorldCameraQuadrantPos.isInitialized() || m_computedWorldCameraQuadrantPos != worldCameraQuadrantPos) && (int)Globals()->status() >= (int)TheWorldStatus::worldDeployInProgress)
+	if ((m_refreshQuadTreeMap || !m_computedWorldCameraQuadrantPos.isInitialized() || m_computedWorldCameraQuadrantPos != worldCameraQuadrantPos) && static_cast<int>(Globals()->status()) >= static_cast<int>(TheWorldStatus::worldDeployInProgress))
 	{
 		//TheWorld_Utils::GuardProfiler profiler(std::string("_process 1.2.1 ") + __FUNCTION__, "Adjust Quadtrees: recalc quadrants");
 
@@ -11322,7 +11322,7 @@ void GDN_TheWorld_Viewer::process_updateHud(godot::Camera3D* activeWorldCamera)
 		float delayDegree = getDelayDegree();
 		//delayDegree = delayDegree < 1 ? 1 : delayDegree > 5 ? 20 : delayDegree;
 		delayDegree = std::clamp(delayDegree, 1.0f, 20.0f);
-		Color c = TheWorld_Viewer_Utils::Utils::mix<godot::Color>(GDN_TheWorld_Globals::g_color_red, GDN_TheWorld_Globals::g_color_green, 1 / delayDegree);
+		auto c = TheWorld_Viewer_Utils::Utils::mix<godot::Color>(GDN_TheWorld_Globals::g_color_red, GDN_TheWorld_Globals::g_color_green, 1 / delayDegree);
 		m_hudStreamingInfoLabel->add_theme_color_override("font_color", c);
 	}
 	
@@ -11333,7 +11333,7 @@ void GDN_TheWorld_Viewer::process_updateHud(godot::Camera3D* activeWorldCamera)
 			m_backMirrorCamera->set_global_transform(activeWorldCamera->get_global_transform());
 			m_backMirrorCamera->set_near(activeWorldCamera->get_near());
 			m_backMirrorCamera->set_far(activeWorldCamera->get_far());
-			GDN_TheWorld_Camera* cam = godot::Object::cast_to<GDN_TheWorld_Camera>(activeWorldCamera);
+			auto* cam = godot::Object::cast_to<GDN_TheWorld_Camera>(activeWorldCamera);
 			if (cam != nullptr)
 			{
 				if (cam->trackingPlayer())
@@ -11380,7 +11380,7 @@ void GDN_TheWorld_Viewer::process_updateHud(godot::Camera3D* activeWorldCamera)
 				lowerNumVisibleQuadrantOnEachSide = m_numVisibleQuadrantOnPerimeterOnWestSide;
 			
 			double fov = 40.5 + (lowerNumVisibleQuadrantOnEachSide * 5.75);
-			m_satelliteCamera->set_fov(float(fov));
+			m_satelliteCamera->set_fov(static_cast<float>(fov));
 		}
 	}
 }
@@ -11407,7 +11407,7 @@ void GDN_TheWorld_Viewer::process_updateCameraPosInShader(godot::Camera3D* activ
 
 	//GDN_TheWorld_Camera* cam = godot::Object::cast_to<GDN_TheWorld_Camera>(activeWorldCamera);
 	Camera3D* customCamera = getCustomCamera();
-	GDN_TheWorld_Camera* cam = godot::Object::cast_to<GDN_TheWorld_Camera>(customCamera);
+	auto* cam = godot::Object::cast_to<GDN_TheWorld_Camera>(customCamera);
 	if (cam != nullptr)
 	{
 		float camAltitude = cam->cameraAltitudeFromTerrain();
@@ -11459,7 +11459,7 @@ void GDN_TheWorld_Viewer::process_castRayFromCamera(godot::Camera3D* activeWorld
 		godot::Dictionary rayArray;
 		godot::Vector2 mousePosInViewport = getMousePosInViewport();
 		godot::Vector3 rayOrigin = activeWorldCamera->get_global_position();
-		godot::Vector3 rayEnd = rayOrigin + activeWorldCamera->project_ray_normal(mousePosInViewport) * (float)activeWorldCamera->get_far() * 1.5;
+		godot::Vector3 rayEnd = rayOrigin + activeWorldCamera->project_ray_normal(mousePosInViewport) * activeWorldCamera->get_far() * 1.5;
 		godot::Ref<godot::PhysicsRayQueryParameters3D> query = PhysicsRayQueryParameters3D::create(rayOrigin, rayEnd);
 		//query->set_collide_with_bodies(true);	// DEFAULT
 		rayArray = spaceState->intersect_ray(query);
@@ -11476,7 +11476,7 @@ void GDN_TheWorld_Viewer::process_castRayFromCamera(godot::Camera3D* activeWorld
 
 		if (hit)
 		{
-			float hitDistance = (float)rayOrigin.distance_to(hitPosition);
+			auto hitDistance = static_cast<float>(rayOrigin.distance_to(hitPosition));
 			godot::Vector3 hitDirection = (hitPosition - activeWorldCamera->get_global_position()).normalized();
 			
 			godot::Vector3 northDirection(0, 0, -1);
@@ -11524,7 +11524,7 @@ void GDN_TheWorld_Viewer::process_trackMouse(godot::Camera3D* activeWorldCamera)
 				godot::Vector2 mouseWorldPos = map->globalPosToWorldPos(mouseGlobalPos);
 				m_trackedMouseHitWorldPos = godot::Vector3(mouseWorldPos.x, 0, mouseWorldPos.y);
 
-				int numVerticesPerQuadrantSize = (int)Globals()->numVerticesPerQuadrantSize();
+				int numVerticesPerQuadrantSize = static_cast<int>(Globals()->numVerticesPerQuadrantSize());
 				float gridStepInWU = Globals()->gridStepInWU();
 				TheWorld_Utils::QuadrantPos pos(mouseWorldPos.x, mouseWorldPos.y, m_worldViewerLevel, numVerticesPerQuadrantSize, gridStepInWU);
 				m_mouseQuadrantHitName = pos.getName();
@@ -11567,7 +11567,7 @@ void GDN_TheWorld_Viewer::process_trackMouse(godot::Camera3D* activeWorldCamera)
 				godot::Dictionary rayArray;
 				godot::Vector2 mousePosInViewport = getMousePosInViewport();
 				godot::Vector3 rayOrigin = activeWorldCamera->project_ray_origin(mousePosInViewport);
-				godot::Vector3 rayEnd = rayOrigin + activeWorldCamera->project_ray_normal(mousePosInViewport) * (float)activeWorldCamera->get_far() * 1.5;
+				godot::Vector3 rayEnd = rayOrigin + activeWorldCamera->project_ray_normal(mousePosInViewport) * activeWorldCamera->get_far() * 1.5;
 				godot::Ref<godot::PhysicsRayQueryParameters3D> query = PhysicsRayQueryParameters3D::create(rayOrigin, rayEnd);
 				//query->set_collide_with_bodies(true);	// DEFAULT
 				rayArray = spaceState->intersect_ray(query);
@@ -11604,7 +11604,7 @@ void GDN_TheWorld_Viewer::process_trackMouse(godot::Camera3D* activeWorldCamera)
 							m_mouseTrackedOnTerrain = true;
 							godot::String s = collider->get_meta("QuadrantName", "");
 							godot::PackedByteArray array = s.to_ascii_buffer();
-							std::string mouseQuadrantHitName((char*)array.ptr(), array.size());
+							std::string mouseQuadrantHitName(const_cast<char*>(reinterpret_cast<const char*>(array.ptr())), array.size());
 							//const char* str = s.utf8().get_data();
 							//std::string mouseQuadrantHitName = str;
 							if (mouseQuadrantHitName != m_mouseQuadrantHitName)
@@ -11618,7 +11618,7 @@ void GDN_TheWorld_Viewer::process_trackMouse(godot::Camera3D* activeWorldCamera)
 								float gridStepInWu = collider->get_meta("QuadrantStep");
 								int level = collider->get_meta("QuadrantLevel");
 								int numVerticesPerSize = collider->get_meta("QuadrantNumVert");
-								TheWorld_Utils::QuadrantPos quadrantHitPos((float)mouseQuadrantHitPos.x, (float)mouseQuadrantHitPos.z, level, numVerticesPerSize, gridStepInWu);
+								TheWorld_Utils::QuadrantPos quadrantHitPos(static_cast<float>(mouseQuadrantHitPos.x), static_cast<float>(mouseQuadrantHitPos.z), level, numVerticesPerSize, gridStepInWu);
 								//quadrantHitPos.setTag(mouseQuadrantHitTag);
 
 								trackedMouseHitChanged(activeWorldCamera, m_quadrantHit, m_adjacentQuadrantsHit, false, godot::Vector3());
@@ -11627,7 +11627,7 @@ void GDN_TheWorld_Viewer::process_trackMouse(godot::Camera3D* activeWorldCamera)
 								std::string mouseQuadrantHitTag;
 								QuadTree* quadrantHit = nullptr;
 								std::list<QuadTree*> adjacentQuadrantsHit;
-								WorldQuadrantsMap::iterator it = m_worldQuadrantsMap.find(quadrantHitPos);
+								auto it = m_worldQuadrantsMap.find(quadrantHitPos);
 								if (it != m_worldQuadrantsMap.end() && !it->second->statusToErase())
 								{
 									mouseQuadrantHitTag = it->second->getTag();
@@ -11757,7 +11757,7 @@ void GDN_TheWorld_Viewer::trackedMouseHitChanged(godot::Camera3D* activeWorldCam
 					godot::Vector3 normal = normalHit;
 					if (normal == Vector3Zero && quadrantHit != nullptr)
 					{
-						size_t index = quadrantHit->getQuadrant()->getIndexFromMap((float)mouseHitWorldPos.x, (float)mouseHitWorldPos.z);
+						size_t index = quadrantHit->getQuadrant()->getIndexFromMap(static_cast<float>(mouseHitWorldPos.x), static_cast<float>(mouseHitWorldPos.z));
 						if (index != -1)
 						{
 							bool ok;
@@ -11769,11 +11769,11 @@ void GDN_TheWorld_Viewer::trackedMouseHitChanged(godot::Camera3D* activeWorldCam
 					if (normal != Vector3Zero)
 					{
 						godot::Vector3 cameraPosInMap = globalPosToWorldPos(activeWorldCamera->get_global_position());
-						float distanceFromCamera = (float)cameraPosInMap.distance_to(mouseHitWorldPos);
+						auto distanceFromCamera = static_cast<float>(cameraPosInMap.distance_to(mouseHitWorldPos));
 
 						const float lineSize = 50 * distanceFromCamera / 500; // Adjust the line size based on distance (you can tweak the divisor for different scaling)
 						godot::Vector3 end = mouseHitWorldPos + normal * lineSize;
-						float radAngleWithVertical = (float)acos(normal.dot(Vector3Up));
+						float radAngleWithVertical = acos(normal.dot(Vector3Up));
 						float slope = (radAngleWithVertical * 180) / TheWorld_Utils::kPi;
 						const float radius = lineSize / 10;
 						//float label3dOffset = distanceFromCamera > 2000 ? 50.0f : distanceFromCamera > 1000 ? 5.0f : 3.0f;
@@ -11782,7 +11782,7 @@ void GDN_TheWorld_Viewer::trackedMouseHitChanged(godot::Camera3D* activeWorldCam
 						if (m_normalLineIdx != -1 && m_normalSphereIdx != -1)
 						{
 							_normalVisible = true;
-							m_normalDrawer->updateLine(m_normalLineIdx, mouseHitWorldPos, end, std::to_string(int32_t(slope)) + "°", GDN_TheWorld_Drawer::Drawing::LabelPos::end, label3dOffset);
+							m_normalDrawer->updateLine(m_normalLineIdx, mouseHitWorldPos, end, std::to_string(static_cast<int32_t>(slope)) + "°", GDN_TheWorld_Drawer::Drawing::LabelPos::end, label3dOffset);
 							m_normalDrawer->updateSphere(m_normalSphereIdx, end, radius);
 						}
 					}
@@ -11826,8 +11826,8 @@ void GDN_TheWorld_Viewer::trackedMouseHitChanged(godot::Camera3D* activeWorldCam
 						{
 							size_t x, y;
 							quadrantHit->getQuadrant()->getPos().getNearestGridVertexOffset(mouseHitWorldPos.x, mouseHitWorldPos.z, x, y);
-							vertexHit.x = int32_t(x);
-							vertexHit.y = int32_t(y);
+							vertexHit.x = static_cast<int32_t>(x);
+							vertexHit.y = static_cast<int32_t>(y);
 						}
 						
 						m_positionDrawer->updateLabel2d(m_labelPositionXIdx, mouseHitWorldPos, std::string("X=") + std::format("{:.2f}", mouseHitWorldPos.x) + " (" + std::to_string(vertexHit.x) + ")");
@@ -11835,7 +11835,7 @@ void GDN_TheWorld_Viewer::trackedMouseHitChanged(godot::Camera3D* activeWorldCam
 						m_positionDrawer->updateLabel2d(m_labelPositionYIdx, mouseHitWorldPos, std::string("H=") + std::format("{:.2f}", mouseHitWorldPos.y));
 
 						godot::Vector3 cameraPosInMap = globalPosToWorldPos(activeWorldCamera->get_global_position());
-						float distanceFromCamera = (float)cameraPosInMap.distance_to(mouseHitWorldPos);
+						auto distanceFromCamera = static_cast<float>(cameraPosInMap.distance_to(mouseHitWorldPos));
 						float distanceFromCameraInQuads = distanceFromCamera / Globals()->heightmapSizeInWUs();
 						m_positionDrawer->updateLabel2d(m_labelPositionDistIdx, mouseHitWorldPos, std::string("Dist=") + std::format("{:.2f}", distanceFromCamera) + "m (" + std::format("{:.2f}", distanceFromCamera/1000) + "km) quads=" + std::format("{:.2f}", distanceFromCameraInQuads));
 
@@ -11854,7 +11854,7 @@ void GDN_TheWorld_Viewer::trackedMouseHitChanged(godot::Camera3D* activeWorldCam
 
 					if (trackingDistance())
 					{
-						float distance = (float)mouseHitWorldPos.distance_to(m_savedPosForTrackingDistance);
+						auto distance = static_cast<float>(mouseHitWorldPos.distance_to(m_savedPosForTrackingDistance));
 						float distanceInQuads = distance / Globals()->heightmapSizeInWUs();
 						std::string text = "Dist=" + std::format("{:.2f}", distance) + "m (" + std::format("{:.2f}", distance / 1000)  + "km) quads=" + std::format("{:.2f}", distanceInQuads);
 						m_positionDrawer->updateLine(m_linePositionIdx, m_savedPosForTrackingDistance, mouseHitWorldPos, text);
@@ -11903,9 +11903,9 @@ bool GDN_TheWorld_Viewer::mouseInsideMainEditPanel()
 
 void GDN_TheWorld_Viewer::process_updateLodInQuads(Vector3& cameraPosInMap)
 {
-	for (int i = 0; i < (int)QuadType::NotUsed; i++)
+	for (int i = 0; i < static_cast<int>(QuadType::NotUsed); i++)
 	{
-		process_updateLodInQuads(cameraPosInMap, (QuadType)i);
+		process_updateLodInQuads(cameraPosInMap, static_cast<QuadType>(i));
 	}
 }
 
@@ -11924,7 +11924,7 @@ void GDN_TheWorld_Viewer::process_updateLodInQuads(Vector3& cameraPosInMap, enum
 			this->m_sumUpdateQuads1Duration += this->m_lastUpdateQuads1Duration;
 			});
 
-		for (WorldQuadrantsMap::iterator itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
+		for (auto itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
 		{
 			if (!itQuadTree->second->containsQuadOfType(type))
 				continue;
@@ -11952,7 +11952,7 @@ void GDN_TheWorld_Viewer::process_updateLodInQuads(Vector3& cameraPosInMap, enum
 				});
 
 
-			for (WorldQuadrantsMap::iterator itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
+			for (auto itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
 			{
 				if (!itQuadTree->second->containsQuadOfType(type))
 					continue;
@@ -11977,7 +11977,7 @@ void GDN_TheWorld_Viewer::process_updateLodInQuads(Vector3& cameraPosInMap, enum
 				this->m_sumUpdateQuads3Duration += this->m_lastUpdateQuads3Duration;
 				});
 
-			for (WorldQuadrantsMap::iterator itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
+			for (auto itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
 			{
 				if (!itQuadTree->second->containsQuadOfType(type))
 					continue;
@@ -11993,7 +11993,7 @@ void GDN_TheWorld_Viewer::process_updateLodInQuads(Vector3& cameraPosInMap, enum
 		TheWorld_Utils::GuardProfiler profiler(std::string("process_impl 1.09.4 ") + __FUNCTION__, "Refresh required");
 
 		Chunk::RefreshChunkAction action(m_visibleInTree);
-		for (WorldQuadrantsMap::iterator itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
+		for (auto itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
 		{
 			if (!itQuadTree->second->containsQuadOfType(type))
 				continue;
@@ -12008,9 +12008,9 @@ void GDN_TheWorld_Viewer::process_updateLodInQuads(Vector3& cameraPosInMap, enum
 }
 void GDN_TheWorld_Viewer::process_updateMeshForUpdatedChunks()
 {
-	for (int i = 0; i < (int)QuadType::NotUsed; i++)
+	for (int i = 0; i < static_cast<int>(QuadType::NotUsed); i++)
 	{
-		process_updateMeshForUpdatedChunks((QuadType)i);
+		process_updateMeshForUpdatedChunks(static_cast<QuadType>(i));
 	}
 }
 
@@ -12027,7 +12027,7 @@ void GDN_TheWorld_Viewer::process_updateMeshForUpdatedChunks(enum QuadType type)
 		this->m_sumUpdateChunksDuration += this->m_lastUpdateChunksDuration;
 		});
 
-	for (WorldQuadrantsMap::iterator itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
+	for (auto itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
 	{
 		if (!itQuadTree->second->containsQuadOfType(type))
 			continue;
@@ -12048,7 +12048,7 @@ void GDN_TheWorld_Viewer::process_updateMeshForUpdatedChunks(enum QuadType type)
 		// chunks affected are neighbouring ones with same lod or less (more definded) ==> neighbouring chunks with greater lod (less defined) are not selected
 		// as the seams are calculated on chunks with lesser lod (more defined chunks) if the neighbourings have different lod
 		std::vector<Chunk*> vectAdditionalUpdateChunk;
-		for (std::vector<Chunk*>::iterator itChunk = vectChunkUpdate.begin(); itChunk != vectChunkUpdate.end(); itChunk++)
+		for (auto itChunk = vectChunkUpdate.begin(); itChunk != vectChunkUpdate.end(); itChunk++)
 		{
 			if (!(*itChunk)->isActive())
 				continue;
@@ -12473,10 +12473,10 @@ void GDN_TheWorld_Viewer::process_updateMeshForUpdatedChunks(enum QuadType type)
 				(*itChunk)->setJustJoined(false);
 		}
 
-		for (std::vector<Chunk*>::iterator it = vectChunkUpdate.begin(); it != vectChunkUpdate.end(); it++)
+		for (auto it = vectChunkUpdate.begin(); it != vectChunkUpdate.end(); it++)
 			(*it)->update(m_visibleInTree);
 
-		for (std::vector<Chunk*>::iterator it = vectAdditionalUpdateChunk.begin(); it != vectAdditionalUpdateChunk.end(); it++)
+		for (auto it = vectAdditionalUpdateChunk.begin(); it != vectAdditionalUpdateChunk.end(); it++)
 			(*it)->update(m_visibleInTree);
 
 		itQuadTree->second->clearChunkUpdate(type);
@@ -12610,7 +12610,7 @@ void GDN_TheWorld_Viewer::process_mapQuadrants(godot::Vector2 mapCameraWorldPos)
 			{
 				bool breakLoop = false;
 
-				int numVerticesPerQuadrantSize = (int)Globals()->numVerticesPerQuadrantSize();
+				int numVerticesPerQuadrantSize = static_cast<int>(Globals()->numVerticesPerQuadrantSize());
 				float gridStepInWU = Globals()->gridStepInWU();
 
 				std::vector<TheWorld_Utils::MapTextureRectPos> rectsPos;
@@ -12768,7 +12768,7 @@ void GDN_TheWorld_Viewer::process_materialParams(godot::Vector3& worldCameraWorl
 	{
 		TheWorld_Utils::GuardProfiler profiler(std::string("process_materialParam 2 ") + __FUNCTION__, "ReloadAllShadersRequired");
 
-		for (WorldQuadrantsMap::iterator itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
+		for (auto itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
 		{
 			itQuadTree->second->reloadCurrentMaterial(QuadType::NotSet);
 		}
@@ -12786,7 +12786,7 @@ void GDN_TheWorld_Viewer::process_materialParams(godot::Vector3& worldCameraWorl
 	{
 		TheWorld_Utils::GuardProfiler profiler(std::string("process_materialParam 3 ") + __FUNCTION__, "shaderParamChanged");
 
-		for (WorldQuadrantsMap::iterator itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
+		for (auto itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
 		{
 			itQuadTree->second->getQuadrant()->getShaderTerrainData()->materialParamsNeedUpdate(true);
 		}
@@ -13296,7 +13296,7 @@ void GDN_TheWorld_Viewer::process_statistics(GDN_TheWorld_Globals* globals)
 
 			if (m_numProcessExecution > 0)
 			{
-				m_averageProcessDuration = int(m_sumProcessDuration / m_numProcessExecution);
+				m_averageProcessDuration = static_cast<int>(m_sumProcessDuration / m_numProcessExecution);
 				//globals->debugPrint(String("m_numProcessExecution=") + std::to_string(m_numProcessExecution).c_str() + ", m_processDuration=" + std::to_string(m_processDuration).c_str() + ", m_averageProcessDuration=" + std::to_string(m_averageProcessDuration).c_str());
 				m_sumProcessDuration = 0;
 				m_numProcessExecution = 0;
@@ -13306,7 +13306,7 @@ void GDN_TheWorld_Viewer::process_statistics(GDN_TheWorld_Globals* globals)
 
 			if (m_numProcessImplExecution > 0)
 			{
-				m_averageProcessImplDuration = int(m_sumProcessImplDuration / m_numProcessImplExecution);
+				m_averageProcessImplDuration = static_cast<int>(m_sumProcessImplDuration / m_numProcessImplExecution);
 				//globals->debugPrint(String("m_numProcessImplExecution=") + std::to_string(m_numProcessImplExecution).c_str() + ", m_processImplDuration=" + std::to_string(m_processImplDuration).c_str() + ", m_averageProcessImplDuration=" + std::to_string(m_averageProcessImplDuration).c_str());
 				m_sumProcessImplDuration = 0;
 				m_numProcessImplExecution = 0;
@@ -13323,14 +13323,14 @@ void GDN_TheWorld_Viewer::process_statistics(GDN_TheWorld_Globals* globals)
 
 			if (m_numMouseTrackHit > 10)
 			{
-				m_averageMouseTrackHitDuration = int(m_sumMouseTrackHitDuration / m_numMouseTrackHit);
+				m_averageMouseTrackHitDuration = static_cast<int>(m_sumMouseTrackHitDuration / m_numMouseTrackHit);
 				m_sumMouseTrackHitDuration = 0;
 				m_numMouseTrackHit = 0;
 			}
 
 			if (m_numUpdateQuads1 > 0)
 			{
-				m_averageUpdateQuads1Duration = int(m_sumUpdateQuads1Duration / m_numUpdateQuads1);
+				m_averageUpdateQuads1Duration = static_cast<int>(m_sumUpdateQuads1Duration / m_numUpdateQuads1);
 				m_sumUpdateQuads1Duration = 0;
 				m_numUpdateQuads1 = 0;
 			}
@@ -13339,7 +13339,7 @@ void GDN_TheWorld_Viewer::process_statistics(GDN_TheWorld_Globals* globals)
 
 			if (m_numUpdateQuads2 > 0)
 			{
-				m_averageUpdateQuads2Duration = int(m_sumUpdateQuads2Duration / m_numUpdateQuads2);
+				m_averageUpdateQuads2Duration = static_cast<int>(m_sumUpdateQuads2Duration / m_numUpdateQuads2);
 				m_sumUpdateQuads2Duration = 0;
 				m_numUpdateQuads2 = 0;
 			}
@@ -13348,7 +13348,7 @@ void GDN_TheWorld_Viewer::process_statistics(GDN_TheWorld_Globals* globals)
 
 			if (m_numUpdateQuads3 > 0)
 			{
-				m_averageUpdateQuads3Duration = int(m_sumUpdateQuads3Duration / m_numUpdateQuads3);
+				m_averageUpdateQuads3Duration = static_cast<int>(m_sumUpdateQuads3Duration / m_numUpdateQuads3);
 				m_sumUpdateQuads3Duration = 0;
 				m_numUpdateQuads3 = 0;
 			}
@@ -13357,7 +13357,7 @@ void GDN_TheWorld_Viewer::process_statistics(GDN_TheWorld_Globals* globals)
 
 			if (m_numUpdateChunks > 0)
 			{
-				m_averageUpdateChunksDuration = int(m_sumUpdateChunksDuration / m_numUpdateChunks);
+				m_averageUpdateChunksDuration = static_cast<int>(m_sumUpdateChunksDuration / m_numUpdateChunks);
 				m_sumUpdateChunksDuration = 0;
 				m_numUpdateChunks = 0;
 			}
@@ -13366,7 +13366,7 @@ void GDN_TheWorld_Viewer::process_statistics(GDN_TheWorld_Globals* globals)
 
 			if (m_numUpdateMaterialParams > 0)
 			{
-				m_averageUpdateMaterialParamsDuration = int(m_sumUpdateMaterialParamsDuration / m_numUpdateMaterialParams);
+				m_averageUpdateMaterialParamsDuration = static_cast<int>(m_sumUpdateMaterialParamsDuration / m_numUpdateMaterialParams);
 				m_sumUpdateMaterialParamsDuration = 0;
 				m_numUpdateMaterialParams = 0;
 			}
@@ -13375,7 +13375,7 @@ void GDN_TheWorld_Viewer::process_statistics(GDN_TheWorld_Globals* globals)
 
 			if (m_numEraseQuads > 0)
 			{
-				m_averageEraseQuads = int(m_sumEraseQuads / m_numEraseQuads);
+				m_averageEraseQuads = static_cast<int>(m_sumEraseQuads / m_numEraseQuads);
 				m_sumEraseQuads = 0;
 				m_numEraseQuads = 0;
 			}
@@ -13384,7 +13384,7 @@ void GDN_TheWorld_Viewer::process_statistics(GDN_TheWorld_Globals* globals)
 
 			if (m_numProcessMapModder > 0)
 			{
-				m_averageProcessMapModder = int(m_sumProcessMapModder / m_numProcessMapModder);
+				m_averageProcessMapModder = static_cast<int>(m_sumProcessMapModder / m_numProcessMapModder);
 				m_sumProcessMapModder = 0;
 				m_numProcessMapModder = 0;
 			}
@@ -13393,7 +13393,7 @@ void GDN_TheWorld_Viewer::process_statistics(GDN_TheWorld_Globals* globals)
 
 			if (m_numUpdateCameraQuad > 0)
 			{
-				m_averageUpdateCameraQuad = int(m_sumUpdateCameraQuad / m_numUpdateCameraQuad);
+				m_averageUpdateCameraQuad = static_cast<int>(m_sumUpdateCameraQuad / m_numUpdateCameraQuad);
 				m_sumUpdateCameraQuad = 0;
 				m_numUpdateCameraQuad = 0;
 			}
@@ -13402,7 +13402,7 @@ void GDN_TheWorld_Viewer::process_statistics(GDN_TheWorld_Globals* globals)
 
 			if (m_numStreamingQuadrantStuff > 0)
 			{
-				m_averageStreamingQuadrantStuff = int(m_sumStreamingQuadrantStuff / m_numStreamingQuadrantStuff);
+				m_averageStreamingQuadrantStuff = static_cast<int>(m_sumStreamingQuadrantStuff / m_numStreamingQuadrantStuff);
 				m_sumStreamingQuadrantStuff = 0;
 				m_numStreamingQuadrantStuff = 0;
 			}
@@ -13425,7 +13425,7 @@ void GDN_TheWorld_Viewer::_physics_process(double _delta)
 	if (globals == nullptr)
 		return;
 
-	if ((int)globals->status() < (int)TheWorldStatus::sessionInitialized)
+	if (static_cast<int>(globals->status()) < static_cast<int>(TheWorldStatus::sessionInitialized))
 		return;
 
 	godot::Input* input = godot::Input::get_singleton();
@@ -14451,13 +14451,13 @@ void GDN_TheWorld_Viewer::deployWorld(float cameraX, float cameraY, float camera
 			m_meshCache->initCache(Globals()->numVerticesPerChuckSide(), Globals()->numLods());
 		}
 
-		m_numWorldVerticesPerSize = (int)Globals()->numVerticesPerQuadrantSize();
+		m_numWorldVerticesPerSize = static_cast<int>(Globals()->numVerticesPerQuadrantSize());
 		
 		Globals()->setStatus(TheWorldStatus::worldDeployInProgress);
 
 		float _gridStepInWU = Globals()->gridStepInWU();
 
-		Globals()->Client()->MapManagerDeployWorld(isInEditor(), level, (size_t)m_numWorldVerticesPerSize, _gridStepInWU, true, cameraX, cameraY, cameraZ, cameraDistanceFromTerrainForced, cameraYaw, cameraPitch, cameraRoll);
+		Globals()->Client()->MapManagerDeployWorld(isInEditor(), level, static_cast<size_t>(m_numWorldVerticesPerSize), _gridStepInWU, true, cameraX, cameraY, cameraZ, cameraDistanceFromTerrainForced, cameraYaw, cameraPitch, cameraRoll);
 		
 		//Globals()->Client()->MapManagerDeployLevel(level, (size_t)m_numWorldVerticesPerSize, _gridStepInWU, true, cameraX, cameraY, cameraZ, cameraDistanceFromTerrainForced, cameraYaw, cameraPitch, cameraRoll);
 
@@ -14495,10 +14495,10 @@ void GDN_TheWorld_Viewer::undeployWorld()
 	
 	enum TheWorldStatus status = Globals()->status();
 
-	if ((int)status <= (int)TheWorldStatus::worldDeployInProgress)
+	if (static_cast<int>(status) <= static_cast<int>(TheWorldStatus::worldDeployInProgress))
 		return;
 	
-	if ((int)status >= (int)TheWorldStatus::worldUnDeployInProgress)
+	if (static_cast<int>(status) >= static_cast<int>(TheWorldStatus::worldUnDeployInProgress))
 		return;
 
 	Globals()->setStatus(TheWorldStatus::worldUnDeployInProgress);
@@ -14535,7 +14535,7 @@ void GDN_TheWorld_Viewer::destroyModeUIControl()
 Node3D* GDN_TheWorld_Viewer::getWorldNode() const
 {
 	// MapManager coordinates are relative to WorldNode
-	return (Node3D*)get_parent();
+	return static_cast<Node3D*>(get_parent());
 }
 
 //void GDN_TheWorld_Viewer::getPartialAABB(AABB& aabb, int firstWorldVertCol, int lastWorldVertCol, int firstWorldVertRow, int lastWorldVertRow, int step)
@@ -14654,7 +14654,7 @@ void GDN_TheWorld_Viewer::resetMaterialParamsForEveryQuadrant()
 	if (!is_inside_tree())
 		return;
 
-	for (WorldQuadrantsMap::iterator itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
+	for (auto itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
 	{
 		if (!itQuadTree->second->isValid())
 			continue;
@@ -14673,7 +14673,7 @@ void GDN_TheWorld_Viewer::updateMaterialParamsForEveryQuadrant()
 	if (!is_inside_tree())
 		return;
 
-	for (WorldQuadrantsMap::iterator itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
+	for (auto itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
 	{
 		if (!itQuadTree->second->isValid())
 			continue;
@@ -14970,19 +14970,19 @@ float GDN_TheWorld_Viewer::getLoadingProgress()
 	{
 		//numQuadrants = float(getMaxNumQuadrants());
 		//numInitializedQuadrants = float(getNumReadyQuadrants());
-		numQuadrants = float(getMaxNumVisibleQuadrants());
+		numQuadrants = static_cast<float>(getMaxNumVisibleQuadrants());
 		_numReadyQuadrants = getNumReadyQuadrantsAtDepth(_numQuadrants, numReadyQuadrants, QuadTree::QuadrantDepth::Initial, QuadTree::QuadrantDepth::Growing);
 	}
 	else
 	{
 		//numQuadrants = float(getMinNumQuadrants());
 		//numInitializedQuadrants = float(getNumReadyQuadrantsAtDepth(QuadTree::QuadrantDepth::Initial, QuadTree::QuadrantDepth::Cache));
-		numQuadrants = float(getMinNumVisibleQuadrants());
+		numQuadrants = static_cast<float>(getMinNumVisibleQuadrants());
 		_numReadyQuadrants = getNumReadyQuadrantsAtDepth(_numQuadrants, numReadyQuadrants, QuadTree::QuadrantDepth::Initial);
 	}
 	float loadingProgress = 0;
 	if (numQuadrants > 1 and numReadyQuadrants > 0 and numReadyQuadrants <= numQuadrants)
-		loadingProgress = (float(_numReadyQuadrants) / numQuadrants) * 100;
+		loadingProgress = (static_cast<float>(_numReadyQuadrants) / numQuadrants) * 100;
 
 	//if (loadingProgress == 100)
 	//	assert(loadingProgress == 100);
@@ -14995,7 +14995,7 @@ int GDN_TheWorld_Viewer::getNumQuadrantsInView2(bool recalcNow)
 	if (recalcNow)
 	{
 		std::lock_guard<std::recursive_mutex> lock(m_mtxQuadrantsAndMainProcessing);
-		m_numQuadrantInView = (int)m_worldQuadrantsMap.size() - getNumToEraseQuadrants();
+		m_numQuadrantInView = static_cast<int>(m_worldQuadrantsMap.size()) - getNumToEraseQuadrants();
 	}
 	
 	return m_numQuadrantInView;
@@ -15006,7 +15006,7 @@ int GDN_TheWorld_Viewer::getNumQuadrantsInMemory2(bool recalcNow)
 	if (recalcNow)
 	{
 		std::lock_guard<std::recursive_mutex> lock(m_mtxQuadrantsAndMainProcessing);
-		m_numQuadrantInMemory = (int)m_worldQuadrantsMap.size();
+		m_numQuadrantInMemory = static_cast<int>(m_worldQuadrantsMap.size());
 	}
 
 	return m_numQuadrantInMemory;
@@ -15054,7 +15054,7 @@ int GDN_TheWorld_Viewer::getNumReadyQuadrantsAtDepth(int& numEvaluated, float& n
 		}
 	}
 
-	numReady = float(_numReady);
+	numReady = static_cast<float>(_numReady);
 	//{
 	//	int colliderSet = initialized - needCollider;									// colliderNeedReset is set only for intialized quadrants
 	//	int paramResetDone = initialized - needMatParamReset;							// materialParamsNeedReset is set only for intialized quadrants
@@ -15186,7 +15186,7 @@ void GDN_TheWorld_Viewer::calcDelayDegree()
 	int numQuadsToInitialize = getNumQuadrantsInView() - getNumInitializedQuadrants();
 	int quadsToProcess = numQuadsToRefreshToShader + numQuadsToInitialize;
 	int numQuadsToProcessPerMovement = (maxActualDepthQuadInAllDirections() + getCacheQuadOnPerimeter()) * 2 + 1;
-	m_delayDegree = float(quadsToProcess) / float(numQuadsToProcessPerMovement);
+	m_delayDegree = static_cast<float>(quadsToProcess) / static_cast<float>(numQuadsToProcessPerMovement);
 }
 
 int GDN_TheWorld_Viewer::getNumNeedShaderResetQuadrants() const
@@ -15211,7 +15211,7 @@ void GDN_TheWorld_Viewer::setNumNeedShaderUpdateQuadrants(int num)
 
 int GDN_TheWorld_Viewer::getProcessDuration() const
 {
-	return (int)m_averageProcessDuration;
+	return static_cast<int>(m_averageProcessDuration);
 }
 
 //int GDN_TheWorld_Viewer::getRefreshMapQuadDuration(void)
@@ -15221,32 +15221,32 @@ int GDN_TheWorld_Viewer::getProcessDuration() const
 
 int GDN_TheWorld_Viewer::getUpdateQuads1Duration() const
 {
-	return (int)m_averageUpdateQuads1Duration;
+	return static_cast<int>(m_averageUpdateQuads1Duration);
 }
 
 int GDN_TheWorld_Viewer::getUpdateQuads2Duration() const
 {
-	return (int)m_averageUpdateQuads2Duration;
+	return static_cast<int>(m_averageUpdateQuads2Duration);
 }
 
 int GDN_TheWorld_Viewer::getUpdateQuads3Duration() const
 {
-	return (int)m_averageUpdateQuads3Duration;
+	return static_cast<int>(m_averageUpdateQuads3Duration);
 }
 
 int GDN_TheWorld_Viewer::getUpdateChunksDuration() const
 {
-	return (int)m_averageUpdateChunksDuration;
+	return static_cast<int>(m_averageUpdateChunksDuration);
 }
 
 int GDN_TheWorld_Viewer::getUpdateMaterialParamsDuration() const
 {
-	return (int)m_averageUpdateMaterialParamsDuration;
+	return static_cast<int>(m_averageUpdateMaterialParamsDuration);
 }
 
 int GDN_TheWorld_Viewer::getMouseTrackHitDuration() const
 {
-	return (int)m_averageMouseTrackHitDuration;
+	return static_cast<int>(m_averageMouseTrackHitDuration);
 }
 
 void GDN_TheWorld_Viewer::dump()
@@ -15373,7 +15373,7 @@ void GDN_TheWorld_Viewer::dump()
 				mapNumActiveSeaChunksPerOptimizationLevel[optimizationLevel] = numActiveSeaChunksInQuadrant;
 			}
 
-			int terrainType = (int)quadTree.second->getQuadrant()->getTerrainEdit()->terrainType;
+			int terrainType = static_cast<int>(quadTree.second->getQuadrant()->getTerrainEdit()->terrainType);
 			TheWorld_Utils::QuadrantPos pos = quadTree.second->getQuadrant()->getPos();
 			bool manual;
 			if (editModeUIControl != nullptr && editModeUIControl->isQuadToSave(pos, manual))
@@ -15399,16 +15399,16 @@ void GDN_TheWorld_Viewer::dump()
 		char _thresholdCacheHeights[24]; // dummy size, you should take care of the size!
 		std::snprintf(_thresholdCacheHeights, sizeof(_thresholdCacheHeights), "%.2f", thresholdCacheHeights);
 		globals->debugPrint(String("Threshold value to cache maps and images : ") + std::string(_thresholdCacheHeights).c_str() + " m");
-		globals->debugPrint(String("Quadrants : ") + String(std::to_string(m_worldQuadrantsMap.size()).c_str()) + ", cached map memory : " + String(std::to_string((float)mapMemoryOccupation / (1024 * 1024 * 1024)).c_str()) + " GB, cached image memory : " + String(std::to_string((float)texMemoryOccupation / (1024 * 1024 * 1024)).c_str()) + " GB (resized cached image memory : " + String(std::to_string((float)resizedTexMemoryOccupation / (1024 * 1024 * 1024)).c_str())  + " GB)");
-		globals->debugPrint(String("   Border Quadrants Height Edges : ") + String(std::to_string((float)borderQuadrantsHeightEdges / (1024 * 1024 * 1024)).c_str()) + " GB");
+		globals->debugPrint(String("Quadrants : ") + String(std::to_string(m_worldQuadrantsMap.size()).c_str()) + ", cached map memory : " + String(std::to_string(static_cast<float>(mapMemoryOccupation) / (1024 * 1024 * 1024)).c_str()) + " GB, cached image memory : " + String(std::to_string(static_cast<float>(texMemoryOccupation) / (1024 * 1024 * 1024)).c_str()) + " GB (resized cached image memory : " + String(std::to_string(static_cast<float>(resizedTexMemoryOccupation) / (1024 * 1024 * 1024)).c_str())  + " GB)");
+		globals->debugPrint(String("   Border Quadrants Height Edges : ") + String(std::to_string(static_cast<float>(borderQuadrantsHeightEdges) / (1024 * 1024 * 1024)).c_str()) + " GB");
 		//globals->debugPrint(String("   Border Quadrants Splat Edges : ") + String(std::to_string((float)borderQuadrantsSplatEdges / (1024 * 1024 * 1024)).c_str()) + " GB");
-		globals->debugPrint(String("   Heightmap32 : ") + String(std::to_string((float)heightmap32MemoryOccupation / (1024 * 1024 * 1024)).c_str()) + " GB");
+		globals->debugPrint(String("   Heightmap32 : ") + String(std::to_string(static_cast<float>(heightmap32MemoryOccupation) / (1024 * 1024 * 1024)).c_str()) + " GB");
 		//globals->debugPrint(String("   Normalmap : ") + String(std::to_string((float)normalmapMemoryOccupation / (1024 * 1024 * 1024)).c_str()) + " GB");
 		//globals->debugPrint(String("   Splatmap : ") + String(std::to_string((float)splatmapMemoryOccupation / (1024 * 1024 * 1024)).c_str()) + " GB");
-		globals->debugPrint(String("   Globalmap : ") + String(std::to_string((float)globalmapMemoryOccupation / (1024 * 1024 * 1024)).c_str()) + " GB");
+		globals->debugPrint(String("   Globalmap : ") + String(std::to_string(static_cast<float>(globalmapMemoryOccupation) / (1024 * 1024 * 1024)).c_str()) + " GB");
 		//globals->debugPrint(String("   Colormap : ") + String(std::to_string((float)colormapMemoryOccupation / (1024 * 1024 * 1024)).c_str()) + " GB");
-		globals->debugPrint(String("   TerrainEdit : ") + String(std::to_string((float)terrainEditMemoryOccupation / (1024 * 1024 * 1024)).c_str()) + " GB");
-		globals->debugPrint(String("   Collider Heights : ") + String(std::to_string((float)colliderHeightsMemoryOccupation / (1024 * 1024 * 1024)).c_str()) + " GB");
+		globals->debugPrint(String("   TerrainEdit : ") + String(std::to_string(static_cast<float>(terrainEditMemoryOccupation) / (1024 * 1024 * 1024)).c_str()) + " GB");
+		globals->debugPrint(String("   Collider Heights : ") + String(std::to_string(static_cast<float>(colliderHeightsMemoryOccupation) / (1024 * 1024 * 1024)).c_str()) + " GB");
 		globals->debugPrint(String("Engine monitor : "));
 		globals->debugPrint(String("   Static memory in use : ") + std::to_string(perf->get_monitor(godot::Performance::Monitor::MEMORY_STATIC) / (1024 * 1024 * 1024)).c_str() + " GB");
 		globals->debugPrint(String("   Render video memory in use : ") + std::to_string(perf->get_monitor(godot::Performance::Monitor::RENDER_VIDEO_MEM_USED) / (1024 * 1024 * 1024)).c_str() + " GB, for texture " + std::to_string(perf->get_monitor(godot::Performance::Monitor::RENDER_TEXTURE_MEM_USED) / (1024 * 1024 * 1024)).c_str() + " GB, for buffers " + std::to_string(perf->get_monitor(godot::Performance::Monitor::RENDER_BUFFER_MEM_USED) / (1024 * 1024 * 1024)).c_str() + " GB");
@@ -15440,7 +15440,7 @@ void GDN_TheWorld_Viewer::dump()
 		{
 			for (auto& item : mapQuadrantsToSaveTerrainType)
 			{
-				std::string msg = "Num quadrants to save with terrain type <" + TheWorld_Utils::TerrainEdit::terrainTypeString((TheWorld_Utils::TerrainEdit::TerrainType)item.first) + "> : " + std::to_string(item.second);
+				std::string msg = "Num quadrants to save with terrain type <" + TheWorld_Utils::TerrainEdit::terrainTypeString(static_cast<TheWorld_Utils::TerrainEdit::TerrainType>(item.first)) + "> : " + std::to_string(item.second);
 				globals->debugPrint(msg.c_str());
 			}
 		}
@@ -15452,7 +15452,7 @@ void GDN_TheWorld_Viewer::dump()
 		{
 			for (auto& item : mapQuadrantsToUploadTerrainType)
 			{
-				std::string msg = "Num quadrants to upload with terrain type <" + TheWorld_Utils::TerrainEdit::terrainTypeString((TheWorld_Utils::TerrainEdit::TerrainType)item.first) + "> : " + std::to_string(item.second);
+				std::string msg = "Num quadrants to upload with terrain type <" + TheWorld_Utils::TerrainEdit::terrainTypeString(static_cast<TheWorld_Utils::TerrainEdit::TerrainType>(item.first)) + "> : " + std::to_string(item.second);
 				globals->debugPrint(msg.c_str());
 			}
 		}
@@ -15520,7 +15520,7 @@ void GDN_TheWorld_Viewer::dump()
 	
 	{
 		std::lock_guard<std::recursive_mutex> lock(m_mtxQuadrantsAndMainProcessing);
-		for (WorldQuadrantsMap::iterator itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
+		for (auto itQuadTree = m_worldQuadrantsMap.begin(); itQuadTree != m_worldQuadrantsMap.end(); itQuadTree++)
 		{
 			itQuadTree->second->dump(true);
 		}
@@ -15579,8 +15579,8 @@ void GDN_TheWorld_Viewer::dump()
 		int idx = 0;
 		for (auto& processStepidx : m_processSteps.stepsOrder())
 		{
-			std::vector<ProcessStep>::iterator itFound = m_processStepsForDump.end();
-			for (std::vector<ProcessStep>::iterator it = m_processStepsForDump.begin(); it != m_processStepsForDump.end(); it++)
+			auto itFound = m_processStepsForDump.end();
+			for (auto it = m_processStepsForDump.begin(); it != m_processStepsForDump.end(); it++)
 			{
 				if (it->getIdx() == processStepidx)
 				{
@@ -15664,7 +15664,7 @@ void GDN_TheWorld_Viewer::dumpRecurseIntoChildrenNodes(godot::Array nodes, int l
 	for (int i = 0; i < nodes.size(); i++)
 	{
 		std::string header(level, '\t');
-		godot::Node* node = godot::Object::cast_to<godot::Node>(nodes[i]);
+		auto* node = godot::Object::cast_to<godot::Node>(nodes[i]);
 		Globals()->debugPrint(godot::String(header.c_str()) + node->get_name());
 		godot::Array nodes = node->get_children();
 		dumpRecurseIntoChildrenNodes(nodes, level + 1);
@@ -15703,7 +15703,7 @@ void GDN_TheWorld_Viewer::streamer()
 					std::unique_lock<std::recursive_mutex> lock(m_mtxQuadrantsAndMainProcessing, std::try_to_lock);
 					if (lock.owns_lock())
 					{
-						for (WorldQuadrantsMap::iterator it = m_worldQuadrantsMap.begin(); it != m_worldQuadrantsMap.end(); it++)
+						for (auto it = m_worldQuadrantsMap.begin(); it != m_worldQuadrantsMap.end(); it++)
 						{
 							bool reset = false;
 
@@ -15725,7 +15725,7 @@ void GDN_TheWorld_Viewer::streamer()
 					size_t numNeededQuads = static_cast<size_t>(1 + m_numVisibleQuadrantOnPerimeterOnNorthSide + m_numVisibleQuadrantOnPerimeterOnSouthSide + 2 * getCacheQuadOnPerimeter())
 						* static_cast<size_t>(1 + m_numVisibleQuadrantOnPerimeterOnWestSide + m_numVisibleQuadrantOnPerimeterOnEastSide + 2 * getCacheQuadOnPerimeter());
 					//(Globals()->statusMinimalWorldDeployed() or Globals()->statusWorldDeployed())
-					if ((int)Globals()->status() >= (int)TheWorldStatus::minimalWorldDeployed && m_worldQuadrantsMap.size() < numNeededQuads)
+					if (static_cast<int>(Globals()->status()) >= static_cast<int>(TheWorldStatus::minimalWorldDeployed) && m_worldQuadrantsMap.size() < numNeededQuads)
 						recalcGridOfQuadrantsInViewNeeded(true);
 
 					if (m_numVisibleQuadrantOnPerimeterOnNorthSideApplied != m_numVisibleQuadrantOnPerimeterOnNorthSide
@@ -16033,7 +16033,7 @@ bool GDN_TheWorld_Viewer::loadQuadrantDataIndex(int posX, int posZ, int level)
 {
 	size_t numVerticesPerSize = Globals()->numVerticesPerQuadrantSize();
 	float gridStepInWU = Globals()->gridStepInWU();
-	TheWorld_Utils::QuadrantPos pos(posX, posZ, level, (int)numVerticesPerSize, gridStepInWU);
+	TheWorld_Utils::QuadrantPos pos(posX, posZ, level, static_cast<int>(numVerticesPerSize), gridStepInWU);
 	
 	return loadQuadrantData(pos.getLowerXGridVertex(), pos.getLowerZGridVertex(), level);
 }
@@ -16042,7 +16042,7 @@ bool GDN_TheWorld_Viewer::loadQuadrantData(float posX, float posZ, int level)
 {
 	size_t numVerticesPerSize = Globals()->numVerticesPerQuadrantSize();
 	float gridStepInWU = Globals()->gridStepInWU();
-	TheWorld_Utils::QuadrantPos pos(posX, posZ, level, (int)numVerticesPerSize, gridStepInWU);
+	TheWorld_Utils::QuadrantPos pos(posX, posZ, level, static_cast<int>(numVerticesPerSize), gridStepInWU);
 
 	std::string dir = GDN_TheWorld_Globals::getClientDataDir();
 	std::string mapName = Globals()->getMapName();
@@ -16076,10 +16076,10 @@ bool GDN_TheWorld_Viewer::loadQuadrantData(float posX, float posZ, int level)
 	if (!terrainEditValues.empty())
 		m_tempTerrainEdit.deserialize(terrainEditValues);
 
-	m_testQuadrantHeightmapImage = ShaderTerrainData::createHeightmapImage(heights32Buffer, (int)numVerticesPerSize, nullptr);
+	m_testQuadrantHeightmapImage = ShaderTerrainData::createHeightmapImage(heights32Buffer, static_cast<int>(numVerticesPerSize), nullptr);
 	//m_testQuadrantNormalmapImage = ShaderTerrainData::createNormalmapImage(normalsBuffer, (int)numVerticesPerSize);
 	//m_testQuadrantSplatmapImage = ShaderTerrainData::createSplatlmapImage(splatmapBuffer, (int)numVerticesPerSize);
-	m_testQuadrantGlobalmapImage = ShaderTerrainData::createGlobalmapImage(globalmapBuffer, (int)numVerticesPerSize);
+	m_testQuadrantGlobalmapImage = ShaderTerrainData::createGlobalmapImage(globalmapBuffer, static_cast<int>(numVerticesPerSize));
 	//m_testQuadrantColormapImage = ShaderTerrainData::createColormapImage(colormapBuffer, (int)numVerticesPerSize);
 	
 	return true;
@@ -16154,10 +16154,10 @@ int GDN_TheWorld_Viewer::getGroundTextureIdx(godot::String& layout, godot::Strin
 godot::Vector4 GDN_TheWorld_Viewer::getGroundTextureIdxs(godot::String layout)
 {
 	godot::Vector4 v(
-		(float)getGroundTextureIdx(layout, m_tempTerrainEdit.extraValues.lowElevationTexName_r),
-		(float)getGroundTextureIdx(layout, m_tempTerrainEdit.extraValues.highElevationTexName_g),
-		(float)getGroundTextureIdx(layout, m_tempTerrainEdit.extraValues.dirtTexName_b),
-		(float)getGroundTextureIdx(layout, m_tempTerrainEdit.extraValues.rocksTexName_a)
+		static_cast<float>(getGroundTextureIdx(layout, m_tempTerrainEdit.extraValues.lowElevationTexName_r)),
+		static_cast<float>(getGroundTextureIdx(layout, m_tempTerrainEdit.extraValues.highElevationTexName_g)),
+		static_cast<float>(getGroundTextureIdx(layout, m_tempTerrainEdit.extraValues.dirtTexName_b)),
+		static_cast<float>(getGroundTextureIdx(layout, m_tempTerrainEdit.extraValues.rocksTexName_a))
 		);
 	return v;
 }

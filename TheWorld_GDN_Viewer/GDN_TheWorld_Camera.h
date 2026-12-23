@@ -29,7 +29,7 @@ namespace godot {
 
 	class GDN_TheWorld_MapCamera : public godot::Camera2D
 	{
-		GDCLASS(GDN_TheWorld_MapCamera, Camera2D)
+		GDCLASS(GDN_TheWorld_MapCamera, Camera2D) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 	protected:
 		static void _bind_methods();
@@ -115,7 +115,7 @@ namespace godot {
 
 	class GDN_TheWorld_Camera : public Camera3D
 	{
-		GDCLASS(GDN_TheWorld_Camera, Camera3D)
+		GDCLASS(GDN_TheWorld_Camera, Camera3D) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 	protected:
 		static void _bind_methods();

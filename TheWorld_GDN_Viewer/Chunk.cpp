@@ -192,7 +192,7 @@ void Chunk::printDebugInfo(std::string method)
 					num = positions.size();
 					if (num > 0)
 					{
-						float numElementsPerSize = sqrtf(float(num));
+						float numElementsPerSize = sqrtf(static_cast<float>(num));
 						int x = 0, z = 0;
 						std::string s = "Z=" + std::to_string(z);
 						for (int idx = 0; idx < num; idx++)
@@ -799,9 +799,9 @@ void Chunk::dump()
 	//Vector3 v3 = m_viewer->to_global(Vector3((float)m_originXInWUsLocalToGrid, 0, (float)m_originZInWUsLocalToGrid));
 
 	//float globalOriginXInGridInWUs = (float)m_viewer->get_global_transform().origin.x + m_originXInWUsLocalToGrid;
-	float globalOriginXInGridInWUs = (float)m_viewer->getInternalGlobalTransform().origin.x + m_originXInWUsLocalToGrid;
+	float globalOriginXInGridInWUs = static_cast<float>(m_viewer->getInternalGlobalTransform().origin.x) + m_originXInWUsLocalToGrid;
 	//float globalOriginZInGridInWUs = (float)m_viewer->get_global_transform().origin.z + m_originZInWUsLocalToGrid;
-	float globalOriginZInGridInWUs = (float)m_viewer->getInternalGlobalTransform().origin.z + m_originZInWUsLocalToGrid;
+	float globalOriginZInGridInWUs = static_cast<float>(m_viewer->getInternalGlobalTransform().origin.z) + m_originZInWUsLocalToGrid;
 
 	globals->debugPrint(String("Chunk ID: ") + getPos().getIdStr().c_str()
 		+ " - chunk size (WUs) " + to_string(m_chunkSizeInWUs).c_str()

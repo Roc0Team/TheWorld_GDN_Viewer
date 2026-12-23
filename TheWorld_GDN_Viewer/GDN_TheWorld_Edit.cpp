@@ -449,7 +449,7 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 	{
 		for (int terrainTypeInt = minTerrainTypeValue; terrainTypeInt <= maxTerrainTypeValue; terrainTypeInt++)
 		{
-			TheWorld_Utils::TerrainEdit::TerrainType terrainType = static_cast<TheWorld_Utils::TerrainEdit::TerrainType>(terrainTypeInt);
+			auto terrainType = static_cast<TheWorld_Utils::TerrainEdit::TerrainType>(terrainTypeInt);
 			std::string iconName = TheWorld_Utils::TerrainEdit::getIconNameForTerrainType(terrainType);
 			if (!iconName.empty())
 			{
@@ -777,36 +777,36 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 
 		hBoxContainer = createControl<godot::HBoxContainer>(m_innerData->m_terrGenerationVBoxContainer);
 		m_innerData->m_terrTypeOptionButton = createControl<godot::OptionButton>(hBoxContainer, "", "", "item_selected", this, "edit_mode_sel_terr_type");
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::notset).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::notset);
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::notset).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::notset));
 		m_innerData->m_terrTypeOptionButton->add_separator();
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::flat).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::flat);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::empty).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::empty);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::campaign_1).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::campaign_1);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::plateau_1).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::plateau_1);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::low_hills).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::low_hills);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::high_hills).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::high_hills);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::low_mountains).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::low_mountains);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::low_mountains_grow).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::low_mountains_grow);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_1).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_1);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_1_grow).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_1_grow);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_2).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_2);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_2_grow).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_2_grow);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_3).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_3);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_3_grow).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_3_grow);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_4).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_4);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_4_grow).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_4_grow);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::desert_flat_1).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::desert_flat_1);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::desert_low_dunes).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::desert_low_dunes);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::desert_low_mountains).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::desert_low_mountains);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::desert_low_mountains_grow).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::desert_low_mountains_grow);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::desert_high_mountains_1).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::desert_high_mountains_1);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::desert_high_mountains_1_grow).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::desert_high_mountains_1_grow);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::coastal).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::coastal);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::sea_abyss_1).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::sea_abyss_1);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::sea_abyss_2).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::sea_abyss_2);
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::sea_abyss_3).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::sea_abyss_3);
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::flat).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::flat));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::empty).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::empty));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::campaign_1).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::campaign_1));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::plateau_1).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::plateau_1));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::low_hills).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::low_hills));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::high_hills).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::high_hills));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::low_mountains).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::low_mountains));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::low_mountains_grow).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::low_mountains_grow));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_1).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_1));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_1_grow).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_1_grow));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_2).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_2));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_2_grow).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_2_grow));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_3).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_3));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_3_grow).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_3_grow));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_4).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_4));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_4_grow).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::high_mountains_4_grow));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::desert_flat_1).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::desert_flat_1));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::desert_low_dunes).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::desert_low_dunes));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::desert_low_mountains).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::desert_low_mountains));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::desert_low_mountains_grow).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::desert_low_mountains_grow));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::desert_high_mountains_1).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::desert_high_mountains_1));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::desert_high_mountains_1_grow).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::desert_high_mountains_1_grow));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::coastal).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::coastal));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::sea_abyss_1).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::sea_abyss_1));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::sea_abyss_2).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::sea_abyss_2));
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::sea_abyss_3).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::sea_abyss_3));
 		m_innerData->m_terrTypeOptionButton->add_separator();
-		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::noise_1).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::noise_1);
+		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::noise_1).c_str(), static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::noise_1));
 		m_innerData->m_terrTypeOptionButton->set_disabled(true);
 
 		createControl<godot::VSeparator>(hBoxContainer);
@@ -1195,7 +1195,7 @@ bool GDN_TheWorld_Edit::getEditedTerrainEditValues(TheWorld_Utils::TerrainEdit& 
 		return false;
 	}
 
-	TheWorld_Utils::TerrainEdit::TerrainType selectedTerrainType = (TheWorld_Utils::TerrainEdit::TerrainType)id;
+	auto selectedTerrainType = static_cast<TheWorld_Utils::TerrainEdit::TerrainType>(id);
 	if (selectedTerrainType == TheWorld_Utils::TerrainEdit::TerrainType::notset)
 	{
 		terrainEdit = nullTerrainEdit;
@@ -1288,12 +1288,12 @@ void GDN_TheWorld_Edit::setTerrainEditValues(TheWorld_Utils::TerrainEdit& terrai
 	int64_t id = m_innerData->m_terrTypeOptionButton->get_selected_id();
 	//if (id != -1)
 	{
-		TheWorld_Utils::TerrainEdit::TerrainType selectedTerrainType = (TheWorld_Utils::TerrainEdit::TerrainType)id;
+		auto selectedTerrainType = static_cast<TheWorld_Utils::TerrainEdit::TerrainType>(id);
 		if (selectedTerrainType != terrainEdit.terrainType)
 		{
 			//std::string text = TheWorld_Utils::TerrainEdit::terrainTypeString(terrainEdit.terrainType);
 			//m_terrTypeOptionButton->set_text(text.c_str());
-			m_innerData->m_terrTypeOptionButton->select(m_innerData->m_terrTypeOptionButton->get_item_index((int64_t)terrainEdit.terrainType));
+			m_innerData->m_terrTypeOptionButton->select(m_innerData->m_terrTypeOptionButton->get_item_index(static_cast<int64_t>(terrainEdit.terrainType)));
 			//m_innerData->m_selectedTerrainType = terrainEdit.terrainType;
 		}
 		setSelectedTerrainType(terrainEdit.terrainType);
@@ -1637,7 +1637,7 @@ size_t GDN_TheWorld_Edit::blendingCycles()
 	std::string s(m_innerData->m_blendCycles->get_text().utf8().get_data());
 	size_t ret = 0;
 	if (!s.empty())
-		ret = (size_t)std::stol(s);
+		ret = static_cast<size_t>(std::stol(s));
 	return ret;
 }
 
@@ -1928,7 +1928,7 @@ size_t GDN_TheWorld_Edit::splatMapMode()
 	std::string s(m_innerData->m_splatMapMode->get_text().utf8().get_data());
 	size_t ret = 0;
 	if (!s.empty())
-		ret = size_t(std::stoi(s));
+		ret = static_cast<size_t>(std::stoi(s));
 	return ret;
 }
 
@@ -1969,7 +1969,7 @@ void GDN_TheWorld_Edit::resetSelectedTerrainType()
 	godot::Ref<godot::Texture2D> emptyTexture;
 	m_innerData->m_terrTypeButton->set_button_icon(emptyTexture);
 	m_innerData->m_selectedTerrainType = TheWorld_Utils::TerrainEdit::TerrainType::notset;
-	m_innerData->m_terrTypeOptionButton->select(m_innerData->m_terrTypeOptionButton->get_item_index((int64_t)TheWorld_Utils::TerrainEdit::TerrainType::notset));
+	m_innerData->m_terrTypeOptionButton->select(m_innerData->m_terrTypeOptionButton->get_item_index(static_cast<int64_t>(TheWorld_Utils::TerrainEdit::TerrainType::notset)));
 	m_innerData->m_terrTypeOptionButton->set_disabled(true);
 	m_innerData->m_generateTerrButton->set_disabled(true);
 	m_infoLabelTextChanged = true;
@@ -2371,10 +2371,10 @@ godot::Size2 GDN_TheWorld_Edit::getTerrainScrolledPanelSize()
 	float sizeInViewportForScrollableContainer = viewportSize.y - (fixedContentRect.position.y + fixedContentRect.size.y);
 
 	//float lookdevOptionButtonHeight = m_innerData->m_lookDevOptionButton == nullptr ? 0 : (float)m_innerData->m_lookDevOptionButton->get_rect().size.height + 3;
-	float terrGenerationButtonHeight = m_innerData->m_terrGenerationButton == nullptr ? 0 : (float)m_innerData->m_terrGenerationButton->get_rect().size.height + 3;
-	float terrBlendingButtonHeight = m_innerData->m_terrBlendingButton == nullptr ? 0 : (float)m_innerData->m_terrBlendingButton->get_rect().size.height + 3;
-	float quadrantTextureEditButtonHeight = m_innerData->m_quadrantTextureEditButton == nullptr ? 0 : (float)m_innerData->m_quadrantTextureEditButton->get_rect().size.height + 3;
-	float dummyLabelHeight = m_innerData->m_dummyLabel == nullptr ? 0 : (float)m_innerData->m_dummyLabel->get_rect().size.height + 3;
+	float terrGenerationButtonHeight = m_innerData->m_terrGenerationButton == nullptr ? 0 : static_cast<float>(m_innerData->m_terrGenerationButton->get_rect().size.height) + 3;
+	float terrBlendingButtonHeight = m_innerData->m_terrBlendingButton == nullptr ? 0 : static_cast<float>(m_innerData->m_terrBlendingButton->get_rect().size.height) + 3;
+	float quadrantTextureEditButtonHeight = m_innerData->m_quadrantTextureEditButton == nullptr ? 0 : static_cast<float>(m_innerData->m_quadrantTextureEditButton->get_rect().size.height) + 3;
+	float dummyLabelHeight = m_innerData->m_dummyLabel == nullptr ? 0 : static_cast<float>(m_innerData->m_dummyLabel->get_rect().size.height) + 3;
 
 	//static float terrGenerationVBoxCExpandedHeight = 0;
 	float terrGenerationVBoxCExpandedHeight = 0;
@@ -2383,7 +2383,7 @@ godot::Size2 GDN_TheWorld_Edit::getTerrainScrolledPanelSize()
 	{
 		if (terrGenerationVBoxCExpandedHeight == 0)
 		{
-			terrGenerationVBoxCExpandedHeight = (float)m_innerData->m_terrGenerationVBoxContainer->get_rect().size.height + 4;
+			terrGenerationVBoxCExpandedHeight = static_cast<float>(m_innerData->m_terrGenerationVBoxContainer->get_rect().size.height) + 4;
 		}
 		terrGenerationVBoxCHeight = terrGenerationVBoxCExpandedHeight;
 	}
@@ -2397,7 +2397,7 @@ godot::Size2 GDN_TheWorld_Edit::getTerrainScrolledPanelSize()
 	{
 		if (terrBlendingVBoxcExpandedHeight == 0)
 		{
-			terrBlendingVBoxcExpandedHeight = (float)m_innerData->m_terrBlendingVBoxContainer->get_rect().size.height + 4;
+			terrBlendingVBoxcExpandedHeight = static_cast<float>(m_innerData->m_terrBlendingVBoxContainer->get_rect().size.height) + 4;
 		}
 		terrBlendingVBoxcHeight = terrBlendingVBoxcExpandedHeight;
 	}
@@ -2411,7 +2411,7 @@ godot::Size2 GDN_TheWorld_Edit::getTerrainScrolledPanelSize()
 	{
 		if (quadrantTextureEditVBoxcExpandedHeight == 0)
 		{
-			quadrantTextureEditVBoxcExpandedHeight = (float)m_innerData->m_quadrantTextureEditVBoxContainer->get_rect().size.height + 4;
+			quadrantTextureEditVBoxcExpandedHeight = static_cast<float>(m_innerData->m_quadrantTextureEditVBoxContainer->get_rect().size.height) + 4;
 		}
 		quadrantTextureEditVBoxcHeight = quadrantTextureEditVBoxcExpandedHeight;
 	}
@@ -2751,7 +2751,7 @@ void GDN_TheWorld_Edit::_process(double _delta)
 	
 	if (is_visible() && (m_viewer->Globals()->status() == TheWorldStatus::worldDeployInProgress || m_viewer->Globals()->status() == TheWorldStatus::minimalWorldDeployed || m_viewer->Globals()->status() == TheWorldStatus::worldDeployed) && m_innerData->m_quadTreeHit != nullptr)
 	{
-		int optimizationLevel = (int)m_innerData->m_quadTreeHit->getQuadrant()->optimizationLevel();
+		int optimizationLevel = static_cast<int>(m_innerData->m_quadTreeHit->getQuadrant()->optimizationLevel());
 		if (optimizationLevel != m_innerData->m_lastOptimizationLevelDisplayed)
 		{
 			m_innerData->m_lastOptimizationLevelDisplayed = optimizationLevel;
@@ -3015,16 +3015,16 @@ godot::Window* GDN_TheWorld_Edit::initSelTexturePanel()
 	wnd->set_min_size(windowSize);
 	GDN_TheWorld_Globals::connectSignal(wnd, "godot::Window", "window_input", this, "gui_input_event", "SelTexturePanel_Window");
 	
-	godot::PanelContainer* panelContainer = createControl<godot::PanelContainer>(wnd, "SelTexturesPanel");
-	godot::VBoxContainer* vBoxContainer = createControl<godot::VBoxContainer>(panelContainer);
+	auto* panelContainer = createControl<godot::PanelContainer>(wnd, "SelTexturesPanel");
+	auto* vBoxContainer = createControl<godot::VBoxContainer>(panelContainer);
 	createControl<godot::Label>(vBoxContainer, "", m_innerData->m_selTexturePanel->m_selectedTexSlotName.c_str());
-	godot::HBoxContainer* hBoxContainer = createControl<godot::HBoxContainer>(vBoxContainer);
-	godot::Button* button = createControl<godot::Button>(hBoxContainer, "", "Set");
+	auto* hBoxContainer = createControl<godot::HBoxContainer>(vBoxContainer);
+	auto* button = createControl<godot::Button>(hBoxContainer, "", "Set");
 	GDN_TheWorld_Globals::connectSignal(button, "godot::Button", "pressed", this, "void_signal_manager", "SelTexturePanel_SetButton");
 	button = createControl<godot::Button>(hBoxContainer, "", "Cancel");
 	GDN_TheWorld_Globals::connectSignal(button, "godot::Button", "pressed", this, "void_signal_manager", "SelTexturePanel_CancelButton");
-	godot::ScrollContainer* scrollContainer = createControl<godot::ScrollContainer>(vBoxContainer);
-	godot::MarginContainer* marginContainer = createControl<godot::MarginContainer>(scrollContainer);
+	auto* scrollContainer = createControl<godot::ScrollContainer>(vBoxContainer);
+	auto* marginContainer = createControl<godot::MarginContainer>(scrollContainer);
 	scrollContainer->set_custom_minimum_size(windowSize - godot::Size2(0, 40));
 	scrollContainer->set_h_size_flags(godot::Control::SizeFlags::SIZE_FILL);
 	scrollContainer->set_v_size_flags(godot::Control::SizeFlags::SIZE_FILL);
@@ -3059,9 +3059,9 @@ godot::Window* GDN_TheWorld_Edit::initSelTexturePanel()
 			GDN_TheWorld_Globals::connectSignal(texItemPanel->m_panel, "godot::PanelContainer", "gui_input", this, "gui_input_event", "SelTexturePanel_ItemPanelGuiInput", texture.first.c_str(), idx);
 			GDN_TheWorld_Globals::connectSignal(texItemPanel->m_panel, "godot::PanelContainer", "mouse_entered", this, "void_signal_manager", "SelTexturePanel_ItemPanelGuiInput", texture.first.c_str(), idx);
 			GDN_TheWorld_Globals::connectSignal(texItemPanel->m_panel, "godot::PanelContainer", "mouse_exited", this, "void_signal_manager", "SelTexturePanel_ItemPanelGuiInput", texture.first.c_str(), idx);
-			godot::HBoxContainer* hBoxContainer = createControl<godot::HBoxContainer>(texItemPanel->m_panel);
+			auto* hBoxContainer = createControl<godot::HBoxContainer>(texItemPanel->m_panel);
 			//int i = hBoxContainer->get_theme_constant("separation");
-			godot::TextureRect* tex = createControl<godot::TextureRect>(hBoxContainer);
+			auto* tex = createControl<godot::TextureRect>(hBoxContainer);
 			tex->set_expand_mode(godot::TextureRect::EXPAND_IGNORE_SIZE);
 			tex->set_custom_minimum_size(size);
 			tex->set_stretch_mode(godot::TextureRect::STRETCH_SCALE);
@@ -3139,12 +3139,12 @@ void GDN_TheWorld_Edit::voidSignalManager(godot::Object* obj, godot::String sign
 			if (m_innerData->m_terrGenerationVBoxContainer->is_visible())
 			{
 				m_innerData->m_terrGenerationVBoxContainer->hide();
-				((godot::Button*)obj)->set_text((std::wstring(RIGHT_ARROW) + L" " + TERRAIN_GENERATION_BUTTON_TEXT).c_str());
+				(static_cast<godot::Button*>(obj))->set_text((std::wstring(RIGHT_ARROW) + L" " + TERRAIN_GENERATION_BUTTON_TEXT).c_str());
 			}
 			else
 			{
 				m_innerData->m_terrGenerationVBoxContainer->show();
-				((godot::Button*)obj)->set_text((std::wstring(DOWN_ARROW) + L" " + TERRAIN_GENERATION_BUTTON_TEXT).c_str());
+				(static_cast<godot::Button*>(obj))->set_text((std::wstring(DOWN_ARROW) + L" " + TERRAIN_GENERATION_BUTTON_TEXT).c_str());
 			}
 
 			m_scrollPanelsNeedResize = true;
@@ -3154,12 +3154,12 @@ void GDN_TheWorld_Edit::voidSignalManager(godot::Object* obj, godot::String sign
 			if (m_innerData->m_serverInfoVBoxContainer->is_visible())
 			{
 				m_innerData->m_serverInfoVBoxContainer->hide();
-				((godot::Button*)obj)->set_text((std::wstring(RIGHT_ARROW) + L" " + SERVER_INFO_BUTTON_TEXT).c_str());
+				(static_cast<godot::Button*>(obj))->set_text((std::wstring(RIGHT_ARROW) + L" " + SERVER_INFO_BUTTON_TEXT).c_str());
 			}
 			else
 			{
 				m_innerData->m_serverInfoVBoxContainer->show();
-				((godot::Button*)obj)->set_text((std::wstring(DOWN_ARROW) + L" " + SERVER_INFO_BUTTON_TEXT).c_str());
+				(static_cast<godot::Button*>(obj))->set_text((std::wstring(DOWN_ARROW) + L" " + SERVER_INFO_BUTTON_TEXT).c_str());
 			}
 
 			m_scrollPanelsNeedResize = true;
@@ -3169,12 +3169,12 @@ void GDN_TheWorld_Edit::voidSignalManager(godot::Object* obj, godot::String sign
 			if (m_innerData->m_terrainInfoVBoxContainer->is_visible())
 			{
 				m_innerData->m_terrainInfoVBoxContainer->hide();
-				((godot::Button*)obj)->set_text((std::wstring(RIGHT_ARROW) + L" " + TERRAIN_INFO_BUTTON_TEXT).c_str());
+				(static_cast<godot::Button*>(obj))->set_text((std::wstring(RIGHT_ARROW) + L" " + TERRAIN_INFO_BUTTON_TEXT).c_str());
 			}
 			else
 			{
 				m_innerData->m_terrainInfoVBoxContainer->show();
-				((godot::Button*)obj)->set_text((std::wstring(DOWN_ARROW) + L" " + TERRAIN_INFO_BUTTON_TEXT).c_str());
+				(static_cast<godot::Button*>(obj))->set_text((std::wstring(DOWN_ARROW) + L" " + TERRAIN_INFO_BUTTON_TEXT).c_str());
 			}
 
 			m_scrollPanelsNeedResize = true;
@@ -3184,12 +3184,12 @@ void GDN_TheWorld_Edit::voidSignalManager(godot::Object* obj, godot::String sign
 			if (m_innerData->m_terrBlendingVBoxContainer->is_visible())
 			{
 				m_innerData->m_terrBlendingVBoxContainer->hide();
-				((godot::Button*)obj)->set_text((std::wstring(RIGHT_ARROW) + L" " + TERRAIN_BLENDING_BUTTON_TEXT).c_str());
+				(static_cast<godot::Button*>(obj))->set_text((std::wstring(RIGHT_ARROW) + L" " + TERRAIN_BLENDING_BUTTON_TEXT).c_str());
 			}
 			else
 			{
 				m_innerData->m_terrBlendingVBoxContainer->show();
-				((godot::Button*)obj)->set_text((std::wstring(DOWN_ARROW) + L" " + TERRAIN_BLENDING_BUTTON_TEXT).c_str());
+				(static_cast<godot::Button*>(obj))->set_text((std::wstring(DOWN_ARROW) + L" " + TERRAIN_BLENDING_BUTTON_TEXT).c_str());
 			}
 
 			m_scrollPanelsNeedResize = true;
@@ -3199,12 +3199,12 @@ void GDN_TheWorld_Edit::voidSignalManager(godot::Object* obj, godot::String sign
 			if (m_innerData->m_quadrantTextureEditVBoxContainer->is_visible())
 			{
 				m_innerData->m_quadrantTextureEditVBoxContainer->hide();
-				((godot::Button*)obj)->set_text((std::wstring(RIGHT_ARROW) + L" " + TERRAIN_EDIT_BUTTON_TEXT).c_str());
+				(static_cast<godot::Button*>(obj))->set_text((std::wstring(RIGHT_ARROW) + L" " + TERRAIN_EDIT_BUTTON_TEXT).c_str());
 			}
 			else
 			{
 				m_innerData->m_quadrantTextureEditVBoxContainer->show();
-				((godot::Button*)obj)->set_text((std::wstring(DOWN_ARROW) + L" " + TERRAIN_EDIT_BUTTON_TEXT).c_str());
+				(static_cast<godot::Button*>(obj))->set_text((std::wstring(DOWN_ARROW) + L" " + TERRAIN_EDIT_BUTTON_TEXT).c_str());
 			}
 
 			m_scrollPanelsNeedResize = true;
@@ -4118,7 +4118,7 @@ void GDN_TheWorld_Edit::editModeUploadMapQuadrantOverrides(GDN_TheWorld_Map* map
 			}
 		}
 
-		int numVerticesPerSize = (int)m_viewer->Globals()->numVerticesPerQuadrantSize();
+		int numVerticesPerSize = static_cast<int>(m_viewer->Globals()->numVerticesPerQuadrantSize());
 		float gridStepInWU = m_viewer->Globals()->gridStepInWU();
 		int lvl = m_viewer->getLevel();
 		std::string strBuffer;
@@ -4187,7 +4187,7 @@ void GDN_TheWorld_Edit::editModeSetTerrType()
 	int64_t id = m_innerData->m_terrTypeOptionButton->get_selected_id();
 	if (id != -1)
 	{
-		TheWorld_Utils::TerrainEdit::TerrainType selectedTerrainType = (TheWorld_Utils::TerrainEdit::TerrainType)id;
+		auto selectedTerrainType = static_cast<TheWorld_Utils::TerrainEdit::TerrainType>(id);
 		if (selectedTerrainType == TheWorld_Utils::TerrainEdit::TerrainType::notset)
 			m_innerData->m_terrTypeButton->set_pressed(false);
 	}
@@ -4247,7 +4247,7 @@ void GDN_TheWorld_Edit::editModeGenerate()
 	TheWorld_Utils::GuardProfiler profiler(std::string("EditGenerate 1 ") + __FUNCTION__, "ALL");
 
 	int64_t id = m_innerData->m_terrTypeOptionButton->get_selected_id();
-	enum TheWorld_Utils::TerrainEdit::TerrainType terrainType = (enum TheWorld_Utils::TerrainEdit::TerrainType)id;
+	auto terrainType = static_cast<enum TheWorld_Utils::TerrainEdit::TerrainType>(id);
 
 	TheWorld_Utils::TerrainEdit* terrainEdit = quadTreeSel->getQuadrant()->getTerrainEdit();
 	terrainEdit->terrainType = terrainType;
@@ -6003,7 +6003,7 @@ bool GDN_TheWorld_Edit::quadrantBlendPostOperations(TheWorld_Utils::MeshCacheBuf
 
 void GDN_TheWorld_Edit::editModeSelectTerrainTypeAction(int32_t index)
 {
-	enum TheWorld_Utils::TerrainEdit::TerrainType terrainType = (enum TheWorld_Utils::TerrainEdit::TerrainType)m_innerData->m_terrTypeOptionButton->get_item_id(index);
+	auto terrainType = static_cast<enum TheWorld_Utils::TerrainEdit::TerrainType>(m_innerData->m_terrTypeOptionButton->get_item_id(index));
 	std::string s = TheWorld_Utils::TerrainEdit::terrainTypeString(terrainType);
 
 	TheWorld_Utils::TerrainEdit terrainEdit(terrainType);

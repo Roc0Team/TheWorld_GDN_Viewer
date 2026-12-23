@@ -67,7 +67,7 @@ namespace godot
 	{
 		String userPath = OS::get_singleton()->get_user_data_dir();
 		godot::PackedByteArray array = userPath.to_ascii_buffer();
-		std::string dir((char*)array.ptr(), array.size());
+		std::string dir(const_cast<char*>(reinterpret_cast<const char*>(array.ptr())), array.size());
 		//const char* s = userPath.utf8().get_data();
 		//std::string dir = std::string(s) + "\\TheWorld";
 
@@ -81,7 +81,7 @@ namespace godot
 		return dir;
 	}
 
-	godot::String GDN_TheWorld_Globals::getCacheDir(int level)
+	godot::String GDN_TheWorld_Globals::getCacheDir(int level) const
 	{
 		std::string clientDataDir = GDN_TheWorld_Globals::getClientDataDir();
 		if (clientDataDir.empty())
@@ -96,7 +96,7 @@ namespace godot
 		return cacheDir.c_str();
 	}
 
-	godot::String GDN_TheWorld_Globals::getConfigFilename(int level)
+	godot::String GDN_TheWorld_Globals::getConfigFilename(int level) const
 	{
 		String cacheDir = getCacheDir(level);
 		if (cacheDir.length() == 0)
@@ -107,7 +107,7 @@ namespace godot
 	}
 
 
-	std::string GDN_TheWorld_Globals::getGroundJsonFilePath()
+	std::string GDN_TheWorld_Globals::getGroundJsonFilePath() const
 	{
 		std::string clientDataDir = GDN_TheWorld_Globals::getClientDataDir();
 		if (clientDataDir.empty())
@@ -156,9 +156,9 @@ namespace godot
 	void GDN_TheWorld_Globals_Client::MapManagerSetLogMaxSeverity(plog::Severity sev)
 	{
 		std::vector<ClientServerVariant> inputParams;
-		inputParams.push_back((int)sev);
+		inputParams.push_back(static_cast<int>(sev));
 		std::string ref;
-		int rc = execMethodAsync(THEWORLD_CLIENTSERVER_METHOD_MAPM_SETLOGMAXSEVERITY, ref, inputParams, THEWORLD_CLIENTSERVER_DEFAULT_TIME_TO_LIVE, (TheWorld_ClientServer::ClientCallback*)m_globals);
+		int rc = execMethodAsync(THEWORLD_CLIENTSERVER_METHOD_MAPM_SETLOGMAXSEVERITY, ref, inputParams, THEWORLD_CLIENTSERVER_DEFAULT_TIME_TO_LIVE, static_cast<TheWorld_ClientServer::ClientCallback*>(m_globals));
 		if (rc != THEWORLD_CLIENTSERVER_RC_OK)
 		{
 			std::string m = std::string("ClientInterface::execMethodSync ==> " THEWORLD_CLIENTSERVER_METHOD_MAPM_SETLOGMAXSEVERITY " error ") + std::to_string(rc);
@@ -170,9 +170,9 @@ namespace godot
 	{
 		std::vector<ClientServerVariant> inputParams;
 		inputParams.push_back(isInEditor);
-		inputParams.push_back((int)sev);
+		inputParams.push_back(static_cast<int>(sev));
 		std::string ref;
-		int rc = execMethodAsync(THEWORLD_CLIENTSERVER_METHOD_SERVER_INITIALIZATION, ref, inputParams, THEWORLD_CLIENTSERVER_DEFAULT_TIME_TO_LIVE, (TheWorld_ClientServer::ClientCallback*)m_globals);
+		int rc = execMethodAsync(THEWORLD_CLIENTSERVER_METHOD_SERVER_INITIALIZATION, ref, inputParams, THEWORLD_CLIENTSERVER_DEFAULT_TIME_TO_LIVE, static_cast<TheWorld_ClientServer::ClientCallback*>(m_globals));
 		if (rc != THEWORLD_CLIENTSERVER_RC_OK)
 		{
 			std::string m = std::string("ClientInterface::execMethodAsync ==> " THEWORLD_CLIENTSERVER_METHOD_SERVER_INITIALIZATION " error ") + std::to_string(rc);
@@ -260,7 +260,7 @@ namespace godot
 	{
 		std::vector<ClientServerVariant> inputParams;
 		inputParams.push_back(isInEditor);
-		inputParams.push_back(size_t(numVerticesPerSize));
+		inputParams.push_back(static_cast<size_t>(numVerticesPerSize));
 		inputParams.push_back(gridStepInWU);
 		inputParams.push_back(level);
 		std::vector<unsigned char> _buffer(buffer.begin(), buffer.end());
@@ -387,7 +387,7 @@ namespace godot
 		m_lastErrorCode = 0;
 
 		//bool b = resize(THEWORLD_VIEWER_CHUNK_SIZE_SHIFT, THEWORLD_VIEWER_HEIGHTMAP_RESOLUTION_SHIFT, true);
-		bool b = resize(THEWORLD_VIEWER_CHUNK_SIZE_SHIFT, (int)heightmapResolutionShift(), true);
+		bool b = resize(THEWORLD_VIEWER_CHUNK_SIZE_SHIFT, static_cast<int>(heightmapResolutionShift()), true);
 		assert(b);
 
 		//m_mapManager = NULL;
@@ -580,13 +580,13 @@ namespace godot
 		if (m_statusChangeClock.counterStarted() && statusChanged)
 		{
 			m_statusChangeClock.tock();
-			infoPrint((std::string("Status changed: ") + statusStr(m_status) + std::string("(") + std::to_string((int)m_status) + std::string(") ==> ") + statusStr(status) + std::string("(") + std::to_string((int)status) + std::string(") (") + std::to_string(m_statusChangeClock.duration().count()) + std::string(" ms)")).c_str());
+			infoPrint((std::string("Status changed: ") + statusStr(m_status) + std::string("(") + std::to_string(static_cast<int>(m_status)) + std::string(") ==> ") + statusStr(status) + std::string("(") + std::to_string(static_cast<int>(status)) + std::string(") (") + std::to_string(m_statusChangeClock.duration().count()) + std::string(" ms)")).c_str());
 		}
 
 		if (statusChanged)
 		{
 			//emit_signal("tw_status_changed", (int)m_status, (int)status);
-			call_deferred("emit_signal", "tw_status_changed", (int)m_status, (int)status);
+			call_deferred("emit_signal", "tw_status_changed", static_cast<int>(m_status), static_cast<int>(status));
 			m_status = status;
 			m_statusChangeClock.tick();
 
@@ -1009,7 +1009,7 @@ namespace godot
 		return m_gridStepInWU;
 	}
 
-	std::string GDN_TheWorld_Globals::getMapName()
+	std::string GDN_TheWorld_Globals::getMapName() const
 	{
 		return m_mapName;
 	}
@@ -1033,7 +1033,7 @@ namespace godot
 	void GDN_TheWorld_Globals::connectToServer()
 	{
 		if (status() != TheWorldStatus::initialized)
-			throw(GDN_TheWorld_Exception(__FUNCTION__, (std::string("Connect to server failed: not valid status, status=") + std::to_string((size_t)status())).c_str()));
+			throw(GDN_TheWorld_Exception(__FUNCTION__, (std::string("Connect to server failed: not valid status, status=") + std::to_string(static_cast<size_t>(status()))).c_str()));
 
 		if (m_client != nullptr)
 			throw(GDN_TheWorld_Exception(__FUNCTION__, (std::string("Connect to server failed: pointer to client is not null").c_str())));
@@ -1055,7 +1055,7 @@ namespace godot
 
 	void GDN_TheWorld_Globals::prepareDisconnectFromServer()
 	{
-		if ((int)status() >= (int)TheWorldStatus::connectedToServer or status() == TheWorldStatus::error)
+		if (static_cast<int>(status()) >= static_cast<int>(TheWorldStatus::connectedToServer) or status() == TheWorldStatus::error)
 		{
 			if (m_client != nullptr)
 				m_client->prepareDisconnect();
@@ -1079,7 +1079,7 @@ namespace godot
 
 	void GDN_TheWorld_Globals::disconnectFromServer()
 	{
-		if ((int)status() < (int)TheWorldStatus::connectedToServer)
+		if (static_cast<int>(status()) < static_cast<int>(TheWorldStatus::connectedToServer))
 			return;
 			//throw(GDN_TheWorld_Exception(__FUNCTION__, (std::string("Disconnect from server failed: not valid status, status=") + std::to_string((size_t)status())).c_str()));
 
@@ -1161,7 +1161,7 @@ namespace godot
 					godot::Camera3D* customCamera = viewer->getCustomCamera();
 					if (customCamera != nullptr)
 					{
-						GDN_TheWorld_Camera* cam = Object::cast_to<GDN_TheWorld_Camera>(customCamera);
+						auto* cam = Object::cast_to<GDN_TheWorld_Camera>(customCamera);
 						if (cam != nullptr)
 							cam->updateCameraUnderWater();
 					}
@@ -1193,7 +1193,7 @@ namespace godot
 		if (m_streamWorld != b)
 		{
 			m_streamWorld = b;
-			if (m_streamWorld && (int)Globals()->status() >= (int)TheWorldStatus::worldDeployInProgress)
+			if (m_streamWorld && static_cast<int>(Globals()->status()) >= static_cast<int>(TheWorldStatus::worldDeployInProgress))
 				Viewer()->recalcGridOfQuadrantsInViewNeeded(true);
 		}
 		PLOG_INFO << "Performance Parameter - Stream World: " << (m_streamWorld ? "true" : "false");
@@ -1548,7 +1548,7 @@ namespace godot
 		if (optimizationLevel > 0)
 		{
 			size_t newResolutionShift = heightmapResolutionShift() - optimizationLevel;
-			resolution = ((size_t)1 << newResolutionShift) + 1;
+			resolution = (static_cast<size_t>(1) << newResolutionShift) + 1;
 		}
 		return resolution;
 	}

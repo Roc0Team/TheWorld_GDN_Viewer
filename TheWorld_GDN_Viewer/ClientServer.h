@@ -212,7 +212,7 @@ namespace TheWorld_ClientServer
 			m_duration = reply.m_duration;
 		}
 			
-		std::string getRef()
+		[[nodiscard]] std::string getRef() const
 		{
 			return m_ref;
 		}
@@ -255,7 +255,7 @@ namespace TheWorld_ClientServer
 			return m_inputParams.size(); 
 		}
 
-		std::string getMethod()
+		[[nodiscard]] std::string getMethod() const
 		{
 			return m_method; 
 		}

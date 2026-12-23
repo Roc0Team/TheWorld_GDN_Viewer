@@ -48,7 +48,7 @@ namespace TheWorld_ClientServer
 		long long elapsedFromStartOfClientMethod = (now - m_startExecution).count();
 		if (_elapsedFromStartOfClientMethod != nullptr)
 			*_elapsedFromStartOfClientMethod = elapsedFromStartOfClientMethod;
-		if (elapsedFromStartOfClientMethod > (long long)m_timeToLive)
+		if (elapsedFromStartOfClientMethod > static_cast<long long>(m_timeToLive))
 		{
 			m_expiredTimeToLive = true;
 			return true;
@@ -308,7 +308,7 @@ namespace TheWorld_ClientServer
 				{
 					MapClientServerExecution tempToErase;
 
-					for (MapClientServerExecution::iterator itReply = m_ReplyMap.begin(); itReply != m_ReplyMap.end(); itReply++)
+					for (auto itReply = m_ReplyMap.begin(); itReply != m_ReplyMap.end(); itReply++)
 					{
 						if (itReply->second->replied() || itReply->second->error())
 						{
@@ -340,7 +340,7 @@ namespace TheWorld_ClientServer
 							}
 						}
 					}
-					for (MapClientServerExecution::iterator itReply = toCallCallback.begin(); itReply != toCallCallback.end(); itReply++)
+					for (auto itReply = toCallCallback.begin(); itReply != toCallCallback.end(); itReply++)
 					{
 						if (m_ReplyMap.contains(itReply->first))
 						{
@@ -348,7 +348,7 @@ namespace TheWorld_ClientServer
 						}
 					}
 					
-					for (MapClientServerExecution::iterator itReply = tempToErase.begin(); itReply != tempToErase.end(); itReply++)
+					for (auto itReply = tempToErase.begin(); itReply != tempToErase.end(); itReply++)
 					{
 						if (m_ReplyMap.contains(itReply->first))
 						{
@@ -360,7 +360,7 @@ namespace TheWorld_ClientServer
 
 					tempToErase.clear();
 
-					for (MapClientServerExecution::iterator itReply = toCallCallback.begin(); itReply != toCallCallback.end(); itReply++)
+					for (auto itReply = toCallCallback.begin(); itReply != toCallCallback.end(); itReply++)
 					{
 						if (itReply->second->toStartOnClient())
 						{
@@ -459,7 +459,7 @@ namespace TheWorld_ClientServer
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "First param must be an INT");
 					return;
 				}
-				plog::Severity sev = plog::Severity(*i);
+				auto sev = plog::Severity(*i);
 				TheWorld_MapManager::MapManager::setLogMaxSeverity(sev);
 				reply->replyComplete();
 			}
@@ -471,7 +471,7 @@ namespace TheWorld_ClientServer
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "First param must be an INT");
 					return;
 				}
-				plog::Severity sev = plog::Severity(*i);
+				auto sev = plog::Severity(*i);
 
 				TheWorld_MapManager::MapManager::setLogMaxSeverity(sev);
 
@@ -483,7 +483,7 @@ namespace TheWorld_ClientServer
 				std::string groundJson = m_threadContextPool->getCurrentContext()->getMapManager()->getGroundJson(groundJsonUtc);
 				reply->replyParam(groundJson);
 				reply->replyParam(TheWorld_Utils::time_point_to_str_time(groundJsonUtc));
-				int heightsFormatInQuadrantBuffer = int(m_threadContextPool->getCurrentContext()->getMapManager()->getHeightsFormatInQuadrantBuffer());
+				int heightsFormatInQuadrantBuffer = static_cast<int>(m_threadContextPool->getCurrentContext()->getMapManager()->getHeightsFormatInQuadrantBuffer());
 				reply->replyParam(heightsFormatInQuadrantBuffer);
 				reply->replyComplete();
 			}
@@ -491,14 +491,14 @@ namespace TheWorld_ClientServer
 			{
 				TheWorld_Utils::GuardProfiler profiler(std::string("UploadBuffer 1a ") + __FUNCTION__, THEWORLD_CLIENTSERVER_METHOD_MAPM_UPLOADQUADRANTBUFFER);
 
-				float* lowerXGridVertex = std::get_if<float>(&reply->m_inputParams[0]);
+				auto* lowerXGridVertex = std::get_if<float>(&reply->m_inputParams[0]);
 				if (lowerXGridVertex == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "First param must be a FLOAT");
 					return;
 				}
 
-				float* lowerZGridVertex = std::get_if<float>(&reply->m_inputParams[1]);
+				auto* lowerZGridVertex = std::get_if<float>(&reply->m_inputParams[1]);
 				if (lowerZGridVertex == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Second param must be a FLOAT");
@@ -512,7 +512,7 @@ namespace TheWorld_ClientServer
 					return;
 				}
 
-				float* gridStepInWU = std::get_if<float>(&reply->m_inputParams[3]);
+				auto* gridStepInWU = std::get_if<float>(&reply->m_inputParams[3]);
 				if (gridStepInWU == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Fourth param must be a FLOAT");
@@ -526,7 +526,7 @@ namespace TheWorld_ClientServer
 					return;
 				}
 				
-				std::vector<unsigned char>* _buffer = std::get_if<std::vector<unsigned char>>(&reply->m_inputParams[5]);
+				auto* _buffer = std::get_if<std::vector<unsigned char>>(&reply->m_inputParams[5]);
 				if (_buffer == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Sixth param must be an std::string");
@@ -534,19 +534,19 @@ namespace TheWorld_ClientServer
 				}
 				std::string buffer(_buffer->begin(), _buffer->end());
 
-				int32_t* numQuadrantsPerSize = std::get_if<int>(&reply->m_inputParams[7]);
+				auto* numQuadrantsPerSize = std::get_if<int>(&reply->m_inputParams[7]);
 				if (numQuadrantsPerSize == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Seventh param must be an int32_t");
 					return;
 				}
-				float* quadrantGlobalSize = std::get_if<float>(&reply->m_inputParams[8]);
+				auto* quadrantGlobalSize = std::get_if<float>(&reply->m_inputParams[8]);
 				if (quadrantGlobalSize == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Eight param must be a float");
 					return;
 				}
-				float* quadrantWorldSize = std::get_if<float>(&reply->m_inputParams[9]);
+				auto* quadrantWorldSize = std::get_if<float>(&reply->m_inputParams[9]);
 				if (quadrantWorldSize == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Nineth param must be a float");
@@ -574,28 +574,28 @@ namespace TheWorld_ClientServer
 			{
 				TheWorld_Utils::GuardProfiler profiler(std::string("WorldDeploy 1a ") + __FUNCTION__, THEWORLD_CLIENTSERVER_METHOD_MAPM_GETQUADRANTBUFFER);
 
-				float* cameraX = std::get_if<float>(&reply->m_inputParams[0]);
+				auto* cameraX = std::get_if<float>(&reply->m_inputParams[0]);
 				if (cameraX == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "First param must be a FLOAT");
 					return;
 				}
 				
-				float* cameraZ = std::get_if<float>(&reply->m_inputParams[1]);
+				auto* cameraZ = std::get_if<float>(&reply->m_inputParams[1]);
 				if (cameraZ == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Second param must be a FLOAT");
 					return;
 				}
 				
-				float* lowerXGridVertex = std::get_if<float>(&reply->m_inputParams[2]);
+				auto* lowerXGridVertex = std::get_if<float>(&reply->m_inputParams[2]);
 				if (lowerXGridVertex == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Third param must be a FLOAT");
 					return;
 				}
 				
-				float* lowerZGridVertex = std::get_if<float>(&reply->m_inputParams[3]);
+				auto* lowerZGridVertex = std::get_if<float>(&reply->m_inputParams[3]);
 				if (lowerZGridVertex == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Fourth param must be a FLOAT");
@@ -609,7 +609,7 @@ namespace TheWorld_ClientServer
 					return;
 				}
 				
-				float* gridStepInWU = std::get_if<float>(&reply->m_inputParams[5]);
+				auto* gridStepInWU = std::get_if<float>(&reply->m_inputParams[5]);
 				if (gridStepInWU == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Sixth param must be a FLOAT");
@@ -623,7 +623,7 @@ namespace TheWorld_ClientServer
 					return;
 				}
 
-				std::vector<unsigned char>* _meshId = std::get_if<std::vector<unsigned char>>(&reply->m_inputParams[7]);
+				auto* _meshId = std::get_if<std::vector<unsigned char>>(&reply->m_inputParams[7]);
 				if (_meshId == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Eight param must be an std::string");
@@ -673,14 +673,14 @@ namespace TheWorld_ClientServer
 					return;
 				}
 
-				size_t* numVerticesPerSize = std::get_if<size_t>(&reply->m_inputParams[1]);
+				auto* numVerticesPerSize = std::get_if<size_t>(&reply->m_inputParams[1]);
 				if (numVerticesPerSize == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Second param must be a size_t");
 					return;
 				}
 
-				float* gridStepInWU = std::get_if<float>(&reply->m_inputParams[2]);
+				auto* gridStepInWU = std::get_if<float>(&reply->m_inputParams[2]);
 				if (gridStepInWU == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Third param must be a float");
@@ -694,7 +694,7 @@ namespace TheWorld_ClientServer
 					return;
 				}
 
-				std::vector<unsigned char>* _buffer = std::get_if<std::vector<unsigned char>>(&reply->m_inputParams[4]);
+				auto* _buffer = std::get_if<std::vector<unsigned char>>(&reply->m_inputParams[4]);
 				if (_buffer == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Fifth param must be an std::string");
@@ -703,7 +703,7 @@ namespace TheWorld_ClientServer
 				std::string buffer(_buffer->begin(), _buffer->end());
 
 				TheWorld_MapManager::MapManager* mapManager = m_threadContextPool->getCurrentContext()->getMapManager();
-				mapManager->uploadMapQuadrantOverrides(*isInEditor, (int)*numVerticesPerSize, *gridStepInWU, *level, buffer);
+				mapManager->uploadMapQuadrantOverrides(*isInEditor, static_cast<int>(*numVerticesPerSize), *gridStepInWU, *level, buffer);
 
 				reply->replyComplete();
 			}
@@ -718,7 +718,7 @@ namespace TheWorld_ClientServer
 					return;
 				}
 
-				size_t* numVerticesPerSize = std::get_if<size_t>(&reply->m_inputParams[1]);
+				auto* numVerticesPerSize = std::get_if<size_t>(&reply->m_inputParams[1]);
 				if (numVerticesPerSize == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Second param must be a size_t");
@@ -768,21 +768,21 @@ namespace TheWorld_ClientServer
 					return;
 				}
 
-				size_t* numVerticesPerSize = std::get_if<size_t>(&reply->m_inputParams[1]);
+				auto* numVerticesPerSize = std::get_if<size_t>(&reply->m_inputParams[1]);
 				if (numVerticesPerSize == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Second param must be a size_t");
 					return;
 				}
 
-				float* gridStepInWU = std::get_if<float>(&reply->m_inputParams[2]);
+				auto* gridStepInWU = std::get_if<float>(&reply->m_inputParams[2]);
 				if (gridStepInWU == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Third param must be a float");
 					return;
 				}
 
-				std::vector<unsigned char>* _clientQuadrants = std::get_if<std::vector<unsigned char>>(&reply->m_inputParams[3]);
+				auto* _clientQuadrants = std::get_if<std::vector<unsigned char>>(&reply->m_inputParams[3]);
 				if (_clientQuadrants == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Fourth param must be a std::string");
@@ -797,7 +797,7 @@ namespace TheWorld_ClientServer
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Fifth param must be a bool");
 					return;
 				}
-				std::vector<unsigned char>* _mapTextureRects = std::get_if<std::vector<unsigned char>>(&reply->m_inputParams[5]);
+				auto* _mapTextureRects = std::get_if<std::vector<unsigned char>>(&reply->m_inputParams[5]);
 				if (_mapTextureRects == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Sixth param must be a std::string");
@@ -831,14 +831,14 @@ namespace TheWorld_ClientServer
 					return;
 				}
 
-				size_t* numVerticesPerSize = std::get_if<size_t>(&reply->m_inputParams[1]);
+				auto* numVerticesPerSize = std::get_if<size_t>(&reply->m_inputParams[1]);
 				if (numVerticesPerSize == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Second param must be a size_t");
 					return;
 				}
 
-				float* gridStepInWU = std::get_if<float>(&reply->m_inputParams[2]);
+				auto* gridStepInWU = std::get_if<float>(&reply->m_inputParams[2]);
 				if (gridStepInWU == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Third param must be a float");
@@ -851,7 +851,7 @@ namespace TheWorld_ClientServer
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Fifth param must be a bool");
 					return;
 				}
-				std::vector<unsigned char>* _mapTextureRects = std::get_if<std::vector<unsigned char>>(&reply->m_inputParams[4]);
+				auto* _mapTextureRects = std::get_if<std::vector<unsigned char>>(&reply->m_inputParams[4]);
 				if (_mapTextureRects == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Sixth param must be a std::string");
@@ -879,14 +879,14 @@ namespace TheWorld_ClientServer
 					return;
 				}
 
-				size_t* numVerticesPerSize = std::get_if<size_t>(&reply->m_inputParams[1]);
+				auto* numVerticesPerSize = std::get_if<size_t>(&reply->m_inputParams[1]);
 				if (numVerticesPerSize == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Second param must be a size_t");
 					return;
 				}
 
-				float* gridStepInWU = std::get_if<float>(&reply->m_inputParams[2]);
+				auto* gridStepInWU = std::get_if<float>(&reply->m_inputParams[2]);
 				if (gridStepInWU == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Third param must be a float");
@@ -899,7 +899,7 @@ namespace TheWorld_ClientServer
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Fifth param must be a bool");
 					return;
 				}
-				std::vector<unsigned char>* _mapTextureRects = std::get_if<std::vector<unsigned char>>(&reply->m_inputParams[4]);
+				auto* _mapTextureRects = std::get_if<std::vector<unsigned char>>(&reply->m_inputParams[4]);
 				if (_mapTextureRects == nullptr)
 				{
 					reply->replyError(THEWORLD_CLIENTSERVER_RC_INPUT_PARAM_ERROR, "Sixth param must be a std::string");

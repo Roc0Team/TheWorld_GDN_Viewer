@@ -219,9 +219,9 @@ namespace godot
 			size_t optimizationLevel = 4;
 
 			size_t newResolution = globals->resolutionForOptimizationLevel(optimizationLevel);
-			numVerticesPerSize = (int)newResolution;
+			numVerticesPerSize = static_cast<int>(newResolution);
 			heightsForCollider = &resizedHeightsForCollider;
-			gridStepInWU = gridStepInWU * (float)pow(2, optimizationLevel);
+			gridStepInWU = gridStepInWU * static_cast<float>(pow(2, optimizationLevel));
 
 			godot::Ref<godot::Image> image;
 			{
@@ -278,13 +278,13 @@ namespace godot
 				size_t bufferNeeded = maxNumVerticesPerSize * maxNumVerticesPerSize * elementSize;
 				zeroHeights.reserve(bufferNeeded);
 				for (int i = 0; i < maxNumVerticesPerSize * maxNumVerticesPerSize; i++)
-					zeroHeights.append((BYTE*)&zero, sizeof(zero));
+					zeroHeights.append(reinterpret_cast<BYTE*>(&zero), sizeof(zero));
 				//zeroHeights.adjustSize(bufferNeeded);
 			}
 			m_quadTree->Viewer()->getMainProcessingMutex().unlock();
 
 			heightsZeroForCollider.resize(areaSize);
-			memcpy((char*)heightsZeroForCollider.ptrw(), zeroHeights.ptr(), areaSize * elementSize);
+			memcpy(reinterpret_cast<char*>(heightsZeroForCollider.ptrw()), zeroHeights.ptr(), areaSize * elementSize);
 			data["heights"] = heightsZeroForCollider;		// data["map_data"];
 		}
 		else
@@ -378,8 +378,8 @@ namespace godot
 											//Vector3 centerOfQuadrantDistFromCamera = cam->get_global_transform().origin - centerOfQuadrant;
 
 		// set body to the center of the quadrant
-		Transform3D tTranslate(Basis(), Vector3((float)0.5 * sizeInWU, (float)colliderAltitude, (float)0.5 * sizeInWU));
-		Transform3D tScale(Basis().scaled(Vector3(axisScaleFactr, (float)1.0, axisScaleFactr)), Vector3(0, 0, 0));
+		Transform3D tTranslate(Basis(), Vector3(static_cast<float>(0.5) * sizeInWU, colliderAltitude, static_cast<float>(0.5) * sizeInWU));
+		Transform3D tScale(Basis().scaled(Vector3(axisScaleFactr, static_cast<float>(1.0), axisScaleFactr)), Vector3(0, 0, 0));
 		Transform3D t = tTranslate * tScale;
 
 		m_colliderTransform = igt * t;

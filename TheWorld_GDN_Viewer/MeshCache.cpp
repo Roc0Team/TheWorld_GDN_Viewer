@@ -59,7 +59,7 @@ namespace godot
 	{
 		//	https://gist.github.com/bnolan/01a7d240774f1e02056d6607e5b621da
 
-		size_t numVertices = (size_t)pow(numVerticesPerChuckSide + 1, 2);
+		auto numVertices = static_cast<size_t>(pow(numVerticesPerChuckSide + 1, 2));
 		// Determines the vertices in a flat mesh at the required lod using World Grid vertices: coordinates are expressed in WUs and are realtive to the lower vertex of the chunk
 		PackedVector3Array positions;
 		PackedColorArray colors;
@@ -73,7 +73,7 @@ namespace godot
 		for (int z = 0; z < numVerticesPerChuckSide + 1; z++)
 			for (int x = 0; x < numVerticesPerChuckSide + 1; x++)
 			{
-				Vector3 v(float(x) * strideInWUs, 0.0f, float(z) * strideInWUs);
+				Vector3 v(static_cast<float>(x) * strideInWUs, 0.0f, static_cast<float>(z) * strideInWUs);
 				positions.set(pos, v);
 				colors.set(pos, initialVertexColor);
 				pos++;

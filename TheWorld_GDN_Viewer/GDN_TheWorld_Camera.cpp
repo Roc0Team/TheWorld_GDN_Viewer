@@ -734,7 +734,7 @@ void GDN_TheWorld_Camera::_physics_process(double _delta)
 	if (!viewer->worldMode())
 		return;
 	
-	if ((int)globals->status() < (int)TheWorldStatus::sessionInitialized)
+	if (static_cast<int>(globals->status()) < static_cast<int>(TheWorldStatus::sessionInitialized))
 		return;
 
 	if (IS_EDITOR_HINT())
@@ -945,11 +945,11 @@ void GDN_TheWorld_Camera::calcYawPitchRoll()
 	if (camera == nullptr)
 		return;
 	godot::Vector3 euler = camera->get_global_transform().basis.get_euler();;
-	m_pitchEuler = (float)euler.x;
-	m_yawEuler = (float)euler.y;		// 0 = camera aligned with z axis pointing to decresing z (north), - PI/2 = camera aligned with x axis pointing to incrasing x (east), 
+	m_pitchEuler = static_cast<float>(euler.x);
+	m_yawEuler = static_cast<float>(euler.y);		// 0 = camera aligned with z axis pointing to decresing z (north), - PI/2 = camera aligned with x axis pointing to incrasing x (east),
 	// - PI or PI = camera aligned with z axis pointing to increasing z (south), PI/2 = camera aligned with x axis pointing to decreasing X (west)
-	m_rollEuler = (float)euler.z;
-	float angleFromNorthRad = (float)(m_yawEuler < 0 ? -m_yawEuler : (m_yawEuler == 0 ? 0 : TheWorld_Utils::kPi * 2 - m_yawEuler));
+	m_rollEuler = static_cast<float>(euler.z);
+	float angleFromNorthRad = (m_yawEuler < 0 ? -m_yawEuler : (m_yawEuler == 0 ? 0 : TheWorld_Utils::kPi * 2 - m_yawEuler));
 	m_angleFromNorthDeg = (angleFromNorthRad * 180) / TheWorld_Utils::kPi;		// transform angle from radiant to degree
 }
 
@@ -968,7 +968,7 @@ void GDN_TheWorld_Camera::_input(const Ref<godot::InputEvent>& event)
 	if (!viewer->worldMode())
 		return;
 
-	if ((int)globals->status() < (int)TheWorldStatus::sessionInitialized)
+	if (static_cast<int>(globals->status()) < static_cast<int>(TheWorldStatus::sessionInitialized))
 		return;
 
 	if (!isActiveCamera())
@@ -1037,7 +1037,7 @@ void GDN_TheWorld_Camera::activateCamera()
 
 	if (!isActiveCamera())
 	{
-		GDN_TheWorld_Camera* activeCamera = (GDN_TheWorld_Camera*)getActiveCamera();
+		GDN_TheWorld_Camera* activeCamera = getActiveCamera();
 		if (activeCamera)
 		{
 			activeCamera->set_process_input(false);
@@ -1246,7 +1246,7 @@ bool GDN_TheWorld_Camera::updateCamera(double _delta)
 
 	double movement = (get_global_position() - m_prevCameraPos).length();
 	if (_delta > 0)
-		m_velocity = float(movement / _delta);
+		m_velocity = static_cast<float>(movement / _delta);
 	else
 		m_velocity = 0;
 
@@ -1304,17 +1304,17 @@ void GDN_TheWorld_Camera::updateCameraUnderWater()
 			if (cameraGlobalPos.y > shaderParamSeaFlatSeaHeightApplied - THEWORLD_SEA_MAX_WAVE_HEIGHT and cameraGlobalPos.y < shaderParamSeaFlatSeaHeightApplied + THEWORLD_SEA_MAX_WAVE_HEIGHT)
 			{
 				// sea height in range 0.0 / 1.0 from noise texture moving uv with vertex global position and time 
-				float uv_factor = float(globals->shaderParamGlobalTimeApplied() * viewer->shaderParamSeaTimeScaleApplied() * viewer->shaderParamSeaRoughFactorApplied());
+				auto uv_factor = static_cast<float>(globals->shaderParamGlobalTimeApplied() * viewer->shaderParamSeaTimeScaleApplied() * viewer->shaderParamSeaRoughFactorApplied());
 				godot::Vector2 uv = godot::Vector2((cameraGlobalPos.x / viewer->shaderParamSeaNoiseScaleApplied()) + uv_factor, (cameraGlobalPos.z / viewer->shaderParamSeaNoiseScaleApplied()) + uv_factor);
 				// force UV in 0.0/1.0 range
-				godot::Vector2 uv_fractional_part = uv - godot::Vector2(float(int(uv.x)), float(int(uv.y)));
+				godot::Vector2 uv_fractional_part = uv - godot::Vector2(static_cast<float>(static_cast<int>(uv.x)), static_cast<float>(static_cast<int>(uv.y)));
 				if (uv_fractional_part.x < 0)
 					uv_fractional_part.x += 1.0;
 				if (uv_fractional_part.y < 0)
 					uv_fractional_part.y += 1.0;
 				//int32_t w = m_seaWaveMapImage->get_width();
 				//int32_t h = m_seaWaveMapImage->get_height();
-				godot::Vector2i pixelCoord(int(m_seaWaveMapImage->get_width() * uv_fractional_part.x), int(m_seaWaveMapImage->get_height() * uv_fractional_part.y));
+				godot::Vector2i pixelCoord(static_cast<int>(m_seaWaveMapImage->get_width() * uv_fractional_part.x), static_cast<int>(m_seaWaveMapImage->get_height() * uv_fractional_part.y));
 				godot::Color c = m_seaWaveMapImage->get_pixel(pixelCoord.x, pixelCoord.y);
 				float seaHeight = c.r;
 
@@ -1335,7 +1335,7 @@ void GDN_TheWorld_Camera::updateCameraUnderWater()
 
 					float shaderParamSeaScaleOffsetThresholdApplied = viewer->shaderParamSeaScaleOffsetThresholdApplied();
 					if (terrainHeight >= shaderParamSeaFlatSeaHeightApplied - shaderParamSeaScaleOffsetThresholdApplied) {
-						float scale_offset = TheWorld_Viewer_Utils::Utils::clamp<float>(shaderParamSeaScaleOffsetThresholdApplied + terrainHeight, 0, shaderParamSeaScaleOffsetThresholdApplied);
+						auto scale_offset = TheWorld_Viewer_Utils::Utils::clamp<float>(shaderParamSeaScaleOffsetThresholdApplied + terrainHeight, 0, shaderParamSeaScaleOffsetThresholdApplied);
 						scaleFactor += scale_offset;
 					}
 				}
@@ -1372,8 +1372,8 @@ bool GDN_TheWorld_Camera::updatePlayerCamera(double _delta)
 			if (m_ctrlPressed)
 				sensitivity *= 2;
 			m_mouseRelativePosToRotate *= sensitivity;
-			m_yaw = m_yaw * m_smoothness + (float)m_mouseRelativePosToRotate.x * (1.0F - m_smoothness);
-			m_pitch = m_pitch * m_smoothness + (float)m_mouseRelativePosToRotate.y * (1.0F - m_smoothness);
+			m_yaw = m_yaw * m_smoothness + static_cast<float>(m_mouseRelativePosToRotate.x) * (1.0F - m_smoothness);
+			m_pitch = m_pitch * m_smoothness + static_cast<float>(m_mouseRelativePosToRotate.y) * (1.0F - m_smoothness);
 			m_mouseRelativePosToRotate = godot::Vector2(0, 0);
 
 			if (m_yawLimit < 360)
@@ -1385,9 +1385,9 @@ bool GDN_TheWorld_Camera::updatePlayerCamera(double _delta)
 
 			float pitch = Math::deg_to_rad(-m_pitch);
 			if ((pitch + get_rotation().x) > kPi / 2)
-				pitch = (kPi / 2) - (float)get_rotation().x;
+				pitch = (kPi / 2) - static_cast<float>(get_rotation().x);
 			if ((pitch + get_rotation().x) < -(kPi / 2))
-				pitch = (-(kPi / 2)) - (float)get_rotation().x;
+				pitch = (-(kPi / 2)) - static_cast<float>(get_rotation().x);
 
 			rotate_y(Math::deg_to_rad(-m_yaw));
 			rotate_object_local(godot::Vector3(1, 0, 0), pitch);
@@ -1428,14 +1428,14 @@ bool GDN_TheWorld_Camera::updatePlayerCamera(double _delta)
 		godot::Transform3D camera = get_global_transform();
 		godot::Vector3 trackingOffset = target.basis.xform(m_trackingOffset);
 		godot::Transform3D desideredCameraTarget = target.translated(trackingOffset);
-		float cameraDistanceFromNewCameraTarget = (float)camera.origin.distance_to(desideredCameraTarget.origin);
+		auto cameraDistanceFromNewCameraTarget = static_cast<float>(camera.origin.distance_to(desideredCameraTarget.origin));
 		godot::Vector3 rayToTarget = target.origin - camera.origin;
 		godot::Vector3 desideredRayToTarget = target.origin - desideredCameraTarget.origin;
-		float angle = (float)rayToTarget.angle_to(desideredRayToTarget);
+		auto angle = static_cast<float>(rayToTarget.angle_to(desideredRayToTarget));
 		if (cameraDistanceFromNewCameraTarget > STOP_DISTANCE_TO_CAMERA_MOVE || angle > STOP_ANGLE_TO_CAMERA_MOVE)
 		{
 			//godot::UtilityFunctions::print((std::string("Distance=") + std::to_string(cameraDistanceFromNewCameraTarget) + " angle=" + std::to_string(angle)).c_str());
-			godot::Transform3D targetCameraTransform = get_global_transform().interpolate_with(desideredCameraTarget, float(getCameraTrackingSpeed() * _delta));
+			godot::Transform3D targetCameraTransform = get_global_transform().interpolate_with(desideredCameraTarget, static_cast<float>(getCameraTrackingSpeed() * _delta));
 			set_global_position(targetCameraTransform.origin);
 			look_at(target.origin, Vector3Up);
 		}
@@ -1471,8 +1471,8 @@ bool GDN_TheWorld_Camera::updateFreeLookCamera(double _delta)
 		if (m_ctrlPressed)
 			sensitivity *= 2;
 		m_mouseRelativePosToRotate *= sensitivity;
-		m_yaw = m_yaw * m_smoothness + (float)m_mouseRelativePosToRotate.x * (1.0F - m_smoothness);
-		m_pitch = m_pitch * m_smoothness + (float)m_mouseRelativePosToRotate.y * (1.0F - m_smoothness);
+		m_yaw = m_yaw * m_smoothness + static_cast<float>(m_mouseRelativePosToRotate.x) * (1.0F - m_smoothness);
+		m_pitch = m_pitch * m_smoothness + static_cast<float>(m_mouseRelativePosToRotate.y) * (1.0F - m_smoothness);
 		m_mouseRelativePosToRotate = godot::Vector2(0, 0);
 
 		if (m_yawLimit < 360)
@@ -1484,9 +1484,9 @@ bool GDN_TheWorld_Camera::updateFreeLookCamera(double _delta)
 
 		float pitch = Math::deg_to_rad(-m_pitch);
 		if ((pitch + get_rotation().x) > kPi / 2)
-			pitch = (kPi / 2) - (float)get_rotation().x;
+			pitch = (kPi / 2) - static_cast<float>(get_rotation().x);
 		if ((pitch + get_rotation().x) < -(kPi / 2))
-			pitch = (-(kPi / 2)) - (float)get_rotation().x;
+			pitch = (-(kPi / 2)) - static_cast<float>(get_rotation().x);
 
 		rotate_y(Math::deg_to_rad(-m_yaw));
 		rotate_object_local(godot::Vector3(1, 0, 0), pitch);
@@ -1985,7 +1985,7 @@ void GDN_TheWorld_Camera::updateAltitudeFromTerrain(bool force)
 		if (rayArray.has("position"))
 		{
 			m_lastComputedCameraVerticalOnTerrain = rayArray["position"];
-			m_lastCameraAltitudeFromTerrain = (float)abs(cameraGlobalPosition.y - m_lastComputedCameraVerticalOnTerrain.y);
+			m_lastCameraAltitudeFromTerrain = abs(cameraGlobalPosition.y - m_lastComputedCameraVerticalOnTerrain.y);
 		}
 		else
 		{
@@ -1997,7 +1997,7 @@ void GDN_TheWorld_Camera::updateAltitudeFromTerrain(bool force)
 			if (rayArray.has("position"))
 			{
 				m_lastComputedCameraVerticalOnTerrain = rayArray["position"];
-				m_lastCameraAltitudeFromTerrain = (float)(cameraGlobalPosition.y - m_lastComputedCameraVerticalOnTerrain.y);
+				m_lastCameraAltitudeFromTerrain = static_cast<float>(cameraGlobalPosition.y - m_lastComputedCameraVerticalOnTerrain.y);
 			}
 			else
 			{

@@ -49,7 +49,7 @@ MapQuadrantImage::MapQuadrantImage(TheWorld_Utils::QuadrantPos& quadrantPos, GDN
 	m_quadrantPos = quadrantPos;
 	m_viewer = viewer;
 	//m_optimizationLevel = optimizationLevel;	// 0 = 2049, 2 = 513, 4 = 129, 6 = 33
-	m_imageResolution = (int32_t)m_viewer->Globals()->resolutionForOptimizationLevel((size_t)optimizationLevel);
+	m_imageResolution = static_cast<int32_t>(m_viewer->Globals()->resolutionForOptimizationLevel(optimizationLevel));
 	std::string mapName = m_viewer->Globals()->getMapName();
 	std::string dir = GDN_TheWorld_Globals::getClientDataDir();
 	m_cache = TheWorld_Utils::MeshCacheBuffer(dir, mapName, m_quadrantPos.getGridStepInWU(), m_quadrantPos.getNumVerticesPerSize(), m_quadrantPos.getLevel(), m_quadrantPos.getLowerXGridVertex(), m_quadrantPos.getLowerZGridVertex());
@@ -179,16 +179,16 @@ void MapQuadrantImage::refreshDataFromServer(std::string& bufferFromServer, std:
 	{
 		godot::Ref<godot::Image> resizedImage;
 
-		int _resolution = (int)globals->numVerticesPerQuadrantSize();
-		size_t expectedQuadrantMapBufferSize = (size_t)_resolution * _resolution * sizeof(struct TheWorld_Utils::_RGB);
+		int _resolution = static_cast<int>(globals->numVerticesPerQuadrantSize());
+		size_t expectedQuadrantMapBufferSize = static_cast<size_t>(_resolution) * _resolution * sizeof(struct TheWorld_Utils::_RGB);
 		
 		if (expectedQuadrantMapBufferSize == globalmapBuffer.size())
 		{
 			godot::PackedByteArray data;
-			data.resize((int)expectedQuadrantMapBufferSize);
+			data.resize(static_cast<int>(expectedQuadrantMapBufferSize));
 			assert(expectedQuadrantMapBufferSize == globalmapBuffer.size());
 			{
-				memcpy((char*)data.ptrw(), globalmapBuffer.ptr(), expectedQuadrantMapBufferSize);
+				memcpy(reinterpret_cast<char*>(data.ptrw()), globalmapBuffer.ptr(), expectedQuadrantMapBufferSize);
 			}
 			godot::Ref<godot::Image> hiResImage = godot::Image::create_from_data(_resolution, _resolution, false, godot::Image::Format::FORMAT_RGB8, data);
 
@@ -220,15 +220,15 @@ void MapQuadrantImage::refreshDataFromServer(std::string& bufferFromServer, std:
 		else
 		{
 			size_t offset = 0;
-			int32_t resolution = globalmapBuffer.deserializeFromBuffer<int32_t>(offset);
-			int32_t format = globalmapBuffer.deserializeFromBuffer<int32_t>(offset);
-			int64_t dataSize = globalmapBuffer.deserializeFromBuffer<int64_t>(offset);
+			auto resolution = globalmapBuffer.deserializeFromBuffer<int32_t>(offset);
+			auto format = globalmapBuffer.deserializeFromBuffer<int32_t>(offset);
+			auto dataSize = globalmapBuffer.deserializeFromBuffer<int64_t>(offset);
 			godot::PackedByteArray data;
 			data.resize(dataSize);
 			{
-				globalmapBuffer.deserializeFromBuffer((BYTE*)data.ptrw(), dataSize, offset);
+				globalmapBuffer.deserializeFromBuffer(static_cast<BYTE*>(data.ptrw()), dataSize, offset);
 			}
-			resizedImage = godot::Image::create_from_data(resolution, resolution, false, (godot::Image::Format)format, data);
+			resizedImage = godot::Image::create_from_data(resolution, resolution, false, static_cast<godot::Image::Format>(format), data);
 			if (resolution != getImageResolution())
 			{
 				resizedImage->resize(getImageResolution(), getImageResolution(), godot::Image::Interpolation::INTERPOLATE_BILINEAR);
@@ -474,7 +474,7 @@ void QuadTree::refreshTerrainData(float cameraX, float cameraY, float cameraZ, f
 {
 	my_assert(statusInitialized() || statusRefreshTerrainDataNeeded());
 	if (!(statusInitialized() || statusRefreshTerrainDataNeeded()))
-		throw(GDN_TheWorld_Exception(__FUNCTION__, std::string("Quadrant status not comply: " + std::to_string((int)status())).c_str()));
+		throw(GDN_TheWorld_Exception(__FUNCTION__, std::string("Quadrant status not comply: " + std::to_string(static_cast<int>(status()))).c_str()));
 
 	setStatus(QuadrantStatus::refreshTerrainDataInProgress);
 
@@ -487,7 +487,7 @@ void QuadTree::init(float cameraX, float cameraY, float cameraZ, float cameraYaw
 
 	my_assert(status() == QuadrantStatus::uninitialized);
 	if (status() != QuadrantStatus::uninitialized)
-		throw(GDN_TheWorld_Exception(__FUNCTION__, std::string("Quadrant status not comply: " + std::to_string((int)status())).c_str()));
+		throw(GDN_TheWorld_Exception(__FUNCTION__, std::string("Quadrant status not comply: " + std::to_string(static_cast<int>(status()))).c_str()));
 
 	{
 		//TheWorld_Utils::GuardProfiler profiler(std::string("QuadTree::init ") + __FUNCTION__, "Part 1");
@@ -588,9 +588,9 @@ QuadTree::~QuadTree()
 
 		clearChunkUpdate(item.first);
 
-		for (Chunk::MapChunk::iterator it = item.second->m_chunks.begin(); it != item.second->m_chunks.end(); it++)
+		for (auto it = item.second->m_chunks.begin(); it != item.second->m_chunks.end(); it++)
 		{
-			for (Chunk::MapChunkPerLod::iterator it1 = it->second.begin(); it1 != it->second.end(); it1++)
+			for (auto it1 = it->second.begin(); it1 != it->second.end(); it1++)
 			{
 				delete it1->second;
 			}
@@ -614,9 +614,9 @@ void QuadTree::checkSeaChunksToDelete()
 	{
 		m_quads[QuadType::Sea]->m_quadRoot.reset();
 		clearChunkUpdate(QuadType::Sea);
-		for (Chunk::MapChunk::iterator it = m_quads[QuadType::Sea]->m_chunks.begin(); it != m_quads[QuadType::Sea]->m_chunks.end(); it++)
+		for (auto it = m_quads[QuadType::Sea]->m_chunks.begin(); it != m_quads[QuadType::Sea]->m_chunks.end(); it++)
 		{
-			for (Chunk::MapChunkPerLod::iterator it1 = it->second.begin(); it1 != it->second.end(); it1++)
+			for (auto it1 = it->second.begin(); it1 != it->second.end(); it1++)
 			{
 				delete it1->second;
 			}
@@ -653,7 +653,7 @@ void QuadTree::setPrevStatus()
 {
 	assert(m_status == QuadrantStatus::toErase);
 	if (m_status != QuadrantStatus::toErase)
-		throw(GDN_TheWorld_Exception(__FUNCTION__, std::string("Quadrant status not toErase" + std::to_string((int)status()) + ")").c_str()));
+		throw(GDN_TheWorld_Exception(__FUNCTION__, std::string("Quadrant status not toErase" + std::to_string(static_cast<int>(status())) + ")").c_str()));
 	assert(m_prevStatus != QuadrantStatus::toErase);
 	if (m_prevStatus == QuadrantStatus::toErase)
 		throw(GDN_TheWorld_Exception(__FUNCTION__, std::string("Quadrant prev status cannot be toErase").c_str()));
@@ -784,17 +784,17 @@ void QuadTree::ForAllChunk(Chunk::ChunkAction& chunkAction, enum QuadType type)
 
 	if (type == QuadType::NotUsed || type == QuadType::NotSet)
 	{
-		int stop = int(QuadType::NotUsed);
+		int stop = static_cast<int>(QuadType::NotUsed);
 		for (int i = 0; i < stop; i++)
 		{
-			type = (enum QuadType)i;
+			type = static_cast<enum QuadType>(i);
 			if (containsQuadOfType(type))
 			{
 				if (isValid() || isRefreshingData())
 				{
-					for (Chunk::MapChunk::iterator it = m_quads[type]->m_chunks.begin(); it != m_quads[type]->m_chunks.end(); it++)
+					for (auto it = m_quads[type]->m_chunks.begin(); it != m_quads[type]->m_chunks.end(); it++)
 					{
-						for (Chunk::MapChunkPerLod::iterator it1 = it->second.begin(); it1 != it->second.end(); it1++)
+						for (auto it1 = it->second.begin(); it1 != it->second.end(); it1++)
 						{
 							chunkAction.exec(it1->second);
 						}
@@ -809,9 +809,9 @@ void QuadTree::ForAllChunk(Chunk::ChunkAction& chunkAction, enum QuadType type)
 		{
 			if (isValid() || isRefreshingData())
 			{
-				for (Chunk::MapChunk::iterator it = m_quads[type]->m_chunks.begin(); it != m_quads[type]->m_chunks.end(); it++)
+				for (auto it = m_quads[type]->m_chunks.begin(); it != m_quads[type]->m_chunks.end(); it++)
 				{
-					for (Chunk::MapChunkPerLod::iterator it1 = it->second.begin(); it1 != it->second.end(); it1++)
+					for (auto it1 = it->second.begin(); it1 != it->second.end(); it1++)
 					{
 						chunkAction.exec(it1->second);
 					}
@@ -951,8 +951,8 @@ bool QuadTree::managePostHeightsUpdateOperations(bool forceGlobalMapUpdate)
 				f++;
 			}
 #else
-			quadrant->getHeightsForCollider().resize((int)numVerticesPerQuadrant);
-			memcpy((char*)quadrant->getHeightsForCollider().ptrw(), quadrant->getFloat32HeightsBuffer(false).ptr(), quadrant->getFloat32HeightsBuffer(false).size());
+			quadrant->getHeightsForCollider().resize(static_cast<int>(numVerticesPerQuadrant));
+			memcpy(reinterpret_cast<char*>(quadrant->getHeightsForCollider().ptrw()), quadrant->getFloat32HeightsBuffer(false).ptr(), quadrant->getFloat32HeightsBuffer(false).size());
 #endif
 		}
 
@@ -1083,9 +1083,9 @@ void QuadTree::internalUpdate(godot::Vector3 cameraPosInMap, Quad* quad, enum Up
 		GDN_TheWorld_Globals* globals = m_viewer->Globals();
 		float chunkSizeInWUs = globals->gridStepInHeightmapWUs(quad->Lod()) * globals->numVerticesPerChuckSide();									// chunk size in World Units
 		AABB chunkAABB = quad->getChunkAABB();
-		Vector3 quadCenterInMap(float((quad->slotPosX() * chunkSizeInWUs) + m_worldQuadrant->getPos().getLowerXGridVertex() + chunkSizeInWUs / 2),
+		Vector3 quadCenterInMap(((quad->slotPosX() * chunkSizeInWUs) + m_worldQuadrant->getPos().getLowerXGridVertex() + chunkSizeInWUs / 2),
 			(chunkAABB.position + chunkAABB.size / 2).y,
-			float((quad->slotPosZ() * chunkSizeInWUs) + m_worldQuadrant->getPos().getLowerZGridVertex() + chunkSizeInWUs / 2));
+			((quad->slotPosZ() * chunkSizeInWUs) + m_worldQuadrant->getPos().getLowerZGridVertex() + chunkSizeInWUs / 2));
 
 		//Transform3D gt = m_viewer->getInternalGlobalTransform();
 		//Transform3D t = gt * Transform3D(Basis(), quadCenterGlobal);
@@ -1104,7 +1104,7 @@ void QuadTree::internalUpdate(godot::Vector3 cameraPosInMap, Quad* quad, enum Up
 			m_numLeaf++;
 			if (quad->Lod() > 0)
 			{
-				float distance = (float)quadCenterInMap.distance_to(cameraPosInMap);
+				auto distance = static_cast<float>(quadCenterInMap.distance_to(cameraPosInMap));
 				quad->getChunk()->setDistanceFromCamera(distance);
 				if (distance < splitDistance)
 				{
@@ -1152,7 +1152,7 @@ void QuadTree::internalUpdate(godot::Vector3 cameraPosInMap, Quad* quad, enum Up
 
 			if (allChildrenAreLeaf)
 			{
-				float distance = (float)quadCenterInMap.distance_to(cameraPosInMap);
+				auto distance = static_cast<float>(quadCenterInMap.distance_to(cameraPosInMap));
 				if (distance > splitDistance)
 				{
 					// Join
@@ -1372,7 +1372,7 @@ bool QuadTree::isChunkOnBorderOfQuadrant(Chunk::ChunkPos pos, TheWorld_Utils::Qu
 	return ret;
 }
 
-Chunk* QuadTree::getChunkAt(Chunk::ChunkPos pos, enum Chunk::DirectionSlot dir, enum QuadType type)
+Chunk* QuadTree::getChunkAt(Chunk::ChunkPos pos, enum Chunk::DirectionSlot dir, enum QuadType type) const
 {
 	Chunk* chunk = nullptr;
 
@@ -1475,22 +1475,19 @@ Chunk* QuadTree::getChunkAt(Chunk::ChunkPos pos, enum Chunk::DirectionSlot dir, 
 	return chunk;
 }
 
-Chunk* QuadTree::getChunkAt(Chunk::ChunkPos pos, enum QuadType type)
+Chunk* QuadTree::getChunkAt(Chunk::ChunkPos pos, enum QuadType type) const
 {
 	if (!containsQuadOfType(type))
 		return nullptr;
 
-	Chunk::MapChunk::iterator it = m_quads[type]->m_chunks.find(pos.getLod());
-	if (it == m_quads[type]->m_chunks.end())
+	const auto& quads = m_quads.at(type);
+	auto it = quads->m_chunks.find(pos.getLod());
+	if (it == quads->m_chunks.end())
 		return nullptr;
-	else
-	{
-		Chunk::MapChunkPerLod::iterator it1 = m_quads[type]->m_chunks[pos.getLod()].find(pos);
-		if (it1 == m_quads[type]->m_chunks[pos.getLod()].end())
-			return nullptr;
-		else
-			return m_quads[type]->m_chunks[pos.getLod()][pos];
-	}
+	auto it1 = it->second.find(pos);
+	if (it1 == it->second.end())
+		return nullptr;
+	return it1->second;
 }
 
 void QuadTree::addChunk(Chunk* chunk, enum QuadType type)
@@ -1501,7 +1498,7 @@ void QuadTree::addChunk(Chunk* chunk, enum QuadType type)
 	if (getChunkAt(chunk->getPos(), type))
 		return;
 	
-	Chunk::MapChunk::iterator it = m_quads[type]->m_chunks.find(chunk->getLod());
+	auto it = m_quads[type]->m_chunks.find(chunk->getLod());
 	if (it == m_quads[type]->m_chunks.end())
 	{
 		Chunk::MapChunkPerLod m;
@@ -1715,7 +1712,7 @@ void QuadTree::setQuadrantOptimizations(godot::Vector3& worldCameraWorldPos)
 {
 	godot::Vector3 quadrantCenter  = getQuadrant()->getCenter();
 	quadrantCenter.y = (getQuadrant()->getTerrainEdit()->maxHeight + getQuadrant()->getTerrainEdit()->minHeight) / 2;
-	m_lastComputedQuadrantDistanceFromCamera = (float)abs((worldCameraWorldPos - quadrantCenter).length());
+	m_lastComputedQuadrantDistanceFromCamera = abs((worldCameraWorldPos - quadrantCenter).length());
 
 	{
 		if (m_viewer->Globals()->getParamThresholdForGlobalmap() > 0 && m_lastComputedQuadrantDistanceFromCamera > m_viewer->Globals()->getParamThresholdForGlobalmap())
@@ -2012,16 +2009,16 @@ bool QuadTree::updateCollider(enum QuadType type)
 	return updated;
 }
 
-bool QuadTree::colliderNeedReset(enum QuadType type)
+bool QuadTree::colliderNeedReset(enum QuadType type) const
 {
 	switch (type)
 	{
 	case QuadType::NotSet:
 	case QuadType::NotUsed:
 	{
-		for (int i = 0; i < (int)QuadType::NotUsed; i++)
+		for (int i = 0; i < static_cast<int>(QuadType::NotUsed); i++)
 		{
-			if (containsQuadOfType((enum QuadType)i) && m_quads[(enum QuadType)i]->m_colliderNeedReset)
+			if (containsQuadOfType(static_cast<enum QuadType>(i)) && m_quads.at(static_cast<enum QuadType>(i))->m_colliderNeedReset)
 				return true;
 		}
 		return false;
@@ -2032,7 +2029,7 @@ bool QuadTree::colliderNeedReset(enum QuadType type)
 		if (!containsQuadOfType(type))
 			return false;
 
-		return m_quads[type]->m_colliderNeedReset;
+		return m_quads.at(type)->m_colliderNeedReset;
 	}
 	break;
 	}
@@ -2049,11 +2046,11 @@ void QuadTree::colliderNeedReset(bool b, enum QuadType type)
 		//{
 		//	PLOG_DEBUG << "colliderNeedReset";
 		//}
-		for (int i = 0; i < (int)QuadType::NotUsed; i++)
+		for (int i = 0; i < static_cast<int>(QuadType::NotUsed); i++)
 		{
-			if (containsQuadOfType((enum QuadType)i))
+			if (containsQuadOfType(static_cast<enum QuadType>(i)))
 			{
-				m_quads[(enum QuadType)i]->m_colliderNeedReset = b;
+				m_quads[static_cast<enum QuadType>(i)]->m_colliderNeedReset = b;
 				if (b)
 					m_viewer->allCollidersReady(false);
 			}
@@ -2118,7 +2115,7 @@ void QuadTree::materialParamsNeedUpdate(bool b, bool transformChanged)
 
 Transform3D QuadTree::getInternalGlobalTransform()
 {
-	Transform3D t(Basis(), Vector3((float)getQuadrant()->getPos().getLowerXGridVertex(), 0, (float)getQuadrant()->getPos().getLowerZGridVertex()));
+	Transform3D t(Basis(), Vector3(getQuadrant()->getPos().getLowerXGridVertex(), 0, getQuadrant()->getPos().getLowerZGridVertex()));
 	Transform3D gt = m_viewer->getInternalGlobalTransform();
 	Transform3D t1 = gt * t;
 	return t1;
@@ -2181,9 +2178,9 @@ void QuadTree::dump(bool minimal)
 			+ String(" - ") + String("X = ") + String(std::to_string(getInternalGlobalTransform().origin.x).c_str())
 			+ String(" - ") + String("Z = ") + String(std::to_string(getInternalGlobalTransform().origin.z).c_str()));
 
-		for (int i = 0; i < (int)QuadType::NotUsed; i++)
+		for (int i = 0; i < static_cast<int>(QuadType::NotUsed); i++)
 		{
-			QuadType type = (QuadType)i;
+			auto type = static_cast<QuadType>(i);
 			if (containsQuadOfType(type))
 			{
 				globals->debugPrint(String("QuadType: ") + QuadTree::quadTypeToString(type).c_str());
@@ -2194,11 +2191,11 @@ void QuadTree::dump(bool minimal)
 				for (int i = globals->lodMaxDepth(); i >= 0; i--)
 				{
 					int numChunksAtLod = 0;
-					Chunk::MapChunk::iterator it = m_quads[type]->m_chunks.find(i);
+					auto it = m_quads[type]->m_chunks.find(i);
 					if (it != m_quads[type]->m_chunks.end())
-						numChunksAtLod = int(m_quads[type]->m_chunks[i].size());
+						numChunksAtLod = static_cast<int>(m_quads[type]->m_chunks[i].size());
 					int numChunksActiveAtLod = 0;
-					for (Chunk::MapChunkPerLod::iterator it1 = m_quads[type]->m_chunks[i].begin(); it1 != m_quads[type]->m_chunks[i].end(); it1++)
+					for (auto it1 = m_quads[type]->m_chunks[i].begin(); it1 != m_quads[type]->m_chunks[i].end(); it1++)
 					{
 						if (it1->second->isActive())
 							numChunksActiveAtLod++;
@@ -2380,9 +2377,9 @@ godot::Ref<godot::Material> ShaderTerrainData::getRegularSeaMaterial(bool reload
 			shader = resLoader->load(shaderPath);
 		mat->set_shader(shader);
 		//mat->set_render_priority(0);
-		mat->set_shader_parameter(SHADER_PARAM_VERTICES_PER_CHUNK, (float)m_viewer->Globals()->numVerticesPerChuckSide() + 1.0f);
+		mat->set_shader_parameter(SHADER_PARAM_VERTICES_PER_CHUNK, static_cast<float>(m_viewer->Globals()->numVerticesPerChuckSide()) + 1.0f);
 		//mat->set_shader_parameter(SHADER_PARAM_VERTICES_PER_QUADRANT, (float)m_viewer->Globals()->numVerticesPerQuadrantSize());
-		mat->set_shader_parameter(SHADER_PARAM_EDITMODE_SELECTED, float(0.0f));
+		mat->set_shader_parameter(SHADER_PARAM_EDITMODE_SELECTED, (0.0f));
 		mat->set_shader_parameter(SHADER_PARAM_MOUSE_HIT_UV_QUADRANT, godot::Vector2(-1, -1));
 		mat->set_shader_parameter(SHADER_PARAM_GRID_STEP_OPTLVL_ZERO, m_viewer->Globals()->gridStepInWU());
 		mat->set_shader_parameter(SHADER_PARAM_QUADRANT_SIZE, m_viewer->Globals()->heightmapSizeInWUs());
@@ -2409,9 +2406,9 @@ godot::Ref<godot::Material> ShaderTerrainData::getGlobalmapSeaMaterial(bool relo
 			shader = resLoader->load(shaderPath);
 		mat->set_shader(shader);
 		//mat->set_render_priority(0);
-		mat->set_shader_parameter(SHADER_PARAM_VERTICES_PER_CHUNK, (float)m_viewer->Globals()->numVerticesPerChuckSide() + 1.0f);
+		mat->set_shader_parameter(SHADER_PARAM_VERTICES_PER_CHUNK, static_cast<float>(m_viewer->Globals()->numVerticesPerChuckSide()) + 1.0f);
 		//mat->set_shader_parameter(SHADER_PARAM_VERTICES_PER_QUADRANT, (float)m_viewer->Globals()->numVerticesPerQuadrantSize());
-		mat->set_shader_parameter(SHADER_PARAM_EDITMODE_SELECTED, float(0.0f));
+		mat->set_shader_parameter(SHADER_PARAM_EDITMODE_SELECTED, (0.0f));
 		mat->set_shader_parameter(SHADER_PARAM_MOUSE_HIT_UV_QUADRANT, godot::Vector2(-1, -1));
 		mat->set_shader_parameter(SHADER_PARAM_GRID_STEP_OPTLVL_ZERO, m_viewer->Globals()->gridStepInWU());
 		mat->set_shader_parameter(SHADER_PARAM_QUADRANT_SIZE, m_viewer->Globals()->heightmapSizeInWUs());
@@ -2451,9 +2448,9 @@ godot::Ref<godot::Material> ShaderTerrainData::getRegularTerrainMaterial(bool re
 		mat->set_shader_parameter(SHADER_PARAM_QUADRANT_SIZE, m_viewer->Globals()->heightmapSizeInWUs());
 		mat->set_shader_parameter(SHADER_PARAM_FORCE_ELEVATION_0, m_viewer->getForceShaderElevation0());
 		mat->set_shader_parameter(SHADER_PARAM_MOUSE_HIT_UV_QUADRANT, godot::Vector2(-1, -1));
-		mat->set_shader_parameter(SHADER_PARAM_EDITMODE_SELECTED, float(0.0f));
+		mat->set_shader_parameter(SHADER_PARAM_EDITMODE_SELECTED, (0.0f));
 		mat->set_shader_parameter(SHADER_PARAM_MOUSE_GRID_ON, false);
-		mat->set_shader_parameter(SHADER_PARAM_VERTICES_PER_CHUNK, (float)m_viewer->Globals()->numVerticesPerChuckSide() + 1.0f);
+		mat->set_shader_parameter(SHADER_PARAM_VERTICES_PER_CHUNK, static_cast<float>(m_viewer->Globals()->numVerticesPerChuckSide()) + 1.0f);
 		//mat->set_shader_parameter(SHADER_PARAM_VERTICES_PER_QUADRANT, (float)m_viewer->Globals()->numVerticesPerQuadrantSize());
 		mat->set_shader_parameter(SHADER_PARAM_NEED_BLENDING, false);
 		mat->set_shader_parameter(SHADER_PARAM_NEED_BLENDING_NORTH, false);
@@ -2560,9 +2557,9 @@ godot::Ref<godot::Material> ShaderTerrainData::getLookDevMaterial(enum ShaderTer
 		mat->set_shader_parameter(SHADER_PARAM_QUADRANT_SIZE, m_viewer->Globals()->heightmapSizeInWUs());
 		mat->set_shader_parameter(SHADER_PARAM_FORCE_ELEVATION_0, m_viewer->getForceShaderElevation0());
 		mat->set_shader_parameter(SHADER_PARAM_MOUSE_HIT_UV_QUADRANT, godot::Vector2(-1, -1));
-		mat->set_shader_parameter(SHADER_PARAM_EDITMODE_SELECTED, float(0.0f));
+		mat->set_shader_parameter(SHADER_PARAM_EDITMODE_SELECTED, (0.0f));
 		mat->set_shader_parameter(SHADER_PARAM_MOUSE_GRID_ON, false);
-		mat->set_shader_parameter(SHADER_PARAM_VERTICES_PER_CHUNK, (float)m_viewer->Globals()->numVerticesPerChuckSide() + 1.0f);
+		mat->set_shader_parameter(SHADER_PARAM_VERTICES_PER_CHUNK, static_cast<float>(m_viewer->Globals()->numVerticesPerChuckSide()) + 1.0f);
 		//mat->set_shader_parameter(SHADER_PARAM_VERTICES_PER_QUADRANT, (float)m_viewer->Globals()->numVerticesPerQuadrantSize());
 		m_lookDevMaterial = mat;
 	}
@@ -2601,11 +2598,11 @@ godot::Ref<godot::Material> ShaderTerrainData::getLookDevChunkLodMaterial(int lo
 		//Ref<Shader> shader = resLoader->load(shaderPath, "", godot::ResourceLoader::CacheMode::CACHE_MODE_IGNORE);
 		Ref<Shader> shader = resLoader->load(shaderPath);
 		mat->set_shader(shader);
-		float numVerticesPerChuckSide = (float)m_viewer->Globals()->numVerticesPerChuckSide();
+		auto numVerticesPerChuckSide = static_cast<float>(m_viewer->Globals()->numVerticesPerChuckSide());
 		float gridStepInWU = m_viewer->Globals()->gridStepInWU();
 		float lodGridStepInWU = m_viewer->Globals()->gridStepInHeightmapWUs(lod);
 		float lodChunkSizeInWu = numVerticesPerChuckSide * lodGridStepInWU;
-		mat->set_shader_parameter(SHADER_PARAM_LOOKDEV_LOD, float(lod));
+		mat->set_shader_parameter(SHADER_PARAM_LOOKDEV_LOD, static_cast<float>(lod));
 		mat->set_shader_parameter(SHADER_PARAM_GRID_STEP_OPTLVL_ZERO, gridStepInWU);
 		mat->set_shader_parameter(SHADER_PARAM_QUADRANT_SIZE, m_viewer->Globals()->heightmapSizeInWUs());
 		mat->set_shader_parameter(SHADER_PARAM_FORCE_ELEVATION_0, m_viewer->getForceShaderElevation0());
@@ -2614,7 +2611,7 @@ godot::Ref<godot::Material> ShaderTerrainData::getLookDevChunkLodMaterial(int lo
 		mat->set_shader_parameter(SHADER_PARAM_LOD_GRID_STEP, lodGridStepInWU);
 		mat->set_shader_parameter(SHADER_PARAM_LOD_CHUNK_SIZE, lodChunkSizeInWu);
 		mat->set_shader_parameter(SHADER_PARAM_MOUSE_HIT_UV_QUADRANT, godot::Vector2(-1, -1));
-		mat->set_shader_parameter(SHADER_PARAM_EDITMODE_SELECTED, float(0.0f));
+		mat->set_shader_parameter(SHADER_PARAM_EDITMODE_SELECTED, (0.0f));
 		mat->set_shader_parameter(SHADER_PARAM_MOUSE_GRID_ON, false);
 		m_lookDevChunkLodMaterials[lod] = mat;
 	}
@@ -2738,7 +2735,7 @@ godot::Ref<godot::Image> ShaderTerrainData::loadGroundImage(std::string filePath
 		if (desiredImageFormat >= 0)
 		{
 			godot::Image::Format format = image->get_format();
-			godot::Image::Format desiredFormat = static_cast<godot::Image::Format>(desiredImageFormat);
+			auto desiredFormat = static_cast<godot::Image::Format>(desiredImageFormat);
 			if (format != desiredFormat)
 			{
 				image->convert(desiredFormat);
@@ -3170,19 +3167,19 @@ void ShaderTerrainData::loadAllGroundTextures(std::string groundTexturesDir, GDN
 					}
 					v = jsonTextureSubTypeObject["base-scale-displ"];
 					if (not v.isNull())
-						textureEntry.baseScaleDispl = float(v.asDouble()) / 255.0f;
+						textureEntry.baseScaleDispl = static_cast<float>(v.asDouble()) / 255.0f;
 					v = jsonTextureSubTypeObject["base-scale-ao"];
 					if (not v.isNull())
-						textureEntry.baseScaleAO = float(v.asDouble()) / 255.0f;
+						textureEntry.baseScaleAO = static_cast<float>(v.asDouble()) / 255.0f;
 					v = jsonTextureSubTypeObject["base-scale-normal"];
 					if (not v.isNull())
-						textureEntry.baseScaleNormal = float(v.asDouble()) / 255.0f;
+						textureEntry.baseScaleNormal = static_cast<float>(v.asDouble()) / 255.0f;
 					v = jsonTextureSubTypeObject["base-scale-roughness"];
 					if (not v.isNull())
-						textureEntry.baseScaleRoughness = float(v.asDouble()) / 255.0f;
+						textureEntry.baseScaleRoughness = static_cast<float>(v.asDouble()) / 255.0f;
 					v = jsonTextureSubTypeObject["base-scale-uv"];
 					if (not v.isNull())
-						textureEntry.baseScaleUV = float(v.asDouble()) / 255.0f;
+						textureEntry.baseScaleUV = static_cast<float>(v.asDouble()) / 255.0f;
 					textures[textureKey] = textureEntry;
 				}
 			}
@@ -3397,23 +3394,23 @@ void ShaderTerrainData::releaseGlobals()
 
 godot::Ref<godot::Image> MapQuadrantImage::quadrantMapBufferToQuadrantMapImage(TheWorld_Utils::MemoryBuffer& quadrantMapBuffer, size_t numVerticesPerQuadrantSize, size_t imageResolution)
 {
-	int _resolution = (int)numVerticesPerQuadrantSize;
-	size_t expectedQuadrantMapBufferSize = (size_t)_resolution * _resolution * sizeof(struct TheWorld_Utils::_RGB);
+	int _resolution = static_cast<int>(numVerticesPerQuadrantSize);
+	size_t expectedQuadrantMapBufferSize = static_cast<size_t>(_resolution) * _resolution * sizeof(struct TheWorld_Utils::_RGB);
 	my_assert(expectedQuadrantMapBufferSize == quadrantMapBuffer.size());
 	godot::PackedByteArray data;
-	data.resize((int)expectedQuadrantMapBufferSize);
+	data.resize(static_cast<int>(expectedQuadrantMapBufferSize));
 	{
-		memcpy((char*)data.ptrw(), quadrantMapBuffer.ptr(), expectedQuadrantMapBufferSize);
+		memcpy(reinterpret_cast<char*>(data.ptrw()), quadrantMapBuffer.ptr(), expectedQuadrantMapBufferSize);
 	}
 	godot::Ref<godot::Image> hiResImage = godot::Image::create_from_data(_resolution, _resolution, false, godot::Image::Format::FORMAT_RGB8, data);
 
 	godot::Ref<godot::Image> resizedImage = godot::Image::create_from_data(hiResImage->get_width(), hiResImage->get_height(), false, hiResImage->get_format(), hiResImage->get_data());
-	resizedImage->resize((int32_t)imageResolution, (int32_t)imageResolution, godot::Image::Interpolation::INTERPOLATE_BILINEAR);
+	resizedImage->resize(static_cast<int32_t>(imageResolution), static_cast<int32_t>(imageResolution), godot::Image::Interpolation::INTERPOLATE_BILINEAR);
 
 	{
 		//size_t optimizationLevel = 4;	// 0 = 2049, 2 = 513, 4 = 129, 6 = 33;
 		//int32_t newStep = 1 << optimizationLevel;
-		int32_t newStep = (_resolution - 1) / ((int32_t)imageResolution - 1);
+		int32_t newStep = (_resolution - 1) / (static_cast<int32_t>(imageResolution) - 1);
 		int32_t hiResImageWidth = hiResImage->get_width();
 		int32_t hiResImageHeight = hiResImage->get_height();
 		int32_t resizedImageWidth = resizedImage->get_width();
@@ -3444,7 +3441,7 @@ godot::Ref<godot::Image> ShaderTerrainData::getOrCreateHeightmapImage()
 		else
 			s = "OUTSIDE PROCESS ";
 		TheWorld_Utils::GuardProfiler profiler(std::string("getOrCreateHeightmapImage ") + s + __FUNCTION__, "create heightmap image");
-		int _resolution = (int)globals->numVerticesPerQuadrantSize();
+		int _resolution = static_cast<int>(globals->numVerticesPerQuadrantSize());
 		TheWorld_Utils::MemoryBuffer& heightmapBuffer = m_quadTree->getQuadrant()->getFloat32HeightsBuffer();
 		m_hiresHeightmapImage = createHeightmapImage(heightmapBuffer, _resolution, m_quadTree->getQuadrant());
 	}
@@ -3456,7 +3453,7 @@ godot::Ref<godot::Image> ShaderTerrainData::addExtraBordersToHeightmap(godot::Re
 	size_t heightmapResolution = heightmap->get_width();
 	godot::PackedByteArray heightmapImageData = heightmap->get_data();
 	
-	TheWorld_Utils::MemoryBuffer heightmapImageBuffer((BYTE*)heightmapImageData.ptr(), heightmapImageData.size());
+	TheWorld_Utils::MemoryBuffer heightmapImageBuffer(const_cast<BYTE*>(heightmapImageData.ptr()), heightmapImageData.size());
 	
 	size_t newHeightmapResolution = heightmapResolution + 2;
 	int32_t step = 1 << optimizationLevel;
@@ -3476,7 +3473,7 @@ godot::Ref<godot::Image> ShaderTerrainData::addExtraBordersToHeightmap(godot::Re
 	if (quadrant->northQuadrantData().initialized())
 	{
 		size_t northBorderSize = quadrant->northQuadrantData().getInternalHeightmapBorderRow().size<float>();
-		float* northBorder = quadrant->northQuadrantData().getInternalHeightmapBorderRow().ptr<float>();
+		auto* northBorder = quadrant->northQuadrantData().getInternalHeightmapBorderRow().ptr<float>();
 		assert(northBorderSize - 1 == (heightmapResolution - 1) * step);
 		if (optimizationLevel == 0)		// Optimization
 			newHeightmapImageBuffer.setPartOfRow<float>(northBorder, northBorderSize, 0, 1, newHeightmapResolution);
@@ -3495,7 +3492,7 @@ godot::Ref<godot::Image> ShaderTerrainData::addExtraBordersToHeightmap(godot::Re
 	if (quadrant->southQuadrantData().initialized())
 	{
 		size_t southBorderSize = quadrant->southQuadrantData().getInternalHeightmapBorderRow().size<float>();
-		float* southBorder = quadrant->southQuadrantData().getInternalHeightmapBorderRow().ptr<float>();
+		auto* southBorder = quadrant->southQuadrantData().getInternalHeightmapBorderRow().ptr<float>();
 		assert(southBorderSize - 1 == (heightmapResolution - 1) * step);
 		if (optimizationLevel == 0)		// Optimization
 			newHeightmapImageBuffer.setPartOfRow<float>(southBorder, southBorderSize, newHeightmapResolution - 1, 1, newHeightmapResolution);
@@ -3525,7 +3522,7 @@ godot::Ref<godot::Image> ShaderTerrainData::addExtraBordersToHeightmap(godot::Re
 		eastBorder = quadrant->eastQuadrantData().getInternalHeightmapBorderRow().ptr<float>();
 		assert(eastBorderSize - 1 == (heightmapResolution - 1) * step);
 	}
-	float* heightmapData = (float*)heightmapImageBuffer.ptr();
+	auto* heightmapData = reinterpret_cast<float*>(heightmapImageBuffer.ptr());
 	for (size_t row = 1; row < newHeightmapResolution - 1; row++)
 	{
 		if (westBorder != nullptr)
@@ -3536,11 +3533,11 @@ godot::Ref<godot::Image> ShaderTerrainData::addExtraBordersToHeightmap(godot::Re
 	}
 
 	godot::PackedByteArray data;
-	data.resize((int)newHeightmapImageBuffer.size());
+	data.resize(static_cast<int>(newHeightmapImageBuffer.size()));
 	{
-		memcpy((char*)data.ptrw(), newHeightmapImageBuffer.ptr(), newHeightmapImageBuffer.size());
+		memcpy(reinterpret_cast<char*>(data.ptrw()), newHeightmapImageBuffer.ptr(), newHeightmapImageBuffer.size());
 	}
-	godot::Ref<godot::Image> image = godot::Image::create_from_data(int32_t(newHeightmapResolution), int32_t(newHeightmapResolution), false, godot::Image::Format::FORMAT_RF, data);
+	godot::Ref<godot::Image> image = godot::Image::create_from_data(static_cast<int32_t>(newHeightmapResolution), static_cast<int32_t>(newHeightmapResolution), false, godot::Image::Format::FORMAT_RF, data);
 	
 	return image;
 }
@@ -3550,9 +3547,9 @@ godot::Ref<godot::Image> ShaderTerrainData::createHeightmapImage(TheWorld_Utils:
 	assert(heightmapBuffer.size<float>() == (size_t)_resolution * _resolution);
 
 	godot::PackedByteArray data;
-	data.resize((int)heightmapBuffer.size());
+	data.resize(static_cast<int>(heightmapBuffer.size()));
 	{
-		memcpy((char*)data.ptrw(), heightmapBuffer.ptr(), heightmapBuffer.size());
+		memcpy(reinterpret_cast<char*>(data.ptrw()), heightmapBuffer.ptr(), heightmapBuffer.size());
 	}
 	return godot::Image::create_from_data(_resolution, _resolution, false, godot::Image::Format::FORMAT_RF, data);
 }
@@ -3698,7 +3695,7 @@ godot::Ref<godot::Image> ShaderTerrainData::getOrCreateGlobalmapImage()
 		else
 			s = "OUTSIDE PROCESS ";
 		TheWorld_Utils::GuardProfiler profiler(std::string("getOrCreateGlobalmapImage ") + s + __FUNCTION__, "create globalmap image");
-		int _resolution = (int)globals->numVerticesPerQuadrantSize();
+		int _resolution = static_cast<int>(globals->numVerticesPerQuadrantSize());
 		TheWorld_Utils::MemoryBuffer& globalmapBuffer = m_quadTree->getQuadrant()->getGlobalmapBuffer();
 		m_hiresGlobalmapImage = createGlobalmapImage(globalmapBuffer, _resolution);
 		//size_t globalmapBufferSize = globalmapBuffer.size();
@@ -3735,11 +3732,11 @@ godot::Ref<godot::Image> ShaderTerrainData::createGlobalmapImage(TheWorld_Utils:
 	else
 	{
 		godot::PackedByteArray data;
-		size_t globalmapBufferSizeInBytes = (size_t)_resolution * _resolution * sizeof(struct TheWorld_Utils::_RGB);
-		data.resize((int)globalmapBufferSizeInBytes);
+		size_t globalmapBufferSizeInBytes = static_cast<size_t>(_resolution) * _resolution * sizeof(struct TheWorld_Utils::_RGB);
+		data.resize(static_cast<int>(globalmapBufferSizeInBytes));
 		assert(globalmapBufferSizeInBytes == globalmapBufferSize);
 		{
-			memcpy((char*)data.ptrw(), globalmapBuffer.ptr(), globalmapBufferSizeInBytes);
+			memcpy(reinterpret_cast<char*>(data.ptrw()), globalmapBuffer.ptr(), globalmapBufferSizeInBytes);
 		}
 		return godot::Image::create_from_data(_resolution, _resolution, false, godot::Image::Format::FORMAT_RGB8, data);
 	}
@@ -3885,7 +3882,7 @@ godot::Ref<godot::Image> ShaderTerrainData::getImageAtResolution(std::string& pr
 	}
 	else
 	{
-		int hiResolution = (int)m_viewer->Globals()->numVerticesPerQuadrantSize();
+		int hiResolution = static_cast<int>(m_viewer->Globals()->numVerticesPerQuadrantSize());
 		TheWorld_Utils::GuardProfiler profiler(_profileHeader + "3 " + __FUNCTION__, "resize image " + std::to_string(hiResolution) + " ==> " + std::to_string(resolution));
 
 		godot::Ref<godot::Image> hiResImage;
@@ -3962,7 +3959,7 @@ godot::Ref<godot::Image> ShaderTerrainData::resizeImage(std::string& profileHead
 	godot::Ref<godot::Image> resizedImage = godot::Image::create_from_data(hiResImage->get_width(), hiResImage->get_height(), false, hiResImage->get_format(), hiResImage->get_data());
 	//m_viewer->getMainProcessingMutex().unlock();
 
-	resizedImage->resize((int32_t)newResolution, (int32_t)newResolution, godot::Image::Interpolation::INTERPOLATE_BILINEAR);
+	resizedImage->resize(static_cast<int32_t>(newResolution), static_cast<int32_t>(newResolution), godot::Image::Interpolation::INTERPOLATE_BILINEAR);
 
 	{
 		TheWorld_Utils::GuardProfiler profiler(_profileHeader + __FUNCTION__, "resize image (adjust borders) " + std::to_string(resolution) + " ==> " + std::to_string(newResolution));
@@ -4447,7 +4444,7 @@ void ShaderTerrainData::updateMaterialParams(enum QuadType type, /*LookDev lookd
 						currentMaterial->set_shader_parameter(SHADER_PARAM_QUAD_BORDER_LINE_THICKNESS, m_viewer->getShaderParamQuadBorderLineThickness());
 						currentMaterial->set_shader_parameter(SHADER_PARAM_FORCE_ELEVATION_0, m_viewer->getForceShaderElevation0());
 						currentMaterial->set_shader_parameter(SHADER_PARAM_MOUSE_HIT_RADIUS, m_viewer->getShaderParamMouseHitRadius());
-						currentMaterial->set_shader_parameter(SHADER_PARAM_VERTICES_PER_CHUNK, (float)m_viewer->Globals()->numVerticesPerChuckSide() + 1.0f);
+						currentMaterial->set_shader_parameter(SHADER_PARAM_VERTICES_PER_CHUNK, static_cast<float>(m_viewer->Globals()->numVerticesPerChuckSide()) + 1.0f);
 						//currentMaterial->set_shader_parameter(SHADER_PARAM_VERTICES_PER_QUADRANT, (float)m_viewer->Globals()->numVerticesPerQuadrantSize());
 
 						currentMaterial->set_shader_parameter(SHADER_PARAM_SPLAT_SLOPE_VERTICAL_FACTOR, terrainEdit->extraValues.slopeVerticalFactor);
@@ -4729,7 +4726,7 @@ void ShaderTerrainData::updateMaterialParams(enum QuadType type, /*LookDev lookd
 			currentMaterial->set_shader_parameter(SHADER_PARAM_MOUSE_GRID_ON, gridOn);
 			currentMaterial->set_shader_parameter(SHADER_PARAM_QUAD_BORDER_LINE_THICKNESS, m_viewer->getShaderParamQuadBorderLineThickness());
 			currentMaterial->set_shader_parameter(SHADER_PARAM_MOUSE_HIT_RADIUS, m_viewer->getShaderParamMouseHitRadius());
-			currentMaterial->set_shader_parameter(SHADER_PARAM_VERTICES_PER_CHUNK, (float)m_viewer->Globals()->numVerticesPerChuckSide() + 1.0f);
+			currentMaterial->set_shader_parameter(SHADER_PARAM_VERTICES_PER_CHUNK, static_cast<float>(m_viewer->Globals()->numVerticesPerChuckSide()) + 1.0f);
 			//currentMaterial->set_shader_parameter(SHADER_PARAM_VERTICES_PER_QUADRANT, (float)m_viewer->Globals()->numVerticesPerQuadrantSize());
 			currentMaterial->set_shader_parameter(SHADER_PARAM_INVERSE_TRANSFORM, inverseTransform);
 
@@ -5504,15 +5501,15 @@ size_t Quadrant::getIndexFromMap(float posX, float posZ)
 		|| posZ < m_quadrantPos.getLowerZGridVertex() || posZ > m_quadrantPos.getLowerZGridVertex() + m_quadrantPos.getSizeInWU())
 		return -1;
 
-	size_t numStepsXAxis = size_t((posX - m_quadrantPos.getLowerXGridVertex()) / m_quadrantPos.getGridStepInWU());
-	size_t numStepsZAxis = size_t((posZ - m_quadrantPos.getLowerZGridVertex()) / m_quadrantPos.getGridStepInWU());
+	auto numStepsXAxis = static_cast<size_t>((posX - m_quadrantPos.getLowerXGridVertex()) / m_quadrantPos.getGridStepInWU());
+	auto numStepsZAxis = static_cast<size_t>((posZ - m_quadrantPos.getLowerZGridVertex()) / m_quadrantPos.getGridStepInWU());
 
 	return numStepsZAxis * m_quadrantPos.getNumVerticesPerSize() + numStepsXAxis;
 }
 
 float Quadrant::getAltitudeFromHeightmap(size_t index)
 {
-	float* p = (float*)getFloat32HeightsBuffer().ptr();
+	auto* p = reinterpret_cast<float*>(getFloat32HeightsBuffer().ptr());
 	return *(p + index);
 	
 	//uint16_t* p = (uint16_t*)getFloat16HeightsBuffer().ptr();
@@ -5529,7 +5526,7 @@ float Quadrant::getPosXFromHeightmap(size_t index)
 
 float Quadrant::getPosZFromHeightmap(size_t index)
 {
-	size_t numStepsZAxis = size_t(index / m_quadrantPos.getNumVerticesPerSize());
+	size_t numStepsZAxis = (index / m_quadrantPos.getNumVerticesPerSize());
 	return m_quadrantPos.getLowerZGridVertex() + numStepsZAxis * m_quadrantPos.getGridStepInWU();
 }
 
@@ -5539,7 +5536,7 @@ void Quadrant::getQuadrantBufferForCache(std::string& buffer)
 	getQuadrantBufferForCache(_buffer);
 	buffer.clear();
 	buffer.reserve(_buffer.size());
-	buffer.assign((char*)_buffer.ptr(), _buffer.size());
+	buffer.assign(reinterpret_cast<char*>(_buffer.ptr()), _buffer.size());
 }
 
 void Quadrant::getQuadrantBufferForCache(TheWorld_Utils::MemoryBuffer& buffer)
@@ -5547,7 +5544,7 @@ void Quadrant::getQuadrantBufferForCache(TheWorld_Utils::MemoryBuffer& buffer)
 	TheWorld_Utils::MeshCacheBuffer::CacheQuadrantData cacheQuadrantData;
 	cacheQuadrantData.meshId = m_cache.getMeshId();
 	TheWorld_Utils::TerrainEdit* terrainEdit = getTerrainEdit();
-	TheWorld_Utils::MemoryBuffer terrainEditValuesBuffer((BYTE*)terrainEdit, terrainEdit->size);
+	TheWorld_Utils::MemoryBuffer terrainEditValuesBuffer(reinterpret_cast<BYTE*>(terrainEdit), terrainEdit->size);
 	TheWorld_Utils::MemoryBuffer emptyNormalsBuffer, emptySplatmapBuffer, emptyColormapBuffer;
 	cacheQuadrantData.minHeight = terrainEdit->minHeight;
 	cacheQuadrantData.maxHeight = terrainEdit->maxHeight;
@@ -5570,7 +5567,7 @@ bool Quadrant::saveQuadrantToDiskCache2(std::string& buffer, std::string& writte
 	if (saved)
 	{
 		buffer.clear();
-		buffer = std::string((char*)_buffer.ptr(), _buffer.size());
+		buffer = std::string(reinterpret_cast<char*>(_buffer.ptr()), _buffer.size());
 	}
 	return saved;
 }
@@ -5597,7 +5594,7 @@ bool Quadrant::saveQuadrantToDiskCache2(TheWorld_Utils::MemoryBuffer& buffer, st
 		TheWorld_Utils::TerrainEdit* terrainEdit = getTerrainEdit();
 		terrainEdit->needUploadToServer(needUploadToserver);
 		TheWorld_Utils::MemoryBuffer emptyNormalsBuffer, emptySplatmapBuffer, emptyColormapBuffer;
-		TheWorld_Utils::MemoryBuffer terrainEditValuesBuffer((BYTE*)terrainEdit, terrainEdit->size);
+		TheWorld_Utils::MemoryBuffer terrainEditValuesBuffer(reinterpret_cast<BYTE*>(terrainEdit), terrainEdit->size);
 		cacheQuadrantData.minHeight = terrainEdit->minHeight;
 		cacheQuadrantData.maxHeight = terrainEdit->maxHeight;
 		cacheQuadrantData.terrainEditValues = &terrainEditValuesBuffer;
@@ -5853,7 +5850,7 @@ void Quadrant::loadTerrainDataFromCache()
 	{
 		TheWorld_Utils::GuardProfiler profiler(std::string("loadTerrainDataFromCache 1.7 ") + __FUNCTION__, "SetColliderHeights");
 
-		m_heightsForCollider.resize((int)numFloat32Heights);
+		m_heightsForCollider.resize(static_cast<int>(numFloat32Heights));
 #ifdef REAL_T_IS_DOUBLE
 		float* f = (float*)m_float32HeightsBuffer.ptr();
 		for (int idx = 0; idx < numFloat32Heights; idx++)
@@ -5862,7 +5859,7 @@ void Quadrant::loadTerrainDataFromCache()
 			f++;
 		}
 #else
-		memcpy((char*)m_heightsForCollider.ptrw(), m_float32HeightsBuffer.ptr(), m_float32HeightsBuffer.size());
+		memcpy(reinterpret_cast<char*>(m_heightsForCollider.ptrw()), m_float32HeightsBuffer.ptr(), m_float32HeightsBuffer.size());
 #endif
 	}
 
@@ -5918,30 +5915,30 @@ void Quadrant::updateTerrainEditTextureLayers()
 	if (northQuadrantData().initialized())
 	{
 		godot::Vector4 layers = northQuadrantData().groundTextureLayers();
-		std::string lowElevationTexName = groundTextures.getTextureName((int32_t)layers.x);
-		std::string highElevationTexName = groundTextures.getTextureName((int32_t)layers.y);
-		std::string dirtTexName = groundTextures.getTextureName((int32_t)layers.z);
-		std::string rocksTexName = groundTextures.getTextureName((int32_t)layers.w);
+		std::string lowElevationTexName = groundTextures.getTextureName(static_cast<int32_t>(layers.x));
+		std::string highElevationTexName = groundTextures.getTextureName(static_cast<int32_t>(layers.y));
+		std::string dirtTexName = groundTextures.getTextureName(static_cast<int32_t>(layers.z));
+		std::string rocksTexName = groundTextures.getTextureName(static_cast<int32_t>(layers.w));
 		terrainData->setNorthGroundTextures(lowElevationTexName, highElevationTexName, dirtTexName, rocksTexName);
 	}
 
 	if (westQuadrantData().initialized())
 	{
 		godot::Vector4 layers = westQuadrantData().groundTextureLayers();
-		std::string lowElevationTexName = groundTextures.getTextureName((int32_t)layers.x);
-		std::string highElevationTexName = groundTextures.getTextureName((int32_t)layers.y);
-		std::string dirtTexName = groundTextures.getTextureName((int32_t)layers.z);
-		std::string rocksTexName = groundTextures.getTextureName((int32_t)layers.w);
+		std::string lowElevationTexName = groundTextures.getTextureName(static_cast<int32_t>(layers.x));
+		std::string highElevationTexName = groundTextures.getTextureName(static_cast<int32_t>(layers.y));
+		std::string dirtTexName = groundTextures.getTextureName(static_cast<int32_t>(layers.z));
+		std::string rocksTexName = groundTextures.getTextureName(static_cast<int32_t>(layers.w));
 		terrainData->setWestGroundTextures(lowElevationTexName, highElevationTexName, dirtTexName, rocksTexName);
 	}
 
 	if (northWestQuadrantData().initialized())
 	{
 		godot::Vector4 layers = northWestQuadrantData().groundTextureLayers();
-		std::string lowElevationTexName = groundTextures.getTextureName((int32_t)layers.x);
-		std::string highElevationTexName = groundTextures.getTextureName((int32_t)layers.y);
-		std::string dirtTexName = groundTextures.getTextureName((int32_t)layers.z);
-		std::string rocksTexName = groundTextures.getTextureName((int32_t)layers.w);
+		std::string lowElevationTexName = groundTextures.getTextureName(static_cast<int32_t>(layers.x));
+		std::string highElevationTexName = groundTextures.getTextureName(static_cast<int32_t>(layers.y));
+		std::string dirtTexName = groundTextures.getTextureName(static_cast<int32_t>(layers.z));
+		std::string rocksTexName = groundTextures.getTextureName(static_cast<int32_t>(layers.w));
 		terrainData->setNorthwestGroundTextures(lowElevationTexName, highElevationTexName, dirtTexName, rocksTexName);
 	}
 }
@@ -5958,10 +5955,10 @@ godot::Vector4 Quadrant::northQuadrantTextureLayersFromTerrainData()
 	ShaderTerrainData::GroundTextures& groundTextures = ShaderTerrainData::getGroundTextures();
 	std::string layoutForFoundTexture;
 	godot::Vector4 v(-1, -1, -1, -1);
-	v.x = (float)groundTextures.getTextureIdx(northQuadrantTextureLayout, lowElevationTexName, layoutForFoundTexture);
-	v.y = (float)groundTextures.getTextureIdx(northQuadrantTextureLayout, highElevationTexName, layoutForFoundTexture);
-	v.z = (float)groundTextures.getTextureIdx(northQuadrantTextureLayout, dirtTexName, layoutForFoundTexture);
-	v.w = (float)groundTextures.getTextureIdx(northQuadrantTextureLayout, rocksTexName, layoutForFoundTexture);
+	v.x = static_cast<float>(groundTextures.getTextureIdx(northQuadrantTextureLayout, lowElevationTexName, layoutForFoundTexture));
+	v.y = static_cast<float>(groundTextures.getTextureIdx(northQuadrantTextureLayout, highElevationTexName, layoutForFoundTexture));
+	v.z = static_cast<float>(groundTextures.getTextureIdx(northQuadrantTextureLayout, dirtTexName, layoutForFoundTexture));
+	v.w = static_cast<float>(groundTextures.getTextureIdx(northQuadrantTextureLayout, rocksTexName, layoutForFoundTexture));
 
 	return v;
 }
@@ -5978,10 +5975,10 @@ godot::Vector4 Quadrant::westQuadrantTextureLayersFromTerrainData()
 	ShaderTerrainData::GroundTextures& groundTextures = ShaderTerrainData::getGroundTextures();
 	std::string layoutForFoundTexture;
 	godot::Vector4 v(-1, -1, -1, -1);
-	v.x = (float)groundTextures.getTextureIdx(westQuadrantTextureLayout, lowElevationTexName, layoutForFoundTexture);
-	v.y = (float)groundTextures.getTextureIdx(westQuadrantTextureLayout, highElevationTexName, layoutForFoundTexture);
-	v.z = (float)groundTextures.getTextureIdx(westQuadrantTextureLayout, dirtTexName, layoutForFoundTexture);
-	v.w = (float)groundTextures.getTextureIdx(westQuadrantTextureLayout, rocksTexName, layoutForFoundTexture);
+	v.x = static_cast<float>(groundTextures.getTextureIdx(westQuadrantTextureLayout, lowElevationTexName, layoutForFoundTexture));
+	v.y = static_cast<float>(groundTextures.getTextureIdx(westQuadrantTextureLayout, highElevationTexName, layoutForFoundTexture));
+	v.z = static_cast<float>(groundTextures.getTextureIdx(westQuadrantTextureLayout, dirtTexName, layoutForFoundTexture));
+	v.w = static_cast<float>(groundTextures.getTextureIdx(westQuadrantTextureLayout, rocksTexName, layoutForFoundTexture));
 
 	return v;
 }
@@ -5998,10 +5995,10 @@ godot::Vector4 Quadrant::northwestQuadrantTextureLayersFromTerrainData()
 	ShaderTerrainData::GroundTextures& groundTextures = ShaderTerrainData::getGroundTextures();
 	std::string layoutForFoundTexture;
 	godot::Vector4 v(-1, -1, -1, -1);
-	v.x = (float)groundTextures.getTextureIdx(northwestQuadrantTextureLayout, lowElevationTexName, layoutForFoundTexture);
-	v.y = (float)groundTextures.getTextureIdx(northwestQuadrantTextureLayout, highElevationTexName, layoutForFoundTexture);
-	v.z = (float)groundTextures.getTextureIdx(northwestQuadrantTextureLayout, dirtTexName, layoutForFoundTexture);
-	v.w = (float)groundTextures.getTextureIdx(northwestQuadrantTextureLayout, rocksTexName, layoutForFoundTexture);
+	v.x = static_cast<float>(groundTextures.getTextureIdx(northwestQuadrantTextureLayout, lowElevationTexName, layoutForFoundTexture));
+	v.y = static_cast<float>(groundTextures.getTextureIdx(northwestQuadrantTextureLayout, highElevationTexName, layoutForFoundTexture));
+	v.z = static_cast<float>(groundTextures.getTextureIdx(northwestQuadrantTextureLayout, dirtTexName, layoutForFoundTexture));
+	v.w = static_cast<float>(groundTextures.getTextureIdx(northwestQuadrantTextureLayout, rocksTexName, layoutForFoundTexture));
 
 	return v;
 }
@@ -6014,19 +6011,19 @@ godot::Vector2i Quadrant::quadrantPosInGrid(QuadrantTypeInGrid& type)
 
 	if (quadrantPosInGrid.x == 0 and quadrantPosInGrid.y == 0)
 		type = QuadrantTypeInGrid::TopLeftCorner;
-	else if (quadrantPosInGrid.x == (int)m_viewer->numQuadrantsPerGridSize() - 1 and quadrantPosInGrid.y == 0)
+	else if (quadrantPosInGrid.x == static_cast<int>(m_viewer->numQuadrantsPerGridSize()) - 1 and quadrantPosInGrid.y == 0)
 		type = QuadrantTypeInGrid::TopRightCorner;
-	else if (quadrantPosInGrid.x == 0 and quadrantPosInGrid.y == (int)m_viewer->numQuadrantsPerGridSize() - 1)
+	else if (quadrantPosInGrid.x == 0 and quadrantPosInGrid.y == static_cast<int>(m_viewer->numQuadrantsPerGridSize()) - 1)
 		type = QuadrantTypeInGrid::BottomLeftCorner;
-	else if (quadrantPosInGrid.x == (int)m_viewer->numQuadrantsPerGridSize() - 1 and quadrantPosInGrid.y == (int)m_viewer->numQuadrantsPerGridSize() - 1)
+	else if (quadrantPosInGrid.x == static_cast<int>(m_viewer->numQuadrantsPerGridSize()) - 1 and quadrantPosInGrid.y == static_cast<int>(m_viewer->numQuadrantsPerGridSize()) - 1)
 		type = QuadrantTypeInGrid::BottomRightCorner;
 	else if (quadrantPosInGrid.x == 0)
 		type = QuadrantTypeInGrid::LeftEdge;
-	else if (quadrantPosInGrid.x == (int)m_viewer->numQuadrantsPerGridSize() - 1)
+	else if (quadrantPosInGrid.x == static_cast<int>(m_viewer->numQuadrantsPerGridSize()) - 1)
 		type = QuadrantTypeInGrid::RightEdge;
 	else if (quadrantPosInGrid.y == 0)
 		type = QuadrantTypeInGrid::TopEdge;
-	else if (quadrantPosInGrid.y == (int)m_viewer->numQuadrantsPerGridSize() - 1)
+	else if (quadrantPosInGrid.y == static_cast<int>(m_viewer->numQuadrantsPerGridSize()) - 1)
 		type = QuadrantTypeInGrid::BottomEdge;
 	else
 		type = QuadrantTypeInGrid::Inner;
@@ -6201,10 +6198,10 @@ godot::Vector4 Quadrant::quadrantTextureLayers() const
 	godot::Vector4 v(-1, -1, -1, -1);
 	ShaderTerrainData::GroundTextures& groundTextures = ShaderTerrainData::getGroundTextures();
 	std::string layoutForFoundTexture;
-	v.x = (float)groundTextures.getTextureIdx(m_textureLayout, m_terrainEdit->extraValues.lowElevationTexName_r, layoutForFoundTexture);
-	v.y = (float)groundTextures.getTextureIdx(m_textureLayout, m_terrainEdit->extraValues.highElevationTexName_g, layoutForFoundTexture);
-	v.z = (float)groundTextures.getTextureIdx(m_textureLayout, m_terrainEdit->extraValues.dirtTexName_b, layoutForFoundTexture);
-	v.w = (float)groundTextures.getTextureIdx(m_textureLayout, m_terrainEdit->extraValues.rocksTexName_a, layoutForFoundTexture);
+	v.x = static_cast<float>(groundTextures.getTextureIdx(m_textureLayout, m_terrainEdit->extraValues.lowElevationTexName_r, layoutForFoundTexture));
+	v.y = static_cast<float>(groundTextures.getTextureIdx(m_textureLayout, m_terrainEdit->extraValues.highElevationTexName_g, layoutForFoundTexture));
+	v.z = static_cast<float>(groundTextures.getTextureIdx(m_textureLayout, m_terrainEdit->extraValues.dirtTexName_b, layoutForFoundTexture));
+	v.w = static_cast<float>(groundTextures.getTextureIdx(m_textureLayout, m_terrainEdit->extraValues.rocksTexName_a, layoutForFoundTexture));
 
 	return v;
 }
@@ -6920,7 +6917,7 @@ void Quadrant::heightmapChanged()
 		m_heightmapInternalWestBorderRow.adjustSize(borderSizeInBytes);
 		for (int idx = 0; idx < verticesPerBorder; idx++)
 		{
-			float* element = m_float32HeightsBuffer.get_at_ptr<float>(idx, 1, verticesPerBorder);
+			auto* element = m_float32HeightsBuffer.get_at_ptr<float>(idx, 1, verticesPerBorder);
 			m_heightmapInternalWestBorderRow.set_at_ref<float>(*element, idx, 0, verticesPerBorder);
 		}
 	}
@@ -6931,7 +6928,7 @@ void Quadrant::heightmapChanged()
 		m_heightmapInternalEastBorderRow.adjustSize(borderSizeInBytes);
 		for (int idx = 0; idx < verticesPerBorder; idx++)
 		{
-			float* element = m_float32HeightsBuffer.get_at_ptr<float>(idx, verticesPerBorder - 2, verticesPerBorder);
+			auto* element = m_float32HeightsBuffer.get_at_ptr<float>(idx, verticesPerBorder - 2, verticesPerBorder);
 			m_heightmapInternalEastBorderRow.set_at_ref<float>(*element, idx, 0, verticesPerBorder);
 		}
 	}
@@ -7120,7 +7117,7 @@ void Quadrant::refreshGridVerticesFromServer(std::string& bufferFromServer, std:
 	else
 		setNeedUploadToServer(false);
 
-	int resolution = (int)globals->numVerticesPerQuadrantSize();
+	int resolution = static_cast<int>(globals->numVerticesPerQuadrantSize());
 
 	m_quadTree->getQuadrant()->terrainDataJustLoaded(true);
 
@@ -7214,7 +7211,7 @@ void Quadrant::refreshGridVerticesFromServer(std::string& bufferFromServer, std:
 	{
 		TheWorld_Utils::GuardProfiler profiler(std::string("WorldDeploy 2.1.1.8 ") + __FUNCTION__, "SetColliderHeights");
 
-		m_heightsForCollider.resize((int)numFloat32Heights);
+		m_heightsForCollider.resize(static_cast<int>(numFloat32Heights));
 #ifdef REAL_T_IS_DOUBLE
 		float* f = (float*)m_float32HeightsBuffer.ptr();
 		for (int idx = 0; idx < numFloat32Heights; idx++)
@@ -7223,7 +7220,7 @@ void Quadrant::refreshGridVerticesFromServer(std::string& bufferFromServer, std:
 			f++;
 		}
 #else
-		memcpy((char*)m_heightsForCollider.ptrw(), m_float32HeightsBuffer.ptr(), m_float32HeightsBuffer.size());
+		memcpy(reinterpret_cast<char*>(m_heightsForCollider.ptrw()), m_float32HeightsBuffer.ptr(), m_float32HeightsBuffer.size());
 #endif // REAL_T_IS_DOUBLE
 		//{
 		//	uint16_t* ptrFrom = (uint16_t*)m_float16HeightsBuffer.ptr();

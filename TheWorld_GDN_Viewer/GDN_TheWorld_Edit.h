@@ -173,7 +173,7 @@ namespace godot
 
 				public:
 					LevelCurve(QuadrantOverlay* quadrantOverlay, std::time_t timestamp, float height, bool isVisible) : m_quadrantOverlay(quadrantOverlay), m_timestamp(timestamp), m_height(height), m_isVisible(isVisible) {}
-					~LevelCurve(void)
+					~LevelCurve()
 					{
 						clear();
 					}
@@ -197,7 +197,7 @@ namespace godot
 						return m_tracks.empty();
 					}
 
-					[[nodiscard]] float height(void) const
+					[[nodiscard]] float height() const
 					{
 						return m_height;
 					}
@@ -277,7 +277,7 @@ namespace godot
 				//
 				// Godot Standard Functions
 				//
-				virtual void _ready(void) override
+				virtual void _ready() override
 				{
 					m_ready = true;
 				}
@@ -287,8 +287,8 @@ namespace godot
 				//virtual void _unhandled_input(const Ref<InputEvent>& event) override {}
 
 			public:
-				QuadrantOverlay(void) {}
-				~QuadrantOverlay(void) {}
+				QuadrantOverlay() {}
+				~QuadrantOverlay() {}
 				void init(Overlay* overlay)
 				{
 					m_overlay = overlay;
@@ -315,7 +315,7 @@ namespace godot
 					return m_levelCurves[height].get();
 				}
 
-				std::map<float, std::unique_ptr<LevelCurve>>& getLevelCurves(void)
+				std::map<float, std::unique_ptr<LevelCurve>>& getLevelCurves()
 				{
 					return m_levelCurves;
 				}
@@ -337,7 +337,7 @@ namespace godot
 			//
 			// Godot Standard Functions
 			//
-			virtual void _ready(void) override
+			virtual void _ready() override
 			{
 				m_ready = true;
 			}
@@ -356,7 +356,7 @@ namespace godot
 				m_edit = edit;
 				m_viewer = viewer;
 			}
-			void deinit(void)
+			void deinit()
 			{
 				for (auto& [pos, quadrantOverlay] : m_quadrantOverlays)
 				{
@@ -692,23 +692,23 @@ namespace godot
 	protected:
 		static void _bind_methods();
 		void _notification(int p_what);
-		void _init(void);
+		void _init();
 
 	public:
 		GDN_TheWorld_Edit();
 		~GDN_TheWorld_Edit();
 		void init(GDN_TheWorld_Viewer* viewer);
-		void deinit(void);
+		void deinit();
 
 		template <class T> T* createControl(godot::Node* parent, std::string name = "", godot::String text = "", std::string signal = "", godot::Object* callableObject = nullptr, std::string callableMethod = "", godot::Variant custom1 = "", godot::Variant custom2 = "", godot::Variant custom3 = "", Color selfModulateColor = Color(0.0f, 0.0f, 0.0f, 0.0f));
 			
-		virtual void threadInit(void) override {}
-		virtual void threadDeinit(void) override {}
+		virtual void threadInit() override {}
+		virtual void threadDeinit() override {}
 
 		//
 		// Godot Standard Functions
 		//
-		virtual void _ready(void) override;
+		virtual void _ready() override;
 		virtual void _process(double _delta) override;
 		virtual void _physics_process(double _delta) override;
 		virtual void _input(const Ref<InputEvent>& event) override;
@@ -724,24 +724,24 @@ namespace godot
 		//	return String("Test, {0} {1} {2}!").format(Array::make(target1, target2, target3)); 
 		//};
 
-		[[nodiscard]] bool initialized(void) const
+		[[nodiscard]] bool initialized() const
 		{
 			return m_initialized;
 		}
-		godot::Window* initSelTexturePanel(void);
-		void expandServerInfoPanel(void);
-		void compressServerInfoPanel(void);
-		void expandTerrainGenerationPanel(void);
-		void compressTerrainGenerationPanel(void);
+		godot::Window* initSelTexturePanel();
+		void expandServerInfoPanel();
+		void compressServerInfoPanel();
+		void expandTerrainGenerationPanel();
+		void compressTerrainGenerationPanel();
 		void voidSignalManager(godot::Object* obj, godot::String signal, godot::String className, int instanceId, godot::String objectName, godot::Variant custom1, godot::Variant custom2, godot::Variant custom3);
 		void guiInputEvent(const godot::Ref<godot::InputEvent>& event, godot::Object* obj, godot::String signal, godot::String className, int instanceId, godot::String objectName, godot::Variant custom1, godot::Variant custom2, godot::Variant custom3);
 		void toggledSignalManager(const bool pressed, godot::Object* obj, godot::String signal, godot::String className, int instanceId, godot::String objectName, godot::Variant custom1, godot::Variant custom2, godot::Variant custom3);
 		void m_textureOverflowSizeHSliderValueChanged(double d);
-		void controlNeedResize(void);
-		void setSizeUI(void);
-		void changeTextureAction(void);
-		void editModeGenerateAction(void);
-		void editModeSetTerrType(void);
+		void controlNeedResize();
+		void setSizeUI();
+		void changeTextureAction();
+		void editModeGenerateAction();
+		void editModeSetTerrType();
 		void editModeLockQuadrantAndNeighbours(TheWorld_Utils::QuadrantPos pos, std::map<TheWorld_Utils::QuadrantPos, std::shared_ptr<Quadrant::InternalQuadrantDataLockHolder>>& lockedQuadrants, size_t maxDistance = 1);
 		void editModeUnlockQuadrants(std::map<TheWorld_Utils::QuadrantPos, std::shared_ptr<Quadrant::InternalQuadrantDataLockHolder>>& lockedQuadrants);
 		//void editModeBlendQuadrantAndNeighbours(TheWorld_Utils::QuadrantPos pos, std::map<TheWorld_Utils::QuadrantPos, std::shared_ptr<Quadrant::InternalQuadrantDataLockHolder>>& lockedQuadrants, size_t maxDistance = 1);
@@ -755,24 +755,24 @@ namespace godot
 							bool overrideBlendingParameters,
 							bool unlockQuadrants,
 							std::map<TheWorld_Utils::QuadrantPos, std::shared_ptr<Quadrant::InternalQuadrantDataLockHolder>>& lockedQuadrants);
-		bool checkBlend(void);
-		bool autoBlendPermitted(void);
-		void editModeBlendAction(void);
-		void editModeSaveAction(void);
-		void editModeUploadAction(void);
-		void editModeStopAction(void);
-		void editModeResetAction(void);
-		void editModeReloadShader(void);
+		bool checkBlend();
+		bool autoBlendPermitted();
+		void editModeBlendAction();
+		void editModeSaveAction();
+		void editModeUploadAction();
+		void editModeStopAction();
+		void editModeResetAction();
+		void editModeReloadShader();
 		void editModeSelectTerrainTypeAction(int32_t index);
 
-		void editModeGenerate(void);
-		void editModeBlend(void);
-		void editModeSave(void);
-		void editModeUpload(void);
+		void editModeGenerate();
+		void editModeBlend();
+		void editModeSave();
+		void editModeUpload();
 		bool editModeUploadModifiedWorldQuadrants(GDN_TheWorld_Map* map);
 		void editModeUploadMapQuadrantOverrides(GDN_TheWorld_Map* map);
 		
-		size_t numQuadrantsRequiringMapModding(void);
+		size_t numQuadrantsRequiringMapModding();
 
 		void prepareHeightsForQuadrantBlend(Quadrant* quadrant, TheWorld_Utils::MeshCacheBuffer::CacheQuadrantData* quadrantData, TheWorld_Utils::MemoryBuffer* terrainEditValuesBuffer, bool overrideBlendingParameters);
 		void prepareHeightsForQuadrantBlend(std::shared_ptr<Quadrant::InternalQuadrantDataLockHolder> lockHolder, TheWorld_Utils::MeshCacheBuffer::CacheQuadrantData* quadrantData, TheWorld_Utils::MemoryBuffer* terrainEditValuesBuffer, bool overrideBlendingParameters);
@@ -785,97 +785,97 @@ namespace godot
 
 		void setTerrainEditValues(TheWorld_Utils::TerrainEdit& terrainEdit, TheWorld_Utils::QuadrantPos quadrantPos, bool activateEditingMap = true);
 
-		void editModeMouseEnteredEditPanel(void);
-		void editModeMouseExitedEditPanel(void);
+		void editModeMouseEnteredEditPanel();
+		void editModeMouseExitedEditPanel();
 		void setUIAcceptFocus(bool b);
-		[[nodiscard]] bool UIAcceptingFocus(void) const;
+		[[nodiscard]] bool UIAcceptingFocus() const;
 
-		void resetPanelsOnQuadrantDeselection(void);
+		void resetPanelsOnQuadrantDeselection();
 		
-		void resetSeed(void);
+		void resetSeed();
 		void setSeed(int seed);
-		int seed(void);
-		void resetFrequency(void);
+		int seed();
+		void resetFrequency();
 		void setFrequency(float frequency);
-		float frequency(void);
-		void resetOctaves(void);
+		float frequency();
+		void resetOctaves();
 		void setOctaves(int octaves);
-		int octaves(void);
-		void resetLacunarity(void);
+		int octaves();
+		void resetLacunarity();
 		void setLacunarity(float lacunarity);
-		float lacunarity(void);
-		void resetGain(void);
+		float lacunarity();
+		void resetGain();
 		void setGain(float gain);
-		float gain(void);
-		void resetWeightedStrength(void);
+		float gain();
+		void resetWeightedStrength();
 		void setWeightedStrength(float weightedStrength);
-		float weightedStrength(void);
-		void resetPingPongStrength(void);
+		float weightedStrength();
+		void resetPingPongStrength();
 		void setPingPongStrength(float pingPongStrength);
-		float pingPongStrength(void);
-		bool amplitudeBlendFactorValid(void);
-		void resetAmplitudeBlendFactor(void);
+		float pingPongStrength();
+		bool amplitudeBlendFactorValid();
+		void resetAmplitudeBlendFactor();
 		void setAmplitudeBlendFactor(float amplitudeBlendFactor);
-		float amplitudeBlendFactor(void);
-		void resetBlendingCycles(void);
+		float amplitudeBlendFactor();
+		void resetBlendingCycles();
 		void setBlendingCycles(size_t blendingCycles);
-		size_t blendingCycles(void);
-		void resetBlendingBendingFactor(void);
+		size_t blendingCycles();
+		void resetBlendingBendingFactor();
 		void setBlendingBendingFactor(float blendingBendingFactor);
-		float blendingBendingFactor(void);
-		void resetMinRandomBendingExtension(void);
+		float blendingBendingFactor();
+		void resetMinRandomBendingExtension();
 		void setMinRandomBendingExtension(float minRandomBendingExtension);
-		float minRandomBendingExtension(void);
-		void resetMaxRandomBendingExtension(void);
+		float minRandomBendingExtension();
+		void resetMaxRandomBendingExtension();
 		void setMaxRandomBendingExtension(float maxRandomBendingExtension);
-		float maxRandomBendingExtension(void);
-		void resetAmplitude(void);
+		float maxRandomBendingExtension();
+		void resetAmplitude();
 		void setAmplitude(unsigned int amplitude);
-		unsigned int amplitude(void);
-		void resetScaleFactor(void);
+		unsigned int amplitude();
+		void resetScaleFactor();
 		void setScaleFactor(float scaleFactor);
-		float scaleFactor(void);
-		void resetIgnoreDesideredMinHeight(void);
+		float scaleFactor();
+		void resetIgnoreDesideredMinHeight();
 		void setIgnoreDesideredMinHeight(bool ignoreDesideredMinHeight);
-		bool ignoreDesideredMinHeight(void);
-		void resetDesideredMinHeight(void) const;
+		bool ignoreDesideredMinHeight();
+		void resetDesideredMinHeight() const;
 		void setDesideredMinHeight(float desideredMinHeight);
-		float desideredMinHeight(void);
-		void resetPostGenerateElevation(void);
+		float desideredMinHeight();
+		void resetPostGenerateElevation();
 		void setPostGenerateElevation(float postGenerateElevation);
-		float postGenerateElevation(void);
+		float postGenerateElevation();
 		void setMinHeight(float minHeight);
 		void setMaxHeight(float maxHeight);
-		void resetSelectedTerrainType(void);
+		void resetSelectedTerrainType();
 		void setSelectedTerrainType(enum TheWorld_Utils::TerrainEdit::TerrainType terrainType);
 		void setElapsed(size_t elapsed, bool onGoing);
 		//size_t elapsed(void);
 		void setCounter(size_t curr, size_t all);
 		void setNote1(size_t num);
 		void setNote2(std::string msg);
-		void resetSlopeVerticalFactor(void);
+		void resetSlopeVerticalFactor();
 		void setSlopeVerticalFactor(float value);
-		float slopeVerticalFactor(void);
-		void resetSlopeFlatFactor(void);
+		float slopeVerticalFactor();
+		void resetSlopeFlatFactor();
 		void setSlopeFlatFactor(float value);
-		float slopeFlatFactor(void);
-		void resetDirtOnRocksFactor(void);
+		float slopeFlatFactor();
+		void resetDirtOnRocksFactor();
 		void setDirtOnRocksFactor(float value);
-		float dirtOnRocksFactor(void);
-		void resetSplatMapMode(void);
+		float dirtOnRocksFactor();
+		void resetSplatMapMode();
 		void setSplatMapMode(size_t value);
-		size_t splatMapMode(void);
-		void resetGroundLayout(void);
+		size_t splatMapMode();
+		void resetGroundLayout();
 		void setGroundLayout(std::string layout);
-		std::string groundLayout(void);
-		void resetTerrainBoxTextures(void);
+		std::string groundLayout();
+		void resetTerrainBoxTextures();
 
-		[[nodiscard]] bool actionInProgress(void) const
+		[[nodiscard]] bool actionInProgress() const
 		{
 			return m_actionInProgress;
 		}
 
-		[[nodiscard]] QuadTree* getQuadrantHit(void) const;
+		[[nodiscard]] QuadTree* getQuadrantHit() const;
 		void setQuadrantHit(QuadTree* quadTree);
 		void setMouseHitPos(godot::Vector3 mouseHitPos);
 		void setMouseQuadHitLabelText(std::string text);
@@ -888,13 +888,13 @@ namespace godot
 		void setQuadrantsToBlend(std::list<TheWorld_Utils::QuadrantPos> quadrantsToBlend);
 		void setNumQuadrantLocked(size_t num);
 		void getQuadrantsToBlend(std::list<TheWorld_Utils::QuadrantPos>& quadrantsToBlend);
-		size_t getNumQuadrantsToBlend(void);
+		size_t getNumQuadrantsToBlend();
 
 		void refreshNumToSaveUpload(size_t& numToSave, size_t& numToUpload, size_t& numToUploadInMapView, size_t& numLocked);
 
 		void setMessage(std::string text, bool add = false);
 		void setMessage(godot::String text, bool add = false);
-		bool mouseInsideEditPanel(void)
+		bool mouseInsideEditPanel()
 		{
 			return m_innerData->m_mouseInsideEditPanel;
 		}
@@ -917,7 +917,7 @@ namespace godot
 				m_innerData->m_mapQuadToDelayedBlend.erase(pos);
 		}
 
-		size_t numQuadsToDelayedBlend(void)
+		size_t numQuadsToDelayedBlend()
 		{
 			std::lock_guard<std::recursive_mutex> lock(m_innerData->m_mtxMapQuadToDelayedBlend);
 			return m_innerData->m_mapQuadToDelayedBlend.size();
@@ -1013,18 +1013,18 @@ namespace godot
 			return m_viewer->Globals();
 		}
 
-		godot::Size2 getTerrainScrolledPanelSize(void);
-		size_t getNumWorkingThread(void)
+		godot::Size2 getTerrainScrolledPanelSize();
+		size_t getNumWorkingThread()
 		{
 			size_t maxThreads;
 			return m_tp.getNumWorkingThreads(maxThreads);
 		}
-		void requestedQuit(void)
+		void requestedQuit()
 		{
 			m_requestedThreadExit = true;
 		}
 
-		[[nodiscard]] bool terrainDataLocked(void) const
+		[[nodiscard]] bool terrainDataLocked() const
 		{
 			return m_terrainDataLocked;
 		}
@@ -1034,16 +1034,16 @@ namespace godot
 		}
 
 		void setServerProcGenStatus(TheWorld_Utils::MapManagerProceduralGenerationStatus& s);
-		void resetServerProcGenStatus(void);
+		void resetServerProcGenStatus();
 		void waitingForServerGen(bool b);
-		[[nodiscard]] bool waitingForServerGen(void) const
+		[[nodiscard]] bool waitingForServerGen() const
 		{
 			return m_innerData->m_waitingForServerGen;
 		}
 
 		void mapMode(bool b);
 
-		bool editingMap(void);
+		bool editingMap();
 		bool editingMap(TheWorld_Utils::TerrainEdit& terrainEdit);
 		void editingMap(bool b);
 		void setEditingMapMouseShape(bool b);
@@ -1053,7 +1053,7 @@ namespace godot
 		void showFogPressed(bool b);
 		void showChunksPressed(bool b);
 		void showWireframePressed(bool b);
-		[[nodiscard]] bool showLevelCurves(void) const
+		[[nodiscard]] bool showLevelCurves() const
 		{
 			return m_innerData->m_showLevelCurvesRequired;
 		}
@@ -1070,12 +1070,12 @@ namespace godot
 				godot::RenderingServer::get_singleton()->global_shader_parameter_set(GLOBAL_SHADER_PARAM_HOLD_BLENDING, m_holdBlending);
 			}
 		}
-		[[nodiscard]] bool holdBlending(void) const
+		[[nodiscard]] bool holdBlending() const
 		{
 			return m_holdBlending;
 		}
 
-		[[nodiscard]] bool uploadToServerInProgress(void) const;
+		[[nodiscard]] bool uploadToServerInProgress() const;
 		
 		void worldQuadrantSelected(const TheWorld_Utils::QuadrantPos& pos);
 		void worldQuadrantDeselected(const TheWorld_Utils::QuadrantPos& pos);

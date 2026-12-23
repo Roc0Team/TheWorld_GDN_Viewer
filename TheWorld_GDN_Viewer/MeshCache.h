@@ -34,7 +34,7 @@ namespace godot
 		static Ref<Mesh> makeNewFlatChunk(int numVerticesPerChuckSide, int seams, float strideInWUs);
 
 	private:
-		void resetCache(void);
+		void resetCache();
 
 	private:
 		_meshCache m_meshCache;

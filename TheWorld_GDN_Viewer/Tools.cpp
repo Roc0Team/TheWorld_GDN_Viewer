@@ -55,7 +55,7 @@ void GDN_TheWorld_ShaderTexture::init(Node* parent, godot::Vector2i size, std::s
 	colorRect->set_material(mat);
 }
 
-void GDN_TheWorld_ShaderTexture::deinit(void)
+void GDN_TheWorld_ShaderTexture::deinit()
 {
 	if (m_subviewport != nullptr)
 	{
@@ -68,12 +68,12 @@ void GDN_TheWorld_ShaderTexture::deinit(void)
 	}
 }
 
-godot::Ref<godot::ViewportTexture> GDN_TheWorld_ShaderTexture::getTexture(void)
+godot::Ref<godot::ViewportTexture> GDN_TheWorld_ShaderTexture::getTexture()
 {
 	return m_subviewport->get_texture();
 }
 
-godot::Ref<godot::ShaderMaterial> GDN_TheWorld_ShaderTexture::getMaterial(void)
+godot::Ref<godot::ShaderMaterial> GDN_TheWorld_ShaderTexture::getMaterial()
 {
 	return m_mat;
 }
@@ -90,7 +90,7 @@ void GDN_TheWorld_Gizmo3d::_bind_methods()
 {
 }
 
-void GDN_TheWorld_Gizmo3d::_ready(void)
+void GDN_TheWorld_Gizmo3d::_ready()
 {
 	const double pixel_size = 0.05;		// 0.005
 	const int32_t font_size = 128;		// 32
@@ -329,7 +329,7 @@ void GDN_TheWorld_Drawer::_bind_methods()
 {
 }
 
-void GDN_TheWorld_Drawer::_ready(void)
+void GDN_TheWorld_Drawer::_ready()
 {
 	godot::Ref<godot::StandardMaterial3D> mat = memnew(godot::StandardMaterial3D);
 	m_mat = mat;

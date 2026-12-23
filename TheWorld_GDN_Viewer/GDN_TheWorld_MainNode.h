@@ -21,10 +21,10 @@ namespace godot
 		GDN_TheWorld_MainNode();
 		~GDN_TheWorld_MainNode();
 		bool init(Node3D* pWorldMainNode, bool isInEditor);
-		void preDeinit(void);
-		bool canDeinit(void);
-		void deinit(void);
-		[[nodiscard]] bool initialized(void) const
+		void preDeinit();
+		bool canDeinit();
+		void deinit();
+		[[nodiscard]] bool initialized() const
 		{
 			return m_initialized;
 		}
@@ -32,7 +32,7 @@ namespace godot
 		//
 		// Godot Standard Functions
 		//
-		virtual void _ready(void) override;
+		virtual void _ready() override;
 		//virtual void _process(double _delta) override;
 		//virtual void _input(const Ref<InputEvent>& event) override;
 
@@ -42,7 +42,7 @@ namespace godot
 	protected:
 		static void _bind_methods();
 		virtual void _notification(int p_what);
-		void _init(void);
+		void _init();
 
 	private:
 		bool m_initialized = false;

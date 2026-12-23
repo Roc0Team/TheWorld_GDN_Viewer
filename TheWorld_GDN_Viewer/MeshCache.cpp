@@ -43,7 +43,7 @@ namespace godot
 		}
 	}
 
-	void MeshCache::resetCache(void)
+	void MeshCache::resetCache()
 	{
 		for (int seams = 0; seams < m_meshCache.size(); seams++)
 		{

@@ -212,7 +212,7 @@ void GDN_TheWorld_Edit::replyFromServer(TheWorld_ClientServer::ClientServerExecu
 	}
 }
 
-void GDN_TheWorld_Edit::editModeMouseEnteredEditPanel(void)
+void GDN_TheWorld_Edit::editModeMouseEnteredEditPanel()
 {
 	m_requiredUIAcceptFocus = true;
 	//setUIAcceptFocus(true);
@@ -222,7 +222,7 @@ void GDN_TheWorld_Edit::editModeMouseEnteredEditPanel(void)
 	}
 }
 
-void GDN_TheWorld_Edit::editModeMouseExitedEditPanel(void)
+void GDN_TheWorld_Edit::editModeMouseExitedEditPanel()
 {
 	m_requiredUIAcceptFocus = false;
 	//setUIAcceptFocus(false);
@@ -232,7 +232,7 @@ void GDN_TheWorld_Edit::editModeMouseExitedEditPanel(void)
 	}
 }
 
-bool GDN_TheWorld_Edit::UIAcceptingFocus(void) const
+bool GDN_TheWorld_Edit::UIAcceptingFocus() const
 {
 	return m_UIAcceptingFocus;
 }
@@ -294,7 +294,7 @@ void GDN_TheWorld_Edit::setServerProcGenStatus(TheWorld_Utils::MapManagerProcedu
 	m_innerData->m_serverProceGenStatusMapChanged = true;
 }
 
-void GDN_TheWorld_Edit::resetServerProcGenStatus(void)
+void GDN_TheWorld_Edit::resetServerProcGenStatus()
 {
 	std::lock_guard<std::recursive_mutex> lock(m_viewer->getMainProcessingMutex());
 	m_innerData->m_serverProceGenStatusMap.clear();
@@ -332,7 +332,7 @@ void GDN_TheWorld_Edit::mapMode(bool b)
 	//}
 }
 
-bool GDN_TheWorld_Edit::editingMap(void)
+bool GDN_TheWorld_Edit::editingMap()
 {
 	if (m_innerData->m_terrTypeButton != nullptr and m_innerData->m_terrTypeButton->is_pressed())
 		return true;
@@ -1126,7 +1126,7 @@ T* GDN_TheWorld_Edit::createControl(godot::Node* parent, std::string name, godot
 	return control;
 }
 
-void GDN_TheWorld_Edit::deinit(void)
+void GDN_TheWorld_Edit::deinit()
 {
 	if (m_initialized)
 	{
@@ -1152,7 +1152,7 @@ void GDN_TheWorld_Edit::deinit(void)
 	}
 }
 
-void GDN_TheWorld_Edit::setSizeUI(void)
+void GDN_TheWorld_Edit::setSizeUI()
 {
 	set_anchor(godot::Side::SIDE_RIGHT, 1.0);
 	set_anchor(godot::Side::SIDE_LEFT, 1.0);
@@ -1453,7 +1453,7 @@ void GDN_TheWorld_Edit::resetPanelsOnQuadrantDeselection()
 	resetTerrainBoxTextures();
 }
 
-void GDN_TheWorld_Edit::resetSeed(void)
+void GDN_TheWorld_Edit::resetSeed()
 {
 	m_innerData->m_seed->set_text("");
 	m_innerData->m_seed->set_editable(false);
@@ -1465,7 +1465,7 @@ void GDN_TheWorld_Edit::setSeed(int seed)
 	m_innerData->m_seed->set_editable(true);
 }
 
-int GDN_TheWorld_Edit::seed(void)
+int GDN_TheWorld_Edit::seed()
 {
 	std::string s(m_innerData->m_seed->get_text().utf8().get_data());
 	int ret = 0;
@@ -1474,7 +1474,7 @@ int GDN_TheWorld_Edit::seed(void)
 	return ret;
 }
 
-void GDN_TheWorld_Edit::resetFrequency(void)
+void GDN_TheWorld_Edit::resetFrequency()
 {
 	m_innerData->m_frequency->set_text("");
 	m_innerData->m_frequency->set_editable(false);
@@ -1486,7 +1486,7 @@ void GDN_TheWorld_Edit::setFrequency(float frequency)
 	m_innerData->m_frequency->set_editable(true);
 }
 
-float GDN_TheWorld_Edit::frequency(void)
+float GDN_TheWorld_Edit::frequency()
 {
 	std::string s(m_innerData->m_frequency->get_text().utf8().get_data());
 	float ret = 0;
@@ -1495,7 +1495,7 @@ float GDN_TheWorld_Edit::frequency(void)
 	return ret;
 }
 
-void GDN_TheWorld_Edit::resetOctaves(void)
+void GDN_TheWorld_Edit::resetOctaves()
 {
 	m_innerData->m_fractalOctaves->set_text("");
 	m_innerData->m_fractalOctaves->set_editable(false);
@@ -1507,7 +1507,7 @@ void GDN_TheWorld_Edit::setOctaves(int octaves)
 	m_innerData->m_fractalOctaves->set_editable(true);
 }
 
-int GDN_TheWorld_Edit::octaves(void)
+int GDN_TheWorld_Edit::octaves()
 {
 	std::string s(m_innerData->m_fractalOctaves->get_text().utf8().get_data());
 	int ret = 0;
@@ -1516,7 +1516,7 @@ int GDN_TheWorld_Edit::octaves(void)
 	return ret;
 }
 
-void GDN_TheWorld_Edit::resetLacunarity(void)
+void GDN_TheWorld_Edit::resetLacunarity()
 {
 	m_innerData->m_fractalLacunarity->set_text("");
 	m_innerData->m_fractalLacunarity->set_editable(false);
@@ -1528,7 +1528,7 @@ void GDN_TheWorld_Edit::setLacunarity(float lacunarity)
 	m_innerData->m_fractalLacunarity->set_editable(true);
 }
 
-float GDN_TheWorld_Edit::lacunarity(void)
+float GDN_TheWorld_Edit::lacunarity()
 {
 	std::string s(m_innerData->m_fractalLacunarity->get_text().utf8().get_data());
 	float ret = 0;
@@ -1537,7 +1537,7 @@ float GDN_TheWorld_Edit::lacunarity(void)
 	return ret;
 }
 
-void GDN_TheWorld_Edit::resetGain(void)
+void GDN_TheWorld_Edit::resetGain()
 {
 	m_innerData->m_fractalGain->set_text("");
 	m_innerData->m_fractalGain->set_editable(false);
@@ -1549,7 +1549,7 @@ void GDN_TheWorld_Edit::setGain(float gain)
 	m_innerData->m_fractalGain->set_editable(true);
 }
 
-float GDN_TheWorld_Edit::gain(void)
+float GDN_TheWorld_Edit::gain()
 {
 	std::string s(m_innerData->m_fractalGain->get_text().utf8().get_data());
 	float ret = 0;
@@ -1558,7 +1558,7 @@ float GDN_TheWorld_Edit::gain(void)
 	return ret;
 }
 
-void GDN_TheWorld_Edit::resetWeightedStrength(void)
+void GDN_TheWorld_Edit::resetWeightedStrength()
 {
 	m_innerData->m_fractalWeightedStrength->set_text("");
 	m_innerData->m_fractalWeightedStrength->set_editable(false);
@@ -1570,7 +1570,7 @@ void GDN_TheWorld_Edit::setWeightedStrength(float weightedStrength)
 	m_innerData->m_fractalWeightedStrength->set_editable(true);
 }
 
-float GDN_TheWorld_Edit::weightedStrength(void)
+float GDN_TheWorld_Edit::weightedStrength()
 {
 	std::string s(m_innerData->m_fractalWeightedStrength->get_text().utf8().get_data());
 	float ret = 0;
@@ -1579,7 +1579,7 @@ float GDN_TheWorld_Edit::weightedStrength(void)
 	return ret;
 }
 
-void GDN_TheWorld_Edit::resetPingPongStrength(void)
+void GDN_TheWorld_Edit::resetPingPongStrength()
 {
 	m_innerData->m_fractalPingPongStrength->set_text("");
 	m_innerData->m_fractalPingPongStrength->set_editable(false);
@@ -1591,7 +1591,7 @@ void GDN_TheWorld_Edit::setPingPongStrength(float pingPongStrength)
 	m_innerData->m_fractalPingPongStrength->set_editable(true);
 }
 
-float GDN_TheWorld_Edit::pingPongStrength(void)
+float GDN_TheWorld_Edit::pingPongStrength()
 {
 	std::string s(m_innerData->m_fractalPingPongStrength->get_text().utf8().get_data());
 	float ret = 0;
@@ -1600,7 +1600,7 @@ float GDN_TheWorld_Edit::pingPongStrength(void)
 	return ret;
 }
 
-void GDN_TheWorld_Edit::resetAmplitudeBlendFactor(void)
+void GDN_TheWorld_Edit::resetAmplitudeBlendFactor()
 {
 	m_innerData->m_amplitudeBlendFactor->set_text("");
 	m_innerData->m_amplitudeBlendFactor->set_editable(false);
@@ -1612,7 +1612,7 @@ void GDN_TheWorld_Edit::setAmplitudeBlendFactor(float amplitudeBlendFactor)
 	m_innerData->m_amplitudeBlendFactor->set_editable(true);
 }
 
-bool GDN_TheWorld_Edit::amplitudeBlendFactorValid(void)
+bool GDN_TheWorld_Edit::amplitudeBlendFactorValid()
 {
 	if (strlen(m_innerData->m_amplitudeBlendFactor->get_text().utf8().get_data()) > 0)
 		return true;
@@ -1620,7 +1620,7 @@ bool GDN_TheWorld_Edit::amplitudeBlendFactorValid(void)
 		return false;
 }
 
-float GDN_TheWorld_Edit::amplitudeBlendFactor(void)
+float GDN_TheWorld_Edit::amplitudeBlendFactor()
 {
 	std::string s(m_innerData->m_amplitudeBlendFactor->get_text().utf8().get_data());
 	float ret = 0;
@@ -1629,7 +1629,7 @@ float GDN_TheWorld_Edit::amplitudeBlendFactor(void)
 	return ret;
 }
 
-void GDN_TheWorld_Edit::resetBlendingCycles(void)
+void GDN_TheWorld_Edit::resetBlendingCycles()
 {
 	m_innerData->m_blendCycles->set_text("");
 	m_innerData->m_blendCycles->set_editable(false);
@@ -1641,7 +1641,7 @@ void GDN_TheWorld_Edit::setBlendingCycles(size_t blendingCycles)
 	m_innerData->m_blendCycles->set_editable(true);
 }
 
-size_t GDN_TheWorld_Edit::blendingCycles(void)
+size_t GDN_TheWorld_Edit::blendingCycles()
 {
 	std::string s(m_innerData->m_blendCycles->get_text().utf8().get_data());
 	size_t ret = 0;
@@ -1650,7 +1650,7 @@ size_t GDN_TheWorld_Edit::blendingCycles(void)
 	return ret;
 }
 
-void GDN_TheWorld_Edit::resetBlendingBendingFactor(void)
+void GDN_TheWorld_Edit::resetBlendingBendingFactor()
 {
 	m_innerData->m_blendingBendingFactor->set_text("");
 	m_innerData->m_blendingBendingFactor->set_editable(false);
@@ -1662,7 +1662,7 @@ void GDN_TheWorld_Edit::setBlendingBendingFactor(float blendingBendingFactor)
 	m_innerData->m_blendingBendingFactor->set_editable(true);
 }
 
-float GDN_TheWorld_Edit::blendingBendingFactor(void)
+float GDN_TheWorld_Edit::blendingBendingFactor()
 {
 	std::string s(m_innerData->m_blendingBendingFactor->get_text().utf8().get_data());
 	float ret = 0;
@@ -1671,7 +1671,7 @@ float GDN_TheWorld_Edit::blendingBendingFactor(void)
 	return ret;
 }
 
-void GDN_TheWorld_Edit::resetMinRandomBendingExtension(void)
+void GDN_TheWorld_Edit::resetMinRandomBendingExtension()
 {
 	m_innerData->m_minRandomBendingExtension->set_text("");
 	m_innerData->m_minRandomBendingExtension->set_editable(false);
@@ -1683,7 +1683,7 @@ void GDN_TheWorld_Edit::setMinRandomBendingExtension(float minRandomBendingExten
 	m_innerData->m_minRandomBendingExtension->set_editable(true);
 }
 
-float GDN_TheWorld_Edit::minRandomBendingExtension(void)
+float GDN_TheWorld_Edit::minRandomBendingExtension()
 {
 	std::string s(m_innerData->m_minRandomBendingExtension->get_text().utf8().get_data());
 	float ret = 0;
@@ -1692,7 +1692,7 @@ float GDN_TheWorld_Edit::minRandomBendingExtension(void)
 	return ret;
 }
 
-void GDN_TheWorld_Edit::resetMaxRandomBendingExtension(void)
+void GDN_TheWorld_Edit::resetMaxRandomBendingExtension()
 {
 	m_innerData->m_maxRandomBendingExtension->set_text("");
 	m_innerData->m_maxRandomBendingExtension->set_editable(false);
@@ -1704,7 +1704,7 @@ void GDN_TheWorld_Edit::setMaxRandomBendingExtension(float maxRandomBendingExten
 	m_innerData->m_maxRandomBendingExtension->set_editable(true);
 }
 
-float GDN_TheWorld_Edit::maxRandomBendingExtension(void)
+float GDN_TheWorld_Edit::maxRandomBendingExtension()
 {
 	std::string s(m_innerData->m_maxRandomBendingExtension->get_text().utf8().get_data());
 	float ret = 0;
@@ -1713,7 +1713,7 @@ float GDN_TheWorld_Edit::maxRandomBendingExtension(void)
 	return ret;
 }
 
-void GDN_TheWorld_Edit::resetAmplitude(void)
+void GDN_TheWorld_Edit::resetAmplitude()
 {
 	m_innerData->m_amplitudeLabel->set_text("");
 	m_innerData->m_amplitudeLabel->set_editable(false);
@@ -1725,7 +1725,7 @@ void GDN_TheWorld_Edit::setAmplitude(unsigned int amplitude)
 	m_innerData->m_amplitudeLabel->set_editable(true);
 }
 
-unsigned int GDN_TheWorld_Edit::amplitude(void)
+unsigned int GDN_TheWorld_Edit::amplitude()
 {
 	std::string s(m_innerData->m_amplitudeLabel->get_text().utf8().get_data());
 	unsigned int ret = 0;
@@ -1734,7 +1734,7 @@ unsigned int GDN_TheWorld_Edit::amplitude(void)
 	return ret;
 }
 
-void GDN_TheWorld_Edit::resetScaleFactor(void)
+void GDN_TheWorld_Edit::resetScaleFactor()
 {
 	m_innerData->m_scaleFactorLabel->set_text("");
 	m_innerData->m_scaleFactorLabel->set_editable(false);
@@ -1746,7 +1746,7 @@ void GDN_TheWorld_Edit::setScaleFactor(float scaleFactor)
 	m_innerData->m_scaleFactorLabel->set_editable(true);
 }
 
-float GDN_TheWorld_Edit::scaleFactor(void)
+float GDN_TheWorld_Edit::scaleFactor()
 {
 	std::string s(m_innerData->m_scaleFactorLabel->get_text().utf8().get_data());
 	float ret = 0;
@@ -1755,7 +1755,7 @@ float GDN_TheWorld_Edit::scaleFactor(void)
 	return ret;
 }
 
-void GDN_TheWorld_Edit::resetIgnoreDesideredMinHeight(void)
+void GDN_TheWorld_Edit::resetIgnoreDesideredMinHeight()
 {
 	m_innerData->m_ignoreDesideredMinHeightLabel->set_pressed(false);
 	m_innerData->m_ignoreDesideredMinHeightLabel->set_disabled(true);
@@ -1767,12 +1767,12 @@ void GDN_TheWorld_Edit::setIgnoreDesideredMinHeight(bool ignoreDesideredMinHeigh
 	m_innerData->m_ignoreDesideredMinHeightLabel->set_disabled(false);
 }
 
-bool GDN_TheWorld_Edit::ignoreDesideredMinHeight(void)
+bool GDN_TheWorld_Edit::ignoreDesideredMinHeight()
 {
 	return m_innerData->m_ignoreDesideredMinHeightLabel->is_pressed();
 }
 
-void GDN_TheWorld_Edit::resetDesideredMinHeight(void) const
+void GDN_TheWorld_Edit::resetDesideredMinHeight() const
 {
 	m_innerData->m_desideredMinHeightLabel->set_text("");
 	m_innerData->m_desideredMinHeightLabel->set_editable(false);
@@ -1784,7 +1784,7 @@ void GDN_TheWorld_Edit::setDesideredMinHeight(float desideredMinHeight)
 	m_innerData->m_desideredMinHeightLabel->set_editable(true);
 }
 
-float GDN_TheWorld_Edit::desideredMinHeight(void)
+float GDN_TheWorld_Edit::desideredMinHeight()
 {
 	std::string s(m_innerData->m_desideredMinHeightLabel->get_text().utf8().get_data());
 	float ret = 0;
@@ -1793,7 +1793,7 @@ float GDN_TheWorld_Edit::desideredMinHeight(void)
 	return ret;
 }
 
-void GDN_TheWorld_Edit::resetPostGenerateElevation(void)
+void GDN_TheWorld_Edit::resetPostGenerateElevation()
 {
 	m_innerData->m_postGenerateElevationLabel->set_text("");
 	m_innerData->m_postGenerateElevationLabel->set_editable(false);
@@ -1805,7 +1805,7 @@ void GDN_TheWorld_Edit::setPostGenerateElevation(float postGenerateElevation)
 	m_innerData->m_postGenerateElevationLabel->set_editable(true);
 }
 
-float GDN_TheWorld_Edit::postGenerateElevation(void)
+float GDN_TheWorld_Edit::postGenerateElevation()
 {
 	std::string s(m_innerData->m_postGenerateElevationLabel->get_text().utf8().get_data());
 	float ret = 0;
@@ -1814,7 +1814,7 @@ float GDN_TheWorld_Edit::postGenerateElevation(void)
 	return ret;
 }
 
-void GDN_TheWorld_Edit::resetSlopeVerticalFactor(void)
+void GDN_TheWorld_Edit::resetSlopeVerticalFactor()
 {
 	m_innerData->m_slopeVerticalFactor->set_text("");
 	m_innerData->m_slopeVerticalFactor->set_editable(false);
@@ -1826,7 +1826,7 @@ void GDN_TheWorld_Edit::setSlopeVerticalFactor(float value)
 	m_innerData->m_slopeVerticalFactor->set_editable(true);
 }
 
-float GDN_TheWorld_Edit::slopeVerticalFactor(void)
+float GDN_TheWorld_Edit::slopeVerticalFactor()
 {
 	std::string s(m_innerData->m_slopeVerticalFactor->get_text().utf8().get_data());
 	float ret = 0;
@@ -1835,7 +1835,7 @@ float GDN_TheWorld_Edit::slopeVerticalFactor(void)
 	return ret;
 }
 
-void GDN_TheWorld_Edit::resetSlopeFlatFactor(void)
+void GDN_TheWorld_Edit::resetSlopeFlatFactor()
 {
 	m_innerData->m_slopeFlatFactor->set_text("");
 	m_innerData->m_slopeFlatFactor->set_editable(false);
@@ -1847,7 +1847,7 @@ void GDN_TheWorld_Edit::setSlopeFlatFactor(float value)
 	m_innerData->m_slopeFlatFactor->set_editable(true);
 }
 
-float GDN_TheWorld_Edit::slopeFlatFactor(void)
+float GDN_TheWorld_Edit::slopeFlatFactor()
 {
 	std::string s(m_innerData->m_slopeFlatFactor->get_text().utf8().get_data());
 	float ret = 0;
@@ -1856,7 +1856,7 @@ float GDN_TheWorld_Edit::slopeFlatFactor(void)
 	return ret;
 }
 
-void GDN_TheWorld_Edit::resetDirtOnRocksFactor(void)
+void GDN_TheWorld_Edit::resetDirtOnRocksFactor()
 {
 	m_innerData->m_dirtOnRocksFactor->set_text("");
 	m_innerData->m_dirtOnRocksFactor->set_editable(false);
@@ -1868,7 +1868,7 @@ void GDN_TheWorld_Edit::setDirtOnRocksFactor(float value)
 	m_innerData->m_dirtOnRocksFactor->set_editable(true);
 }
 
-float GDN_TheWorld_Edit::dirtOnRocksFactor(void)
+float GDN_TheWorld_Edit::dirtOnRocksFactor()
 {
 	std::string s(m_innerData->m_dirtOnRocksFactor->get_text().utf8().get_data());
 	float ret = 0;
@@ -1919,7 +1919,7 @@ float GDN_TheWorld_Edit::dirtOnRocksFactor(void)
 //	return ret;
 //}
 
-void GDN_TheWorld_Edit::resetSplatMapMode(void)
+void GDN_TheWorld_Edit::resetSplatMapMode()
 {
 	m_innerData->m_splatMapMode->set_text("");
 	m_innerData->m_splatMapMode->set_editable(false);
@@ -1931,7 +1931,7 @@ void GDN_TheWorld_Edit::setSplatMapMode(size_t value)
 	m_innerData->m_splatMapMode->set_editable(true);
 }
 
-size_t GDN_TheWorld_Edit::splatMapMode(void)
+size_t GDN_TheWorld_Edit::splatMapMode()
 {
 	
 	std::string s(m_innerData->m_splatMapMode->get_text().utf8().get_data());
@@ -1941,7 +1941,7 @@ size_t GDN_TheWorld_Edit::splatMapMode(void)
 	return ret;
 }
 
-void GDN_TheWorld_Edit::resetGroundLayout(void)
+void GDN_TheWorld_Edit::resetGroundLayout()
 {
 	m_innerData->m_groundLayout->set_text("");
 	m_innerData->m_groundLayout->set_editable(false);
@@ -1953,12 +1953,12 @@ void GDN_TheWorld_Edit::setGroundLayout(std::string layout)
 	m_innerData->m_groundLayout->set_editable(true);
 }
 
-std::string GDN_TheWorld_Edit::groundLayout(void)
+std::string GDN_TheWorld_Edit::groundLayout()
 {
 	return m_innerData->m_groundLayout->get_text().utf8().get_data();
 }
 
-void GDN_TheWorld_Edit::resetTerrainBoxTextures(void)
+void GDN_TheWorld_Edit::resetTerrainBoxTextures()
 {
 	godot::Ref<godot::Texture2D> t;
 	m_innerData->m_lowElevationTex->set_texture(t);
@@ -1973,7 +1973,7 @@ void GDN_TheWorld_Edit::setMinHeight(float minHeight)
 	m_infoLabelTextChanged = true;
 }
 
-void GDN_TheWorld_Edit::resetSelectedTerrainType(void)
+void GDN_TheWorld_Edit::resetSelectedTerrainType()
 {
 	godot::Ref<godot::Texture2D> emptyTexture;
 	m_innerData->m_terrTypeButton->set_button_icon(emptyTexture);
@@ -2102,7 +2102,7 @@ void GDN_TheWorld_Edit::setMouseHitPos(godot::Vector3 mouseHitPos)
 	}
 }
 
-QuadTree* GDN_TheWorld_Edit::getQuadrantHit(void) const
+QuadTree* GDN_TheWorld_Edit::getQuadrantHit() const
 {
 	if (m_innerData != nullptr)
 		return m_innerData->m_quadTreeHit;
@@ -2179,7 +2179,7 @@ void GDN_TheWorld_Edit::getQuadrantsToBlend(std::list<TheWorld_Utils::QuadrantPo
 	}
 }
 
-size_t GDN_TheWorld_Edit::getNumQuadrantsToBlend(void)
+size_t GDN_TheWorld_Edit::getNumQuadrantsToBlend()
 {
 	std::lock_guard<std::recursive_mutex> lock(m_innerData->m_mtxMapQuadrantsToBlend);
 	return m_innerData->m_mapQuadrantsToBlend.size();
@@ -2225,7 +2225,7 @@ void GDN_TheWorld_Edit::refreshNumToSaveUpload(size_t& numToSave, size_t& numToU
 	setNumQuadrantLocked(numLocked);
 }
 
-void GDN_TheWorld_Edit::_init(void)
+void GDN_TheWorld_Edit::_init()
 {
 	//Cannot find Globals pointer as current node is not yet in the scene
 	//godot::UtilityFunctions::print("GDN_TheWorld_Edit::Init");
@@ -2233,7 +2233,7 @@ void GDN_TheWorld_Edit::_init(void)
 	set_name(THEWORLD_EDIT_MODE_UI_CONTROL_NAME);
 }
 
-void GDN_TheWorld_Edit::_ready(void)
+void GDN_TheWorld_Edit::_ready()
 {
 	//Cannot find Globals pointer as current node is not yet in the scene
 	//godot::UtilityFunctions::print("GDN_TheWorld_Edit::_ready");
@@ -2250,7 +2250,7 @@ void GDN_TheWorld_Edit::_ready(void)
 	m_ready = true;
 }
 
-void GDN_TheWorld_Edit::controlNeedResize(void)
+void GDN_TheWorld_Edit::controlNeedResize()
 {
 	m_controlNeedResize = true;
 }
@@ -2366,7 +2366,7 @@ void GDN_TheWorld_Edit::_notification(int p_what)
 	}
 }
 
-godot::Size2 GDN_TheWorld_Edit::getTerrainScrolledPanelSize(void)
+godot::Size2 GDN_TheWorld_Edit::getTerrainScrolledPanelSize()
 {
 	//return godot::Size2(0, 400);
 	
@@ -3010,7 +3010,7 @@ void GDN_TheWorld_Edit::changeTextureAction()
 	quadTreeSel->getQuadrant()->southEastQuadrantData().initialized(false);
 }
 
-godot::Window* GDN_TheWorld_Edit::initSelTexturePanel(void)
+godot::Window* GDN_TheWorld_Edit::initSelTexturePanel()
 {
 	m_innerData->m_selTexturePanel->m_textureItems.clear();
 	
@@ -3087,7 +3087,7 @@ godot::Window* GDN_TheWorld_Edit::initSelTexturePanel(void)
 	return wnd;
 }
 
-void GDN_TheWorld_Edit::expandServerInfoPanel(void)
+void GDN_TheWorld_Edit::expandServerInfoPanel()
 {
 	bool visible = m_innerData->m_serverInfoVBoxContainer->is_visible();
 	if (not visible)
@@ -3098,7 +3098,7 @@ void GDN_TheWorld_Edit::expandServerInfoPanel(void)
 	}
 }
 
-void GDN_TheWorld_Edit::compressServerInfoPanel(void)
+void GDN_TheWorld_Edit::compressServerInfoPanel()
 {
 	if (m_innerData->m_serverInfoVBoxContainer->is_visible())
 	{
@@ -3113,7 +3113,7 @@ void GDN_TheWorld_Edit::compressServerInfoPanel(void)
 //	m_innerData->m_allCheckBox->set_pressed(allChecked);
 //}
 
-void GDN_TheWorld_Edit::expandTerrainGenerationPanel(void)
+void GDN_TheWorld_Edit::expandTerrainGenerationPanel()
 {
 	if (not m_innerData->m_terrGenerationVBoxContainer->is_visible())
 	{
@@ -3123,7 +3123,7 @@ void GDN_TheWorld_Edit::expandTerrainGenerationPanel(void)
 	}
 }
 
-void GDN_TheWorld_Edit::compressTerrainGenerationPanel(void)
+void GDN_TheWorld_Edit::compressTerrainGenerationPanel()
 {
 	if (m_innerData->m_terrGenerationVBoxContainer->is_visible())
 	{
@@ -3677,7 +3677,7 @@ void GDN_TheWorld_Edit::toggledSignalManager(const bool pressed, godot::Object* 
 	//}
 }
 
-void GDN_TheWorld_Edit::editModeStopAction(void)
+void GDN_TheWorld_Edit::editModeStopAction()
 {
 	if (!m_actionInProgress)
 		return;
@@ -3685,7 +3685,7 @@ void GDN_TheWorld_Edit::editModeStopAction(void)
 	m_actionStopRequested = true;
 }
 
-void GDN_TheWorld_Edit::editModeResetAction(void)
+void GDN_TheWorld_Edit::editModeResetAction()
 {
 	std::lock_guard<std::recursive_mutex> lock(m_innerData->m_mtxMapQuadToSave);
 
@@ -3717,7 +3717,7 @@ void GDN_TheWorld_Edit::editModeResetAction(void)
 	m_actionInProgress = false;
 }
 
-void GDN_TheWorld_Edit::editModeReloadShader(void)
+void GDN_TheWorld_Edit::editModeReloadShader()
 {
 	//bool allCheched = m_innerData->m_allCheckBox->is_pressed();
 	bool allCheched = false;
@@ -3728,7 +3728,7 @@ void GDN_TheWorld_Edit::editModeReloadShader(void)
 		m_viewer->ReloadSelectedQuadrantShaderRequired(true);
 }
 
-void GDN_TheWorld_Edit::editModeSaveAction(void)
+void GDN_TheWorld_Edit::editModeSaveAction()
 {
 	if (m_actionInProgress)
 		return;
@@ -3738,11 +3738,11 @@ void GDN_TheWorld_Edit::editModeSaveAction(void)
 	setElapsed(0, true);
 	setNote1(0);
 
-	std::function<void(void)> f = std::bind(&GDN_TheWorld_Edit::editModeSave, this);
+	std::function<void()> f = std::bind(&GDN_TheWorld_Edit::editModeSave, this);
 	m_tp.QueueJob(f);
 }
 
-size_t GDN_TheWorld_Edit::numQuadrantsRequiringMapModding(void)
+size_t GDN_TheWorld_Edit::numQuadrantsRequiringMapModding()
 {
 	std::lock_guard<std::recursive_mutex> lock(m_viewer->getMainProcessingMutex());
 	
@@ -3764,7 +3764,7 @@ size_t GDN_TheWorld_Edit::numQuadrantsRequiringMapModding(void)
 	return num;
 }
 
-void GDN_TheWorld_Edit::editModeSave(void)
+void GDN_TheWorld_Edit::editModeSave()
 {
 	size_t num = numQuadrantsRequiringMapModding();
 	if (num > 0)
@@ -3864,7 +3864,7 @@ void GDN_TheWorld_Edit::editModeSave(void)
 	setMessage(godot::String("Completed!"), true);
 }
 
-void GDN_TheWorld_Edit::editModeUploadAction(void)
+void GDN_TheWorld_Edit::editModeUploadAction()
 {
 	if (m_actionInProgress)
 		return;
@@ -3874,7 +3874,7 @@ void GDN_TheWorld_Edit::editModeUploadAction(void)
 	setElapsed(0, true);
 	setNote1(0);
 
-	std::function<void(void)> f = std::bind(&GDN_TheWorld_Edit::editModeUpload, this);
+	std::function<void()> f = std::bind(&GDN_TheWorld_Edit::editModeUpload, this);
 	m_tp.QueueJob(f);
 }
 
@@ -4150,7 +4150,7 @@ void GDN_TheWorld_Edit::editModeUploadMapQuadrantOverrides(GDN_TheWorld_Map* map
 	setMessage(godot::String("Completed!"), true);
 }
 
-void GDN_TheWorld_Edit::editModeUpload(void)
+void GDN_TheWorld_Edit::editModeUpload()
 {
 	size_t num = numQuadrantsRequiringMapModding();
 	if (num > 0)
@@ -4176,7 +4176,7 @@ void GDN_TheWorld_Edit::editModeUpload(void)
 	m_editorUploadInProgress = false;
 }
 
-void GDN_TheWorld_Edit::editModeGenerateAction(void)
+void GDN_TheWorld_Edit::editModeGenerateAction()
 {
 	if (m_actionInProgress)
 		return;
@@ -4186,11 +4186,11 @@ void GDN_TheWorld_Edit::editModeGenerateAction(void)
 	setElapsed(0, true);
 	setNote1(0);
 
-	std::function<void(void)> f = std::bind(&GDN_TheWorld_Edit::editModeGenerate, this);
+	std::function<void()> f = std::bind(&GDN_TheWorld_Edit::editModeGenerate, this);
 	m_tp.QueueJob(f);
 }
 
-void GDN_TheWorld_Edit::editModeSetTerrType(void)
+void GDN_TheWorld_Edit::editModeSetTerrType()
 {
 	// signal "pressed"
 	int64_t id = m_innerData->m_terrTypeOptionButton->get_selected_id();
@@ -4211,7 +4211,7 @@ void GDN_TheWorld_Edit::editModeSetTerrType(void)
 	}
 }
 
-void GDN_TheWorld_Edit::editModeGenerate(void)
+void GDN_TheWorld_Edit::editModeGenerate()
 {
 	bool holdBlending = GDN_TheWorld_Edit::holdBlending();
 
@@ -4670,12 +4670,12 @@ void GDN_TheWorld_Edit::editModeGenerate(void)
 	terrainDataLocked(false);
 }
 
-bool GDN_TheWorld_Edit::checkBlend(void)
+bool GDN_TheWorld_Edit::checkBlend()
 {
 	return m_innerData->m_checkBlend->is_pressed();
 }
 
-bool GDN_TheWorld_Edit::autoBlendPermitted(void)
+bool GDN_TheWorld_Edit::autoBlendPermitted()
 {
 	return m_innerData->m_autoBlendCheckBox->is_pressed();
 }
@@ -5196,7 +5196,7 @@ bool GDN_TheWorld_Edit::blendAction(TheWorld_Utils::QuadrantPos blendingPos,
 	}
 	else
 	{
-		std::function<void(void)> f = std::bind(&GDN_TheWorld_Edit::blendExecution, this,
+		std::function<void()> f = std::bind(&GDN_TheWorld_Edit::blendExecution, this,
 			lockHolder,
 			northPosLockHolder,
 			southPosLockHolder,
@@ -5217,7 +5217,7 @@ bool GDN_TheWorld_Edit::blendAction(TheWorld_Utils::QuadrantPos blendingPos,
 	return processed;
 }
 
-bool GDN_TheWorld_Edit::uploadToServerInProgress(void) const
+bool GDN_TheWorld_Edit::uploadToServerInProgress() const
 {
 	if (m_editorUploadInProgress or m_uploadModifiedWorldQuadrantsInProgress or m_uploadMapQuadrantOverridesInProgress)
 		return true;
@@ -5506,7 +5506,7 @@ void GDN_TheWorld_Edit::manageSaveAndUploadAfterBlending(Quadrant* quadrant)
 	}
 }
 
-void GDN_TheWorld_Edit::editModeBlendAction(void)
+void GDN_TheWorld_Edit::editModeBlendAction()
 {
 	if (m_actionInProgress)
 		return;
@@ -5516,11 +5516,11 @@ void GDN_TheWorld_Edit::editModeBlendAction(void)
 	setElapsed(0, true);
 	setNote1(0);
 
-	std::function<void(void)> f = std::bind(&GDN_TheWorld_Edit::editModeBlend, this);
+	std::function<void()> f = std::bind(&GDN_TheWorld_Edit::editModeBlend, this);
 	m_tp.QueueJob(f);
 }
 
-void GDN_TheWorld_Edit::editModeBlend(void)
+void GDN_TheWorld_Edit::editModeBlend()
 {
 	m_viewer->getMainProcessingMutex().lock();
 	if (m_actionClock.counterStarted())

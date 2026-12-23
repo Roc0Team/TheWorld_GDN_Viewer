@@ -13,47 +13,47 @@ namespace godot
 	{
 	public:
 		Collider(QuadTree* quadTree);
-		~Collider(void);
+		~Collider();
 
 		void init(Node* attachedNode, uint32_t layer, uint32_t mask);
-		void deinit(void);
+		void deinit();
 
-		void enterWorld(void);
-		void exitWorld(void);
-		void enable(void);
-		void disable(void);
-		[[nodiscard]] bool colliderEnabled(void) const;
+		void enterWorld();
+		void exitWorld();
+		void enable();
+		void disable();
+		[[nodiscard]] bool colliderEnabled() const;
 		bool setData(bool hiResData);
 		void updateTransform(float gridStepInWU);
-		void onGlobalTransformChanged(void);
-		void onCameraTransformChanged(void);
+		void onGlobalTransformChanged();
+		void onCameraTransformChanged();
 		void setTransform(Transform3D t) const;
-		Transform3D getTransform(void) const;
-		[[nodiscard]] bool hasData(void) const
+		Transform3D getTransform() const;
+		[[nodiscard]] bool hasData() const
 		{
 			if (m_initialized && m_hasData)
 				return true;
 			else
 				return false;
 		}
-		[[nodiscard]] bool hasHiResData(void) const
+		[[nodiscard]] bool hasHiResData() const
 		{
 			if (m_initialized && m_hasData && m_hasHiResData)
 				return true;
 			else
 				return false;
 		}
-		[[nodiscard]] bool initialized(void) const
+		[[nodiscard]] bool initialized() const
 		{
 			return m_initialized;
 		}
-		[[nodiscard]] bool worldEntered(void) const
+		[[nodiscard]] bool worldEntered() const
 		{
 			return m_worldEntered;
 		}
 
 	private:
-		[[nodiscard]] inline float getColliderAltitude(void) const;
+		[[nodiscard]] inline float getColliderAltitude() const;
 
 	private:
 		bool m_initialized;

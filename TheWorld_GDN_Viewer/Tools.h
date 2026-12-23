@@ -32,9 +32,9 @@ namespace godot
 		~GDN_TheWorld_ShaderTexture();
 
 		void init(Node* parent, godot::Vector2i size, std::string shaderPath);
-		void deinit(void);
-		godot::Ref<godot::ViewportTexture> getTexture(void);
-		godot::Ref<godot::ShaderMaterial> getMaterial(void);
+		void deinit();
+		godot::Ref<godot::ViewportTexture> getTexture();
+		godot::Ref<godot::ShaderMaterial> getMaterial();
 
 	private:
 		godot::SubViewport* m_subviewport = nullptr;
@@ -51,7 +51,7 @@ namespace godot
 
 		static void _bind_methods();
 
-		virtual void _ready(void) override;
+		virtual void _ready() override;
 		virtual void _process(double _delta) override;
 
 		void set_viewer(GDN_TheWorld_Viewer* viewer)
@@ -146,7 +146,7 @@ namespace godot
 
 		static void _bind_methods();
 
-		virtual void _ready(void) override;
+		virtual void _ready() override;
 		virtual void _process(double _delta) override;
 
 		int32_t addLine(godot::Vector3 start, godot::Vector3 end, std::string labelText = "@", bool label3d = true, bool label2d = false, enum Drawing::LabelPos labelPos = Drawing::LabelPos::not_set, float label3dOffset = -1, godot::Vector2i label2dOffset = godot::Vector2i(0, 0), godot::Color c = godot::Color(0.0f, 0.0f, 0.0f, 0.0f));

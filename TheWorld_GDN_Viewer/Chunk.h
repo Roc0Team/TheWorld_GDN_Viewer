@@ -301,7 +301,7 @@ namespace godot
 		class TransformChangedChunkAction : public ChunkAction
 		{
 		public:
-			TransformChangedChunkAction(void) {}
+			TransformChangedChunkAction() {}
 			virtual ~TransformChangedChunkAction() {}
 			virtual void exec(Chunk* chunk)
 			{
@@ -314,7 +314,7 @@ namespace godot
 		class DumpChunkAction : public ChunkAction
 		{
 		public:
-			DumpChunkAction(void) {}
+			DumpChunkAction() {}
 			virtual ~DumpChunkAction() {}
 			virtual void exec(Chunk* chunk)
 			{
@@ -415,19 +415,19 @@ namespace godot
 				//m_lod = pos.m_lod;
 				return *this;
 			}
-			[[nodiscard]] int getLod(void) const
+			[[nodiscard]] int getLod() const
 			{
 				return m_lod; 
 			}
-			[[nodiscard]] int getSlotPosX(void) const
+			[[nodiscard]] int getSlotPosX() const
 			{
 				return m_slotPosX; 
 			}
-			[[nodiscard]] int getSlotPosZ(void) const
+			[[nodiscard]] int getSlotPosZ() const
 			{
 				return m_slotPosZ; 
 			}
-			[[nodiscard]] std::string getIdStr(void) const
+			[[nodiscard]] std::string getIdStr() const
 			{
 				return "LOD:" + std::to_string(m_lod) + "-X:" + std::to_string(m_slotPosX) + "-Z:" + std::to_string(m_slotPosZ);
 			}
@@ -445,51 +445,51 @@ namespace godot
 		virtual ~Chunk();
 		
 		static enum QuadType getQuadType(enum ChunkType type);
-		[[nodiscard]] enum QuadType getOwnQuadType(void) const;
+		[[nodiscard]] enum QuadType getOwnQuadType() const;
 		void initVisual(godot::Ref<godot::Material>& mat);
 		//void initSeaVisual(godot::Ref<godot::Material>& seaMat);
-		void deinit(void);
+		void deinit();
 		void printDebugInfo(std::string method);
 
 		// Actions
-		virtual void enterWorld(void);
-		virtual void exitWorld(void);
-		virtual void onGlobalTransformChanged(void);
+		virtual void enterWorld();
+		virtual void exitWorld();
+		virtual void onGlobalTransformChanged();
 		virtual void setVisible(bool b);
 		virtual void setDebugContentVisible(bool b);
-		virtual void applyAABB(void);
+		virtual void applyAABB();
 		virtual void checkAndCalcAABB() = 0;
 		virtual bool containsSea() = 0;
 		//virtual void checkAndInitSeaVisual(godot::Ref<godot::Material>& seaMat);
-		virtual void dump(void);
+		virtual void dump();
 		virtual void setCameraPosInMap(Vector3 cameraPosInMap);
 		virtual void setDebugMode(enum GDN_TheWorld_Globals::ChunkDebugMode mode);
-		virtual void applyDebugMesh(void);
-		virtual Transform3D getDebugGlobalTransform(void);
-		virtual Transform3D getDebugGlobalTransformApplied(void);
-		virtual AABB getDebugMeshAABB(void) { return AABB(); };
-		virtual bool isMeshNull(void);
-		virtual bool isDebugMeshNull(void);
+		virtual void applyDebugMesh();
+		virtual Transform3D getDebugGlobalTransform();
+		virtual Transform3D getDebugGlobalTransformApplied();
+		virtual AABB getDebugMeshAABB() { return AABB(); };
+		virtual bool isMeshNull();
+		virtual bool isDebugMeshNull();
 		virtual void refresh(bool isVisible);
-		virtual void terrainHeightsChanged(void);
-		virtual void seaInfoChanged(void);
+		virtual void terrainHeightsChanged();
+		virtual void seaInfoChanged();
 		virtual void setMaterial(Ref<Material>& mat);
 		virtual void update(bool isVisible);
 		virtual void setActive(bool b);
 
-		[[nodiscard]] bool isActive(void) const
+		[[nodiscard]] bool isActive() const
 		{
 			return m_active; 
 		}
-		[[nodiscard]] bool isVisible(void) const
+		[[nodiscard]] bool isVisible() const
 		{
 			return m_visible; 
 		}
-		[[nodiscard]] bool isDebugContentVisible(void) const
+		[[nodiscard]] bool isDebugContentVisible() const
 		{
 			return m_debugContentVisible; 
 		}
-		[[nodiscard]] bool isPendingUpdate(void) const
+		[[nodiscard]] bool isPendingUpdate() const
 		{
 			return m_pendingUpdate; 
 		}
@@ -497,7 +497,7 @@ namespace godot
 		{
 			m_pendingUpdate = b; 
 		}
-		[[nodiscard]] bool gotJustJoined(void) const
+		[[nodiscard]] bool gotJustJoined() const
 		{
 			return m_justJoined; 
 		}
@@ -505,46 +505,46 @@ namespace godot
 		{
 			m_justJoined = b; 
 		}
-		[[nodiscard]] int getLod(void) const
+		[[nodiscard]] int getLod() const
 		{
 			return m_lod; 
 		}
-		[[nodiscard]] int getSlotPosX(void) const
+		[[nodiscard]] int getSlotPosX() const
 		{
 			return m_slotPosX; 
 		}
-		[[nodiscard]] int getSlotPosZ(void) const
+		[[nodiscard]] int getSlotPosZ() const
 		{
 			return m_slotPosZ; 
 		}
-		std::string getIdStr(void)
+		std::string getIdStr()
 		{
 			return ChunkPos(m_slotPosX, m_slotPosZ, m_lod).getIdStr(); 
 		};
-		ChunkPos getPos(void)
+		ChunkPos getPos()
 		{
 			return ChunkPos(m_slotPosX, m_slotPosZ, m_lod); 
 		}
-		[[nodiscard]] float getChunkSizeInWUs(void) const
+		[[nodiscard]] float getChunkSizeInWUs() const
 		{
 			return m_chunkSizeInWUs;
 		}
-		AABB getAABB(void)
+		AABB getAABB()
 		{
 			checkAndCalcAABB();
 			return m_aabb;
 		};
 		//void getCameraPosInMap(Vector3& lastCameraPosInMap) const;
-		[[nodiscard]] bool isCameraVerticalOnChunk(void) const
+		[[nodiscard]] bool isCameraVerticalOnChunk() const
 		{
 			return m_isCameraVerticalOnChunk;
 		}
-		void resetCameraVerticalOnChunk(void)
+		void resetCameraVerticalOnChunk()
 		{
 			m_isCameraVerticalOnChunk = false;
 		}
-		Transform3D getGlobalTransform(void);
-		virtual Transform3D getGlobalTransformApplied(void);
+		Transform3D getGlobalTransform();
+		virtual Transform3D getGlobalTransformApplied();
 		void setPosInQuad(enum PosInQuad posInQuad, Quad* quad = nullptr) 
 		{
 			m_posInQuad = posInQuad;
@@ -553,50 +553,50 @@ namespace godot
 			else
 				m_quad = quad;
 		};
-		[[nodiscard]] enum PosInQuad getPosInQuad(void) const
+		[[nodiscard]] enum PosInQuad getPosInQuad() const
 		{
 			return m_posInQuad;
 		}
-		QuadTree* getQuadTree(void) 
+		QuadTree* getQuadTree()
 		{
 			return m_quadTree; 
 		};
-		bool isQuadTreeVisible(void);
-		[[nodiscard]] float getLowerXInWUsGlobal(void) const
+		bool isQuadTreeVisible();
+		[[nodiscard]] float getLowerXInWUsGlobal() const
 		{
 			return m_originXInWUsGlobal;
 		}
-		[[nodiscard]] float getLowerZInWUsGlobal(void) const
+		[[nodiscard]] float getLowerZInWUsGlobal() const
 		{
 			return m_originZInWUsGlobal;
 		}
 
-		[[nodiscard]] int getFirstWorldVertRow(void) const
+		[[nodiscard]] int getFirstWorldVertRow() const
 		{
 			return m_firstWorldVertRow;
 		}
-		[[nodiscard]] int getFirstWorldVertCol(void) const
+		[[nodiscard]] int getFirstWorldVertCol() const
 		{
 			return m_firstWorldVertCol;
 		}
-		[[nodiscard]] int getLastWorldVertRow(void) const
+		[[nodiscard]] int getLastWorldVertRow() const
 		{
 			return m_lastWorldVertRow;
 		}
-		[[nodiscard]] int getLastWorldVertCol(void) const
+		[[nodiscard]] int getLastWorldVertCol() const
 		{
 			return m_lastWorldVertCol;
 		}
-		void checkMouseHit(void);
+		void checkMouseHit();
 		bool checkHit(godot::Vector3 hit);
 		void setDistanceFromCamera(float distanceFromCamera);
-		[[nodiscard]] float getDistanceFromCamera(void) const;
-		Quad* getQuad(void)
+		[[nodiscard]] float getDistanceFromCamera() const;
+		Quad* getQuad()
 		{
 			return m_quad;
 		}
 		//godot::AABB getSeaAABB(void);
-		[[nodiscard]] enum ChunkType chunkType(void) const
+		[[nodiscard]] enum ChunkType chunkType() const
 		{
 			return m_chunkType;
 		}
@@ -663,8 +663,8 @@ namespace godot
 		TerrainChunk(int slotPosX, int slotPosZ, int lod, GDN_TheWorld_Viewer* viewer, QuadTree* quadTree, godot::Ref<godot::Material>& mat /*, godot::Ref<godot::Material>& seaMat*/);
 		virtual ~TerrainChunk();
 		
-		virtual void terrainHeightsChanged(void);
-		virtual void seaInfoChanged(void);
+		virtual void terrainHeightsChanged();
+		virtual void seaInfoChanged();
 		virtual bool containsSea();
 
 	protected:
@@ -680,25 +680,25 @@ namespace godot
 		DebugTerrainChunk(int slotPosX, int slotPosZ, int lod, GDN_TheWorld_Viewer* viewer, QuadTree* quadTree, godot::Ref<godot::Material>& mat /*, godot::Ref<godot::Material>& seaMat*/);
 		virtual ~DebugTerrainChunk();
 
-		virtual void enterWorld(void);
-		virtual void exitWorld(void);
-		virtual void onGlobalTransformChanged(void);
+		virtual void enterWorld();
+		virtual void exitWorld();
+		virtual void onGlobalTransformChanged();
 		virtual void setVisible(bool b);
 		virtual void setDebugContentVisible(bool b);
-		virtual void applyAABB(void);
+		virtual void applyAABB();
 		virtual void checkAndCalcDebugMeshAABB();
-		virtual void dump(void);
+		virtual void dump();
 		virtual void setCameraPosInMap(Vector3 cameraPosInMap);
 		virtual void setDebugMode(enum GDN_TheWorld_Globals::ChunkDebugMode mode);
-		virtual void applyDebugMesh(void);
+		virtual void applyDebugMesh();
 		//virtual Transform getGlobalTransformOfAABB(void);
-		virtual Transform3D getDebugGlobalTransform(void);
-		virtual Transform3D getDebugGlobalTransformApplied(void);
-		virtual AABB getDebugMeshAABB(void) { return m_debugMeshAABB; };
-		virtual bool isDebugMeshNull(void);
+		virtual Transform3D getDebugGlobalTransform();
+		virtual Transform3D getDebugGlobalTransformApplied();
+		virtual AABB getDebugMeshAABB() { return m_debugMeshAABB; };
+		virtual bool isDebugMeshNull();
 		virtual void refresh(bool isVisible);
-		virtual void terrainHeightsChanged(void);
-		virtual void seaInfoChanged(void);
+		virtual void terrainHeightsChanged();
+		virtual void seaInfoChanged();
 		virtual void update(bool isVisible);
 		virtual void setActive(bool b);
 
@@ -727,9 +727,9 @@ namespace godot
 		SeaChunk(int slotPosX, int slotPosZ, int lod, GDN_TheWorld_Viewer* viewer, QuadTree* quadTree, godot::Ref<godot::Material>& mat /*, godot::Ref<godot::Material>& seaMat*/);
 		virtual ~SeaChunk();
 
-		virtual void terrainHeightsChanged(void);
-		virtual void seaInfoChanged(void);
-		virtual bool containsSea(void);
+		virtual void terrainHeightsChanged();
+		virtual void seaInfoChanged();
+		virtual bool containsSea();
 
 	protected:
 		virtual void checkAndCalcAABB();

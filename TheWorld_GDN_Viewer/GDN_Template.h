@@ -18,13 +18,13 @@ namespace godot
 	public:
 		GDN_Template();
 		~GDN_Template();
-		void init(void);
-		void deinit(void);
+		void init();
+		void deinit();
 
 		//
 		// Godot Standard Functions
 		//
-		virtual void _ready(void) override;
+		virtual void _ready() override;
 		virtual void _process(double _delta) override;
 		virtual void _input(const Ref<InputEvent>& event) override;
 

@@ -65,12 +65,12 @@ MapQuadrantImage::~MapQuadrantImage()
 {
 }
 
-TheWorld_Utils::MeshCacheBuffer& MapQuadrantImage::getMeshCacheBuffer(void)
+TheWorld_Utils::MeshCacheBuffer& MapQuadrantImage::getMeshCacheBuffer()
 {
 	return m_cache;
 }
 
-std::time_t MapQuadrantImage::getRefreshTime(void)
+std::time_t MapQuadrantImage::getRefreshTime()
 {
 	std::time_t ret = -1;
 
@@ -84,7 +84,7 @@ std::time_t MapQuadrantImage::getRefreshTime(void)
 	return ret;		// -1 quadrant not intialized, 0 = empty quadrant, >0 = quadrant last refresh time
 }
 
-godot::Ref<godot::Image> MapQuadrantImage::getMapImage(void)
+godot::Ref<godot::Image> MapQuadrantImage::getMapImage()
 {
 	if (m_mapImage == nullptr)
 	{
@@ -104,7 +104,7 @@ void MapQuadrantImage::setMapData(godot::Ref<godot::Image> mapImage)
 	//PLOG_DEBUG << "#################### updated(true) - Pos: " << getPos().getIndexPosX() << "," << getPos().getIndexPosZ();
 }
 
-bool MapQuadrantImage::lockInternalData(void)
+bool MapQuadrantImage::lockInternalData()
 {
 	bool lockAcquired = false;
 
@@ -121,7 +121,7 @@ bool MapQuadrantImage::lockInternalData(void)
 	return lockAcquired;
 }
 
-void MapQuadrantImage::unlockInternalData(void)
+void MapQuadrantImage::unlockInternalData()
 {
 	std::lock_guard<std::recursive_mutex> lock(m_mtxInternalData);
 	assert(m_internalDataLocked and m_internalDataLockingTid == std::this_thread::get_id());
@@ -277,12 +277,12 @@ Quad* Quad::getChild(int idx)
 	return m_children[idx].get();
 }
 
-bool Quad::isLeaf(void)
+bool Quad::isLeaf()
 {
 	return (m_children[0].get() == nullptr ? true : false);
 }
 
-void Quad::split(void)
+void Quad::split()
 {
 	assert(m_lod > 0);
 	assert(m_children[0] == nullptr);
@@ -297,7 +297,7 @@ void Quad::split(void)
 	recycleChunk();
 }
 
-void Quad::recycleChunk(void)
+void Quad::recycleChunk()
 {
 	if (m_chunk)
 	{
@@ -308,7 +308,7 @@ void Quad::recycleChunk(void)
 	}
 }
 
-void Quad::clearChildren(void)
+void Quad::clearChildren()
 {
 	assert(m_children.size() == 0 || m_children.size() == 4);
 	if (m_children.size() != 0)
@@ -322,7 +322,7 @@ void Quad::clearChildren(void)
 		}
 }
 
-void Quad::assignChunk(void)
+void Quad::assignChunk()
 {
 	//TheWorld_Utils::GuardProfiler profiler(std::string("Quad::assignChunk ") + __FUNCTION__, "ALL");
 
@@ -533,7 +533,7 @@ void QuadTree::init(float cameraX, float cameraY, float cameraZ, float cameraYaw
 	}
 }
 
-void QuadTree::checkAndInitSeaQuadrant(void)
+void QuadTree::checkAndInitSeaQuadrant()
 {
 	if (status() == QuadrantStatus::initialized)
 	{
@@ -554,7 +554,7 @@ void QuadTree::checkAndInitSeaQuadrant(void)
 	}
 }
 
-void QuadTree::onGlobalTransformChanged(void)
+void QuadTree::onGlobalTransformChanged()
 {
 	//TheWorld_Utils::QuadrantPos quadrantPos = getQuadrant()->getPos();
 	//Transform3D gt = m_viewer->getInternalGlobalTransform();
@@ -614,7 +614,7 @@ QuadTree::~QuadTree()
 	//godot::GDN_TheWorld_Globals::s_elapsed5 += clock.duration().count();
 }
 
-void QuadTree::checkSeaChunksToDelete(void)
+void QuadTree::checkSeaChunksToDelete()
 {
 	if (m_quads.contains(QuadType::Sea) && !canContainSea())
 	{
@@ -633,7 +633,7 @@ void QuadTree::checkSeaChunksToDelete(void)
 	}
 }
 
-bool QuadTree::statusInProgressOnServer(void) const
+bool QuadTree::statusInProgressOnServer() const
 {
 	if (m_status == QuadrantStatus::getTerrainDataInProgress || m_status == QuadrantStatus::refreshTerrainDataInProgress || m_status == QuadrantStatus::loadTerrainDataFromCacheInProgress)
 		return true;
@@ -641,7 +641,7 @@ bool QuadTree::statusInProgressOnServer(void) const
 		return false;
 }
 
-enum QuadrantStatus QuadTree::status(void)
+enum QuadrantStatus QuadTree::status()
 {
 	if (statusInProgressOnServer())
 	{
@@ -655,7 +655,7 @@ enum QuadrantStatus QuadTree::status(void)
 	return m_status;
 }
 
-void QuadTree::setPrevStatus(void)
+void QuadTree::setPrevStatus()
 {
 	assert(m_status == QuadrantStatus::toErase);
 	if (m_status != QuadrantStatus::toErase)
@@ -758,7 +758,7 @@ void QuadTree::setStatus(enum QuadrantStatus status)
 	}
 }
 
-void QuadTree::refreshSeaInfo(void)
+void QuadTree::refreshSeaInfo()
 {
 	TheWorld_Utils::TerrainEdit* terrainEdit = getQuadrant()->getTerrainEdit();
 	if (terrainEdit->extraValues.seaInfoSet == QUADRANT_SEA_INFO_TRUE)
@@ -1006,7 +1006,7 @@ bool QuadTree::managePostHeightsUpdateOperations(bool forceGlobalMapUpdate)
 	return updated;
 }
 
-void QuadTree::checkMouseHitOnTerrain(void)
+void QuadTree::checkMouseHitOnTerrain()
 {
 	checkMouseHit(QuadType::Terrain);
 }
@@ -1831,7 +1831,7 @@ bool QuadTree::resetMaterialParams(bool& lastProcessExecutionInterrupted, godot:
 	return reset;
 }
 
-bool QuadTree::allNeighboursInitialized(void)
+bool QuadTree::allNeighboursInitialized()
 {
 	if (not ShaderTerrainData::s_extraNeighbourBorderInHeightmap)
 		return true;
@@ -1900,7 +1900,7 @@ bool QuadTree::allNeighboursInitialized(void)
 	return false;
 }
 
-bool QuadTree::materialParamsNeedReset(void)
+bool QuadTree::materialParamsNeedReset()
 {
 	return getQuadrant()->getShaderTerrainData()->materialParamsNeedReset();
 }
@@ -2112,7 +2112,7 @@ bool QuadTree::updateMaterialParams(bool updateTerrainData)
 	return updated;
 }
 
-bool QuadTree::materialParamsNeedUpdate(void)
+bool QuadTree::materialParamsNeedUpdate()
 {
 	return getQuadrant()->getShaderTerrainData()->materialParamsNeedUpdate();
 }
@@ -2122,7 +2122,7 @@ void QuadTree::materialParamsNeedUpdate(bool b, bool transformChanged)
 	getQuadrant()->getShaderTerrainData()->materialParamsNeedUpdate(b, transformChanged);
 }
 
-Transform3D QuadTree::getInternalGlobalTransform(void)
+Transform3D QuadTree::getInternalGlobalTransform()
 {
 	Transform3D t(Basis(), Vector3((float)getQuadrant()->getPos().getLowerXGridVertex(), 0, (float)getQuadrant()->getPos().getLowerZGridVertex()));
 	Transform3D gt = m_viewer->getInternalGlobalTransform();
@@ -2365,7 +2365,7 @@ ShaderTerrainData::~ShaderTerrainData()
 		Viewer()->decNumQuadrantNeedUpdateMaterialParam();
 }
 
-void ShaderTerrainData::init(void)
+void ShaderTerrainData::init()
 {
 }
 
@@ -2486,12 +2486,12 @@ godot::Ref<godot::Material> ShaderTerrainData::getRegularTerrainMaterial(bool re
 	return m_regularTerrainMaterial;
 }
 
-void ShaderTerrainData::releaseRegularTerrainMaterial(void)
+void ShaderTerrainData::releaseRegularTerrainMaterial()
 {
 	m_regularTerrainMaterial.unref();
 }
 
-void ShaderTerrainData::freeLookDevSubViewport(void)
+void ShaderTerrainData::freeLookDevSubViewport()
 {
 	if (g_lookDevShaderTexture != nullptr)
 	{
@@ -2576,17 +2576,17 @@ godot::Ref<godot::Material> ShaderTerrainData::getLookDevMaterial(enum ShaderTer
 	return m_lookDevMaterial;
 }
 
-void ShaderTerrainData::releaseLookDevMaterial(void)
+void ShaderTerrainData::releaseLookDevMaterial()
 {
 	m_lookDevMaterial.unref();
 }
 
-std::map<int, godot::Ref<godot::ShaderMaterial>>& ShaderTerrainData::getLookDevChunkLodMaterials(void)
+std::map<int, godot::Ref<godot::ShaderMaterial>>& ShaderTerrainData::getLookDevChunkLodMaterials()
 {
 	return m_lookDevChunkLodMaterials;
 }
 
-void ShaderTerrainData::releaseLookDevChunkLodMaterials(void)
+void ShaderTerrainData::releaseLookDevChunkLodMaterials()
 {
 	for (auto& item : m_lookDevChunkLodMaterials)
 	{
@@ -2699,7 +2699,7 @@ std::string ShaderTerrainData::layoutFromQuadrantPos(TheWorld_Utils::QuadrantPos
 std::string ShaderTerrainData::s_groundTexturesDir;
 std::recursive_mutex ShaderTerrainData::s_internalMutex;
 
-std::string ShaderTerrainData::getGroundTexturesDir(void)
+std::string ShaderTerrainData::getGroundTexturesDir()
 {
 	std::lock_guard<std::recursive_mutex> lock(s_internalMutex);
 	if (s_groundTexturesDir.size() == 0)
@@ -3395,7 +3395,7 @@ void ShaderTerrainData::mouseHitChanged(godot::Vector2 mouseHit)
 //	// other texture
 //}
 
-void ShaderTerrainData::releaseGlobals(void)
+void ShaderTerrainData::releaseGlobals()
 {
 	std::lock_guard<std::recursive_mutex> lock(s_mtxStaticData);
 	s_groundTextures.clear();
@@ -4816,7 +4816,7 @@ void Quadrant::InternalQuadrantDataLockHolder::init(Quadrant* quadrant, bool loc
 		Quadrant::InternalQuadrantDataLockHolder::lock();
 }
 
-bool Quadrant::InternalQuadrantDataLockHolder::lock(void)
+bool Quadrant::InternalQuadrantDataLockHolder::lock()
 {
 	m_mtx.lock();
 
@@ -4840,7 +4840,7 @@ bool Quadrant::InternalQuadrantDataLockHolder::lock(void)
 	return m_lockAcquired;
 }
 
-void Quadrant::InternalQuadrantDataLockHolder::unlock(void)
+void Quadrant::InternalQuadrantDataLockHolder::unlock()
 {
 	m_mtx.lock();
 
@@ -4924,7 +4924,7 @@ Quadrant::~Quadrant()
 	//godot::GDN_TheWorld_Globals::s_elapsed1 += clock.duration().count();
 }
 
-bool Quadrant::isFlushed(void)
+bool Quadrant::isFlushed()
 {
 	if (m_quadTree->statusUninitialized())
 		return false;
@@ -4935,7 +4935,7 @@ bool Quadrant::isFlushed(void)
 		return false;
 }
 
-bool Quadrant::hasHeightsForChunkSplitsAndShaderRendering(void)
+bool Quadrant::hasHeightsForChunkSplitsAndShaderRendering()
 {
 	if (getFloat32HeightsBuffer(false).size() == 0)
 		return false;
@@ -4943,7 +4943,7 @@ bool Quadrant::hasHeightsForChunkSplitsAndShaderRendering(void)
 		return true;
 }
 
-bool Quadrant::needReloadTerrainDataFromCache(void)
+bool Quadrant::needReloadTerrainDataFromCache()
 {
 	if (m_quadTree->isVisible() && m_quadTree->statusInitialized() && canCacheHeightBuffers() && !hasHeightsForChunkSplitsAndShaderRendering())
 		return true;
@@ -4956,7 +4956,7 @@ void Quadrant::lockInternalDataUntilCompleteProcessExecution(bool b)
 	m_lockInternalDataUntilCompleteProcessExecution = b;
 }
 
-bool Quadrant::internalDataLockedUntilCompleteProcessExecution(void) const
+bool Quadrant::internalDataLockedUntilCompleteProcessExecution() const
 {
 	return m_lockInternalDataUntilCompleteProcessExecution;
 }
@@ -5055,7 +5055,7 @@ void Quadrant::sendGlobalmapToShader(bool b)
 //	getShaderTerrainData()->clearCachedTexture();
 //}
 	
-bool Quadrant::empty(void)
+bool Quadrant::empty()
 {
 	//return m_empty;
 	std::string meshid = m_cache.getMeshId();
@@ -5131,7 +5131,7 @@ void Quadrant::releaseTerrainValuesMemory(bool visible)
 	}
 }
 
-size_t Quadrant::calcMapMemoryOccupation(void)
+size_t Quadrant::calcMapMemoryOccupation()
 {
 	size_t occupation = 
 		//calcHeightmap16MemoryOccupation() +
@@ -5148,7 +5148,7 @@ size_t Quadrant::calcMapMemoryOccupation(void)
 	return occupation;
 }
 
-size_t Quadrant::calcBorderHeightEdgesMemoryOccupation(void)
+size_t Quadrant::calcBorderHeightEdgesMemoryOccupation()
 {
 	return m_heightmapInternalNorthBorderRow.reserved() + m_heightmapInternalSouthBorderRow.reserved() + m_heightmapInternalEastBorderRow.reserved() + m_heightmapInternalWestBorderRow.reserved()
 		+ m_northQuadrantData.getInternalHeightmapBorderRow().reserved() + m_southQuadrantData.getInternalHeightmapBorderRow().reserved() + m_eastQuadrantData.getInternalHeightmapBorderRow().reserved() + m_westQuadrantData.getInternalHeightmapBorderRow().reserved()
@@ -5167,7 +5167,7 @@ size_t Quadrant::calcBorderHeightEdgesMemoryOccupation(void)
 //	return m_float16HeightsBuffer.reserved();
 //}
 
-size_t Quadrant::calcHeightmap32MemoryOccupation(void)
+size_t Quadrant::calcHeightmap32MemoryOccupation()
 {
 	return m_float32HeightsBuffer.reserved();
 }
@@ -5182,7 +5182,7 @@ size_t Quadrant::calcHeightmap32MemoryOccupation(void)
 //	return m_splatmapBuffer.reserved();
 //}
 
-size_t Quadrant::calcGlobalmapMemoryOccupation(void)
+size_t Quadrant::calcGlobalmapMemoryOccupation()
 {
 	return m_globalmapBuffer.reserved();
 }
@@ -5192,12 +5192,12 @@ size_t Quadrant::calcGlobalmapMemoryOccupation(void)
 //	return m_colormapBuffer.reserved();
 //}
 
-size_t Quadrant::calcTerrainEditMemoryOccupation(void)
+size_t Quadrant::calcTerrainEditMemoryOccupation()
 {
 	return (m_terrainEdit == nullptr ? 0 : m_terrainEdit->size);
 }
 
-size_t Quadrant::calcColliderHeightsMemoryOccupation(void)
+size_t Quadrant::calcColliderHeightsMemoryOccupation()
 {
 	return m_heightsForCollider.size() * sizeof(real_t);
 }
@@ -5207,7 +5207,7 @@ size_t Quadrant::calcTexMemoryOccupation(size_t& resizedTexMemoryOccupation)
 	return m_shaderTerrainData->calcTexMemoryOccupation(resizedTexMemoryOccupation);
 }
 
-size_t Quadrant::calcResizedTexMemoryOccupation(void)
+size_t Quadrant::calcResizedTexMemoryOccupation()
 {
 	return m_shaderTerrainData->calcResizedTexMemoryOccupation();
 }
@@ -5243,7 +5243,7 @@ void Quadrant::setBlendNeeded(bool _blendNeeded, bool northSideBlendNeeded, bool
 	}
 }
 
-void Quadrant::setBlendNeededColorInMap(void)
+void Quadrant::setBlendNeededColorInMap()
 {
 	GDN_TheWorld_MapViewer* mapViewer = m_viewer->MapViewer();
 	if (mapViewer != nullptr)
@@ -5323,7 +5323,7 @@ void Quadrant::process_checkBlendNeeded(double _delta, bool& heavyCheckBlendExec
 	editModeUIControl->terrainDataLocked(false);
 }
 
-bool Quadrant::mapModdingRequired(void)
+bool Quadrant::mapModdingRequired()
 {
 	if (!m_quadTree->isValid())
 		return false;
@@ -5474,7 +5474,7 @@ void Quadrant::process_mapModder(double _delta, bool worldQuadrant)
 	editModeUIControl->terrainDataLocked(false);
 }
 
-bool Quadrant::process_blend(void)
+bool Quadrant::process_blend()
 {
 	bool processed = false;
 
@@ -5499,7 +5499,7 @@ bool Quadrant::process_blend(void)
 	return processed;
 }
 
-TheWorld_Utils::MeshCacheBuffer& Quadrant::getInternalMeshCacheBuffer(void)
+TheWorld_Utils::MeshCacheBuffer& Quadrant::getInternalMeshCacheBuffer()
 {
 	return m_cache;
 }
@@ -5628,12 +5628,12 @@ bool Quadrant::saveQuadrantToDiskCache2(TheWorld_Utils::MemoryBuffer& buffer, st
 		return false;
 }
 
-TheWorld_Utils::LevelCurvesManager& Quadrant::getLevelCurvesManager(void)
+TheWorld_Utils::LevelCurvesManager& Quadrant::getLevelCurvesManager()
 {
 	return m_levelCurvesManager;
 }
 
-void Quadrant::consolidateLevelCurvesInNamedDataBuffer(void)
+void Quadrant::consolidateLevelCurvesInNamedDataBuffer()
 {
 	m_levelCurvesManager.saveToBuffer(getNamedDataBuffer(), 1);
 }
@@ -5657,7 +5657,7 @@ bool Quadrant::saveQuadrantToDiskCache2(std::string& writtenMeshId, bool newMesh
 	return saveQuadrantToDiskCache2(buffer, writtenMeshId, true, newMeshId, lock);
 }
 
-godot::AABB Quadrant::getGlobalAABB(void)
+godot::AABB Quadrant::getGlobalAABB()
 {
 	godot::AABB aabb;
 
@@ -5727,7 +5727,7 @@ bool Quadrant::lockInternalData(bool strongLock, bool exitOnlyOnLock)
 	return lockAcquired;
 }
 
-void Quadrant::unlockInternalData(void)
+void Quadrant::unlockInternalData()
 {
 	std::lock_guard<std::recursive_mutex> lock(m_mtxInternalData);
 	if (m_internalDataLocked)
@@ -5776,7 +5776,7 @@ void Quadrant::optimizationLevelChanged(bool b)
 	}
 }
 
-void Quadrant::loadTerrainDataFromCache(void)
+void Quadrant::loadTerrainDataFromCache()
 {
 	TheWorld_Utils::GuardProfiler profiler(std::string("loadTerrainDataFromCache 1 ") + __FUNCTION__, "ALL");
 
@@ -5884,7 +5884,7 @@ void Quadrant::loadTerrainDataFromCache(void)
 	//PLOG_DEBUG << "END loadTerrainDataFromCache";
 }
 
-bool Quadrant::canHaveHiResCollisionInfo(void)
+bool Quadrant::canHaveHiResCollisionInfo()
 {
 	//GDN_TheWorld_Edit* editModeUIControl = m_viewer->EditModeUIControl();
 	//if (editModeUIControl != nullptr && editModeUIControl->initialized())
@@ -5907,7 +5907,7 @@ bool Quadrant::canHaveHiResCollisionInfo(void)
 	return colliderCanHaveHiResCollisionInfo;
 }
 
-void Quadrant::prepareToCheckBlendNeeded(void)
+void Quadrant::prepareToCheckBlendNeeded()
 {
 	resetCheckBlendStatus();
 	if (m_quadTree->Viewer()->Globals()->checkNeedBlending())
@@ -5916,7 +5916,7 @@ void Quadrant::prepareToCheckBlendNeeded(void)
 		setBlendNeeded(false, false, false, false, false);
 }
 
-void Quadrant::updateTerrainEditTextureLayers(void)
+void Quadrant::updateTerrainEditTextureLayers()
 {
 	TheWorld_Utils::TerrainEdit* terrainData = getTerrainEdit();
 	ShaderTerrainData::GroundTextures& groundTextures = ShaderTerrainData::getGroundTextures();
@@ -5952,7 +5952,7 @@ void Quadrant::updateTerrainEditTextureLayers(void)
 	}
 }
 
-godot::Vector4 Quadrant::northQuadrantTextureLayersFromTerrainData(void)
+godot::Vector4 Quadrant::northQuadrantTextureLayersFromTerrainData()
 {
 	TheWorld_Utils::TerrainEdit* terrainData = getTerrainEdit();
 	std::string lowElevationTexName, highElevationTexName, dirtTexName, rocksTexName;
@@ -5972,7 +5972,7 @@ godot::Vector4 Quadrant::northQuadrantTextureLayersFromTerrainData(void)
 	return v;
 }
 
-godot::Vector4 Quadrant::westQuadrantTextureLayersFromTerrainData(void)
+godot::Vector4 Quadrant::westQuadrantTextureLayersFromTerrainData()
 {
 	TheWorld_Utils::TerrainEdit* terrainData = getTerrainEdit();
 	std::string lowElevationTexName, highElevationTexName, dirtTexName, rocksTexName;
@@ -5992,7 +5992,7 @@ godot::Vector4 Quadrant::westQuadrantTextureLayersFromTerrainData(void)
 	return v;
 }
 
-godot::Vector4 Quadrant::northwestQuadrantTextureLayersFromTerrainData(void)
+godot::Vector4 Quadrant::northwestQuadrantTextureLayersFromTerrainData()
 {
 	TheWorld_Utils::TerrainEdit* terrainData = getTerrainEdit();
 	std::string lowElevationTexName, highElevationTexName, dirtTexName, rocksTexName;
@@ -6202,7 +6202,7 @@ void Quadrant::getInternalHeightmapBorderRow(std::chrono::system_clock::time_poi
 //	return c;
 //}
 
-godot::Vector4 Quadrant::quadrantTextureLayers(void) const
+godot::Vector4 Quadrant::quadrantTextureLayers() const
 {
 	godot::Vector4 v(-1, -1, -1, -1);
 	ShaderTerrainData::GroundTextures& groundTextures = ShaderTerrainData::getGroundTextures();
@@ -6881,7 +6881,7 @@ void Quadrant::setMeshId(std::string meshId)
 	m_meshId = meshId;
 }
 
-void Quadrant::heightmapChanged(void)
+void Quadrant::heightmapChanged()
 {
 	northQuadrantData().initialized(false);
 	southQuadrantData().initialized(false);
@@ -7005,12 +7005,12 @@ void Quadrant::heightmapChanged(void)
 //	}
 //}
 
-void Quadrant::postSetNamedDataBuffer(void)
+void Quadrant::postSetNamedDataBuffer()
 {
 	m_levelCurvesManager.loadFromBuffer(getNamedDataBuffer());
 }
 
-void Quadrant::preSaveNamedDataBuffer(void)
+void Quadrant::preSaveNamedDataBuffer()
 {
 	consolidateLevelCurvesInNamedDataBuffer();
 }

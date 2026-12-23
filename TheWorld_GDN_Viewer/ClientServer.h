@@ -72,12 +72,12 @@ namespace TheWorld_ClientServer
 			deinit();
 		}
 
-		void deinit(void)
+		void deinit()
 		{
 			m_mapManager.reset();
 		}
 		
-		TheWorld_MapManager::MapManager* getMapManager(void)
+		TheWorld_MapManager::MapManager* getMapManager()
 		{
 			if (m_mapManager == nullptr)
 			{
@@ -120,7 +120,7 @@ namespace TheWorld_ClientServer
 		//	m_mapCtxMtx.unlock();
 		//}
 
-		ServerThreadContext* getCurrentContext(void)
+		ServerThreadContext* getCurrentContext()
 		{
 			size_t tid = std::hash<std::thread::id>{}(std::this_thread::get_id());
 			m_mapCtxMtx.lock();
@@ -131,7 +131,7 @@ namespace TheWorld_ClientServer
 			return ctx;
 		}
 
-		void resetForCurrentThread(void)
+		void resetForCurrentThread()
 		{
 			size_t tid = std::hash<std::thread::id>{}(std::this_thread::get_id());
 			m_mapCtxMtx.lock();
@@ -212,7 +212,7 @@ namespace TheWorld_ClientServer
 			m_duration = reply.m_duration;
 		}
 			
-		std::string getRef(void)
+		std::string getRef()
 		{
 			return m_ref;
 		}
@@ -222,9 +222,9 @@ namespace TheWorld_ClientServer
 			m_replyParams.push_back(replyParam);
 		}
 		
-		void callCallback(void);
+		void callCallback();
 
-		void replyComplete(void)
+		void replyComplete()
 		{
 			m_replied = true; 
 			m_error = false;
@@ -232,7 +232,7 @@ namespace TheWorld_ClientServer
 
 		bool expiredTimeToLive(long long* elapsedFromStartOfClientMethod = nullptr);
 
-		[[nodiscard]] bool replied(void) const
+		[[nodiscard]] bool replied() const
 		{ 
 			return m_replied; 
 		}
@@ -241,7 +241,7 @@ namespace TheWorld_ClientServer
 		{
 			return m_replyParams[index]; 
 		}
-		size_t getNumReplyParams(void) 
+		size_t getNumReplyParams()
 		{
 			return m_replyParams.size(); 
 		}
@@ -250,12 +250,12 @@ namespace TheWorld_ClientServer
 		{
 			return m_inputParams[index]; 
 		}
-		size_t getNumInputParams(void)
+		size_t getNumInputParams()
 		{
 			return m_inputParams.size(); 
 		}
 
-		std::string getMethod(void)
+		std::string getMethod()
 		{
 			return m_method; 
 		}
@@ -266,26 +266,26 @@ namespace TheWorld_ClientServer
 			m_errorCode = errorCode;
 			m_errorMessage = errorMessage;
 		}
-		[[nodiscard]] bool error(void) const
+		[[nodiscard]] bool error() const
 		{
 			return m_error; 
 		}
-		[[nodiscard]] int getErrorCode(void) const
+		[[nodiscard]] int getErrorCode() const
 		{
 			return m_errorCode; 
 		};
-		[[nodiscard]] std::string getErrorMessage(void) const
+		[[nodiscard]] std::string getErrorMessage() const
 		{
 			return m_errorMessage; 
 		};
 
-		void onExecMethodAsync(void);
+		void onExecMethodAsync();
 
-		bool clientCallbackSpecified(void)
+		bool clientCallbackSpecified()
 		{
 			return m_clientCallback != nullptr;
 		}
-		[[nodiscard]] bool eraseMe(void)  const
+		[[nodiscard]] bool eraseMe()  const
 		{ 
 			return m_eraseMe; 
 		}
@@ -294,7 +294,7 @@ namespace TheWorld_ClientServer
 			m_eraseMe = eraseMe; 
 		}
 
-		[[nodiscard]] bool completedOnServer(void) const
+		[[nodiscard]] bool completedOnServer() const
 		{
 			return m_serverExecutionStatus == ExecutionStatus::Completed;
 		}
@@ -306,11 +306,11 @@ namespace TheWorld_ClientServer
 		//{
 		//	return m_busyOnClient; 
 		//}
-		[[nodiscard]] bool toStartOnClient(void) const
+		[[nodiscard]] bool toStartOnClient() const
 		{
 			return m_clientExecutionStatus == ExecutionStatus::ToStart;
 		}
-		[[nodiscard]] bool completedOnClient(void) const
+		[[nodiscard]] bool completedOnClient() const
 		{
 			return m_clientExecutionStatus == ExecutionStatus::Completed;
 		}
@@ -318,7 +318,7 @@ namespace TheWorld_ClientServer
 		{
 			m_clientExecutionStatus = status;
 		}
-		size_t duration(void)
+		size_t duration()
 		{
 			if (m_duration == -1)
 			{
@@ -364,21 +364,21 @@ namespace TheWorld_ClientServer
 
 	public:
 		ClientInterface(plog::Severity sev);
-		~ClientInterface(void);
-		virtual int connect(void);
-		virtual bool connected(void);
-		virtual void prepareDisconnect(void);
-		virtual bool canDisconnect(void);
-		virtual void disconnect(void);
+		~ClientInterface();
+		virtual int connect();
+		virtual bool connected();
+		virtual void prepareDisconnect();
+		virtual bool canDisconnect();
+		virtual void disconnect();
 		virtual int execMethodAsync(std::string method, std::string& ref, std::vector<ClientServerVariant>& inputParams, size_t timeToLive = THEWORLD_CLIENTSERVER_DEFAULT_TIME_TO_LIVE, ClientCallback* clientCallbak = nullptr);
 		virtual int getReplyParam(std::string& ref, size_t index, ClientServerVariant& ReplyParam);
 		virtual int getReplyParams(std::string& ref, std::vector <ClientServerVariant>& replyParams);
 		virtual int replied(std::string& method, std::string& ref, bool& replied, size_t& numReplyParams, bool& error, int& errorCode, std::string& errorMessage);
-		virtual size_t getNumCallbacksRunning(void);
-		virtual bool quitting(void) = 0;
+		virtual size_t getNumCallbacksRunning();
+		virtual bool quitting() = 0;
 
 	private:
-		void receiver(void);
+		void receiver();
 
 	private:
 		ServerInterface* m_server;
@@ -398,18 +398,18 @@ namespace TheWorld_ClientServer
 	{
 	public:
 		ServerInterface(plog::Severity sev);
-		~ServerInterface(void);
+		~ServerInterface();
 		virtual int onConnect(ClientInterface* client);
-		virtual void onDisconnect(void);
+		virtual void onDisconnect();
 		virtual void onExecMethodAsync(std::string method, ClientServerExecution* reply);
 		void queueJob(const std::function<void()>& job, ClientServerExecution* clientServerExecution);
-		virtual void serverThreadInit(void);
-		virtual void serverThreadDeinit(void);
-		virtual void threadInit(void)
+		virtual void serverThreadInit();
+		virtual void serverThreadDeinit();
+		virtual void threadInit()
 		{
 			serverThreadInit();
 		}
-		virtual void threadDeinit(void)
+		virtual void threadDeinit()
 		{
 			serverThreadDeinit();
 		}

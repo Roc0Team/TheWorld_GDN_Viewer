@@ -33,7 +33,7 @@ constexpr auto MAX_ALTITUDE_DETECTED = 6000.0f;
 constexpr auto POST_PROCESSING_UNDER_WATER_NODE = "PostProcessingUnderWater";
 constexpr auto POST_PROCESSING_UNDER_WATER_OVERRIDE_NODE = "PostProcessingUnderWaterOverride";
 
-void GDN_TheWorld_MapCamera::_bind_methods(void)
+void GDN_TheWorld_MapCamera::_bind_methods()
 {
 	ClassDB::bind_method(D_METHOD("initialized"), &GDN_TheWorld_MapCamera::initialized);
 	ClassDB::bind_method(D_METHOD("get_camera_world_transform"), &GDN_TheWorld_MapCamera::getCameraWorldTransform);
@@ -41,11 +41,11 @@ void GDN_TheWorld_MapCamera::_bind_methods(void)
 	ClassDB::bind_method(D_METHOD("set_zoom_factor"), &GDN_TheWorld_MapCamera::setZoomFactor);
 }
 
-GDN_TheWorld_MapCamera::GDN_TheWorld_MapCamera(void)
+GDN_TheWorld_MapCamera::GDN_TheWorld_MapCamera()
 {
 }
 
-GDN_TheWorld_MapCamera::~GDN_TheWorld_MapCamera(void)
+GDN_TheWorld_MapCamera::~GDN_TheWorld_MapCamera()
 {
 }
 
@@ -142,7 +142,7 @@ void GDN_TheWorld_MapCamera::_unhandled_input(const Ref<InputEvent>& event)
 	//}
 }
 
-void GDN_TheWorld_MapCamera::_ready(void)
+void GDN_TheWorld_MapCamera::_ready()
 {
 	//setZoom(m_zoomFactor);
 }
@@ -265,7 +265,7 @@ void GDN_TheWorld_MapCamera::_process(double _delta)
 	m_savedGlobalPos = get_global_position();
 }
 
-godot::Vector2 GDN_TheWorld_MapCamera::getSavedGlobalPosition(void)
+godot::Vector2 GDN_TheWorld_MapCamera::getSavedGlobalPosition()
 {
 	return m_savedGlobalPos;
 }
@@ -645,7 +645,7 @@ void GDN_TheWorld_Camera::_process(double _delta)
 	//}
 }
 
-godot::Transform3D GDN_TheWorld_Camera::getWorldTransform(void)
+godot::Transform3D GDN_TheWorld_Camera::getWorldTransform()
 {
 	godot::Transform3D map;
 
@@ -701,7 +701,7 @@ void GDN_TheWorld_Camera::setWorldTransform(godot::Transform3D map)
 	PLOG_DEBUG << "Set camera transform - World pos=" << map.origin.x << "," << map.origin.y << "," << map.origin.z << " - Global pos=" << newCameraT.origin.x << "," << newCameraT.origin.y << "," << newCameraT.origin.z << " - Anchor=" << anchorPos.x << "," << anchorPos.z;
 }
 
-godot::Vector3 GDN_TheWorld_Camera::getWorldPos(void)
+godot::Vector3 GDN_TheWorld_Camera::getWorldPos()
 {
 	return getWorldTransform().get_origin();
 }
@@ -941,7 +941,7 @@ void GDN_TheWorld_Camera::_physics_process(double _delta)
 	//debugCheckCollisions();
 }
 
-void GDN_TheWorld_Camera::calcYawPitchRoll(void)
+void GDN_TheWorld_Camera::calcYawPitchRoll()
 {
 	godot::Camera3D* camera = getSceneRealCamera();
 	if (camera == nullptr)
@@ -1032,7 +1032,7 @@ void GDN_TheWorld_Camera::_input(const Ref<godot::InputEvent>& event)
 	}
 }
 
-void GDN_TheWorld_Camera::activateCamera(void)
+void GDN_TheWorld_Camera::activateCamera()
 {
 	if (IS_EDITOR_HINT())
 		return;
@@ -1059,7 +1059,7 @@ void GDN_TheWorld_Camera::activateCamera(void)
 	}
 }
 
-void GDN_TheWorld_Camera::deactivateCamera(void)
+void GDN_TheWorld_Camera::deactivateCamera()
 {
 	if (IS_EDITOR_HINT())
 		return;
@@ -1075,7 +1075,7 @@ void GDN_TheWorld_Camera::deactivateCamera(void)
 	}
 }
 
-bool GDN_TheWorld_Camera::isActiveCamera(void) const
+bool GDN_TheWorld_Camera::isActiveCamera() const
 {
 	return m_isActive;
 	//return is_in_group(GD_ACTIVE_CAMERA_GROUP);
@@ -1087,7 +1087,7 @@ void GDN_TheWorld_Camera::notifyActiveCameraFlag(bool active)
 }
 
 
-GDN_TheWorld_Camera* GDN_TheWorld_Camera::getActiveCamera(void)
+GDN_TheWorld_Camera* GDN_TheWorld_Camera::getActiveCamera()
 {
 	if (not is_inside_tree())
 		return NULL;
@@ -1128,7 +1128,7 @@ GDN_TheWorld_Camera* GDN_TheWorld_Camera::getActiveCamera(void)
 //	return true;
 //}
 
-godot::Camera3D* GDN_TheWorld_Camera::getSceneRealCamera(void)
+godot::Camera3D* GDN_TheWorld_Camera::getSceneRealCamera()
 {
 	if (IS_EDITOR_HINT())
 	{
@@ -1144,7 +1144,7 @@ godot::Camera3D* GDN_TheWorld_Camera::getSceneRealCamera(void)
 		return this;
 }
 
-void GDN_TheWorld_Camera::set_cameraFar(void)
+void GDN_TheWorld_Camera::set_cameraFar()
 {
 	godot::Camera3D* camera = getSceneRealCamera();
 	if (camera == nullptr)
@@ -1257,7 +1257,7 @@ bool GDN_TheWorld_Camera::updateCamera(double _delta)
 	return ret;
 }
 
-void GDN_TheWorld_Camera::updateCameraUnderWater(void)
+void GDN_TheWorld_Camera::updateCameraUnderWater()
 {
 	GDN_TheWorld_Globals* globals = Globals();
 	if (globals == nullptr)
@@ -1909,7 +1909,7 @@ void GDN_TheWorld_Camera::manageCollisionsPostMovement(float preMoveCameraAltitu
 	}
 }
 
-void GDN_TheWorld_Camera::adjustPositionOnTerrain(void)
+void GDN_TheWorld_Camera::adjustPositionOnTerrain()
 {
 	if (IS_EDITOR_HINT())
 		return;
@@ -1948,7 +1948,7 @@ void GDN_TheWorld_Camera::adjustPositionOnTerrain(void)
 	}
 }
 
-float GDN_TheWorld_Camera::cameraMaxAltitudeFromTerrainDetected(void) const
+float GDN_TheWorld_Camera::cameraMaxAltitudeFromTerrainDetected() const
 {
 	return MAX_ALTITUDE_DETECTED;
 }

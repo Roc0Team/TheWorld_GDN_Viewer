@@ -39,25 +39,25 @@ namespace godot
 	protected:
 		static void _bind_methods();
 		void _notification(int p_what);
-		void _init(void);
+		void _init();
 
 	public:
-		GDN_TheWorld_Quadrant(void);
-		~GDN_TheWorld_Quadrant(void);
+		GDN_TheWorld_Quadrant();
+		~GDN_TheWorld_Quadrant();
 		
 		void init(QuadTree* quadTree, GDN_TheWorld_Viewer* viewer);
-		void deinit(void);
+		void deinit();
 		void setColliderTransform(Transform3D t);
-		Transform3D getColliderTransform(void);
+		Transform3D getColliderTransform();
 		//void setDebugColliderMeshTransform(Transform t);
 		//Transform getDebugColliderMeshTransform(void);
 		//void showDebugColliderMesh(bool show = true);
-		void onGlobalTransformChanged(void);
+		void onGlobalTransformChanged();
 
 		//
 		// Godot Standard Functions
 		//
-		virtual void _ready(void) override;
+		virtual void _ready() override;
 		virtual void _process(double _delta) override;
 		virtual void _physics_process(double _delta) override;
 		virtual void _input(const Ref<InputEvent>& event) override;

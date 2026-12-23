@@ -1,7 +1,6 @@
 //#include "pch.h"
 #include "QuadTree.h"
 #include "Viewer_Utils.h"
-#include "json/json.h"
 
 #include "GDN_TheWorld_Globals.h"
 #include "GDN_TheWorld_Viewer.h"
@@ -10,25 +9,20 @@
 #include "Viewer_Utils.h"
 
 #include "Profiler.h"
-#include "half.h"
 #include "Utils.h"
+#include "json/value.h"
+#include "json/reader.h"
 
 #include "assert.h"
 #include <filesystem>
-#include <iostream>
 #include <fstream>
 
 #pragma warning(push, 0)
 #include <godot_cpp/classes/node.hpp>
-#include <godot_cpp/classes/file_access.hpp>
 #include <godot_cpp/classes/resource_loader.hpp>
 #include <godot_cpp/classes/texture2d.hpp>
-#include <godot_cpp/classes/compressed_texture2d.hpp>
 #include <godot_cpp/classes/project_settings.hpp>
-#include <godot_cpp/classes/world3d.hpp>
 #include <godot_cpp/classes/shader_material.hpp>
-#include <godot_cpp/classes/color_rect.hpp>
-#include <godot_cpp/classes/viewport_texture.hpp>
 #include <godot_cpp/classes/rendering_server.hpp>
 #include <godot_cpp/classes/texture2d_array.hpp>
 #pragma warning(pop)
@@ -161,14 +155,14 @@ void MapQuadrantImage::refreshDataFromServer(std::string& bufferFromServer, std:
 		dummyBuffer = m_cache.refreshMapsFromBuffer(bufferFromServer, outMeshIdFromBuffer, terrainEditValuesBuffer, minAltitude, maxAltitude, float32HeightsBuffer, normalsBuffer, splatmapBuffer, colormapBuffer, globalmapBuffer, namedDataBuffer, updateCache, true);
 	}
 
-	if (outMeshIdFromBuffer.size() > 0)
+	if (!outMeshIdFromBuffer.empty())
 	{
 		//assert(outMeshIdFromBuffer == meshIdFromServer);
 		if (outMeshIdFromBuffer != meshIdFromServer)
 			throw(GDN_TheWorld_Exception(__FUNCTION__, std::string("MeshId from buffer not equal to meshId from server").c_str()));
 	}
 	
-	if (dummyBuffer or outMeshIdFromBuffer.size() == 0 or terrainEditValuesBuffer.empty())
+	if (dummyBuffer or outMeshIdFromBuffer.empty() or terrainEditValuesBuffer.empty())
 	{
 		// Buffer from server was empty
 		TheWorld_Utils::GuardProfiler profiler(std::string("refreshDataFromServer 1.1 ") + __FUNCTION__, "cache.refreshMapsFromDisk");
@@ -310,8 +304,8 @@ void Quad::recycleChunk()
 
 void Quad::clearChildren()
 {
-	assert(m_children.size() == 0 || m_children.size() == 4);
-	if (m_children.size() != 0)
+	assert(m_children.empty() || m_children.size() == 4);
+	if (!m_children.empty())
 		for (int i = 0; i < 4; i++)
 		{
 			if (m_children[i] != nullptr)
@@ -2702,7 +2696,7 @@ std::recursive_mutex ShaderTerrainData::s_internalMutex;
 std::string ShaderTerrainData::getGroundTexturesDir()
 {
 	std::lock_guard<std::recursive_mutex> lock(s_internalMutex);
-	if (s_groundTexturesDir.size() == 0)
+	if (s_groundTexturesDir.empty())
 	{
 		std::string configFilePath = GDN_TheWorld_Globals::configFilePath();
 		Json::Value root;
@@ -2722,7 +2716,7 @@ godot::Ref<godot::Image> ShaderTerrainData::loadGroundImage(std::string filePath
 {
 	godot::Ref<godot::Image> image;
 
-	if (filePath.size() > 0)
+	if (!filePath.empty())
 		image = godot::Image::load_from_file(filePath.c_str());
 
 	if (image != nullptr)
@@ -2846,16 +2840,16 @@ bool ShaderTerrainData::loadGroundImagesByName(std::string imagesDirPath, std::s
 	}
 
 	// check if albedo_displ texture need to be recreated
-	if (albedoDisplTextureFilePath.size() > 0 and (albedoTextureFilePath.size() > 0 or displacementTextureFilePath.size() > 0 /* or ambientOcclusionFilePath.size() > 0*/))
+	if (!albedoDisplTextureFilePath.empty() and (!albedoTextureFilePath.empty() or !displacementTextureFilePath.empty() /* or ambientOcclusionFilePath.size() > 0*/))
 	{
 		std::chrono::system_clock::time_point albedoDisplTextureTime = TheWorld_Utils::last_write_time_point_utc(albedoDisplTextureFilePath);
-		if (albedoTextureFilePath.size() > 0)
+		if (!albedoTextureFilePath.empty())
 		{
 			std::chrono::system_clock::time_point albedoTextureTime = TheWorld_Utils::last_write_time_point_utc(albedoTextureFilePath);
 			if (albedoTextureTime > albedoDisplTextureTime)
 				albedoDisplTextureFilePath.clear();
 		}
-		if (displacementTextureFilePath.size() > 0)
+		if (!displacementTextureFilePath.empty())
 		{
 			std::chrono::system_clock::time_point displacementTextureTime = TheWorld_Utils::last_write_time_point_utc(displacementTextureFilePath);
 			if (displacementTextureTime > albedoDisplTextureTime)
@@ -2870,16 +2864,16 @@ bool ShaderTerrainData::loadGroundImagesByName(std::string imagesDirPath, std::s
 	}
 
 	// check if normal_roughness texture need to be recreated
-	if (normalRoughnessTextureFilePath.size() > 0 and (normalTextureFilePath.size() > 0 or roughnessTextureFilePath.size() > 0))
+	if (!normalRoughnessTextureFilePath.empty() and (!normalTextureFilePath.empty() or !roughnessTextureFilePath.empty()))
 	{
 		std::chrono::system_clock::time_point normalRoughnessTextureTime = TheWorld_Utils::last_write_time_point_utc(normalRoughnessTextureFilePath);
-		if (normalTextureFilePath.size() > 0)
+		if (!normalTextureFilePath.empty())
 		{
 			std::chrono::system_clock::time_point normalTextureTime = TheWorld_Utils::last_write_time_point_utc(normalTextureFilePath);
 			if (normalTextureTime > normalRoughnessTextureTime)
 				normalRoughnessTextureFilePath.clear();
 		}
-		if (roughnessTextureFilePath.size() > 0)
+		if (!roughnessTextureFilePath.empty())
 		{
 			std::chrono::system_clock::time_point roughnessTextureTime = TheWorld_Utils::last_write_time_point_utc(roughnessTextureFilePath);
 			if (roughnessTextureTime > normalRoughnessTextureTime)
@@ -2888,7 +2882,7 @@ bool ShaderTerrainData::loadGroundImagesByName(std::string imagesDirPath, std::s
 	}
 
 	// check if preview texture need to be recreated
-	if (texturePreviewFilePath.size() > 0 and albedoTextureFilePath.size() > 0)
+	if (!texturePreviewFilePath.empty() and !albedoTextureFilePath.empty())
 	{
 		std::chrono::system_clock::time_point previewTextureTime = TheWorld_Utils::last_write_time_point_utc(texturePreviewFilePath);
 		std::chrono::system_clock::time_point albedoTextureTime = TheWorld_Utils::last_write_time_point_utc(normalTextureFilePath);
@@ -2899,7 +2893,7 @@ bool ShaderTerrainData::loadGroundImagesByName(std::string imagesDirPath, std::s
 	//if (textureName == "default_rocks_3")	// DEBUG
 	//	texturePreviewFilePath = "";		// DEBUG
 
-	if (albedoDisplTextureFilePath.size() > 0 and normalRoughnessTextureFilePath.size() > 0 and texturePreviewFilePath.size() > 0)
+	if (!albedoDisplTextureFilePath.empty() and !normalRoughnessTextureFilePath.empty() and !texturePreviewFilePath.empty())
 	{
 		// we have albedo_displ, normal_roughness and preview textures and all are up to date
 		
@@ -2939,7 +2933,7 @@ bool ShaderTerrainData::loadGroundImagesByName(std::string imagesDirPath, std::s
 	{
 		// we have to create albedo_displ, normal_roughness textures and preview texture because almost one of them is not available or is not up to date
 	
-		if (albedoTextureFilePath.size() > 0)
+		if (!albedoTextureFilePath.empty())
 		{
 			// AlbedoDispl image contains as forth color (a) the value from ambient occlusion map istead of the value from displacement map
 			godot::Ref<godot::Image> albedoImage = loadGroundImage(albedoTextureFilePath, "ALBEDO", textureName, desiredImageSize, -1, false, viewer);
@@ -3038,7 +3032,7 @@ void ShaderTerrainData::loadAllGroundTextures(std::string groundTexturesDir, GDN
 	if (viewer != nullptr)
 		viewer->Globals()->debugPrint("Reading ground textures");
 
-	if (groundTexturesDir.length() == 0)
+	if (groundTexturesDir.empty())
 	{
 		groundTexturesDir = ShaderTerrainData::getGroundTexturesDir().c_str();
 	}
@@ -3112,7 +3106,7 @@ void ShaderTerrainData::loadAllGroundTextures(std::string groundTexturesDir, GDN
 			std::snprintf(buffer, sizeof(buffer), "%02d", i);
 			const std::string marginName = std::string("margin_") + buffer;
 			const std::string marginAsString = jsonContinentsArray[idx][marginName].asString();
-			if (marginAsString.length() == 0)
+			if (marginAsString.empty())
 				break;
 			bool ok = s_continents[id]->addMargin(marginAsString);
 			if (not ok)
@@ -4929,7 +4923,7 @@ bool Quadrant::isFlushed()
 	if (m_quadTree->statusUninitialized())
 		return false;
 	
-	if (getFloat32HeightsBuffer(false).size() == 0)
+	if (getFloat32HeightsBuffer(false).empty())
 		return true;
 	else
 		return false;
@@ -4937,7 +4931,7 @@ bool Quadrant::isFlushed()
 
 bool Quadrant::hasHeightsForChunkSplitsAndShaderRendering()
 {
-	if (getFloat32HeightsBuffer(false).size() == 0)
+	if (getFloat32HeightsBuffer(false).empty())
 		return false;
 	else
 		return true;
@@ -5059,7 +5053,7 @@ bool Quadrant::empty()
 {
 	//return m_empty;
 	std::string meshid = m_cache.getMeshId();
-	if (meshid.size() == 0)
+	if (meshid.empty())
 		return true;
 
 	if (TheWorld_Utils::MeshCacheBuffer::isEmptyBuffer(meshid))
@@ -5096,7 +5090,7 @@ void Quadrant::releaseTerrainValuesMemory(bool visible)
 		if (not sendHeightsToShader())
 		{
 			// Needed to create/recreate imeages: at init are created asincronously but they have to be recreated in process to update the shader when we pass from optimizatrion level > 0 (using cached resized images) to optimization level = 0 (we need full textures)
-			if (m_float32HeightsBuffer.size() > 0)		// for split (calc AABB): if they are needed in split operation they will be reloaded from disk cache before split
+			if (!m_float32HeightsBuffer.empty())		// for split (calc AABB): if they are needed in split operation they will be reloaded from disk cache before split
 				m_float32HeightsBuffer.clear(__FUNCTION__);
 		}
 	}
@@ -5112,7 +5106,7 @@ void Quadrant::releaseTerrainValuesMemory(bool visible)
 		//	m_splatmapBuffer.clear(__FUNCTION__);
 		//if (m_colormapBuffer.size() > 0)
 		//	m_colormapBuffer.clear(__FUNCTION__);
-		if (m_globalmapBuffer.size() > 0)
+		if (!m_globalmapBuffer.empty())
 			m_globalmapBuffer.clear(__FUNCTION__);
 		m_namedDataBuffer.free();
 
@@ -6322,7 +6316,7 @@ bool Quadrant::checkNorthSideBlendNeeded(bool& heavyCheckBlendExecuted, QuadTree
 					TheWorld_Utils::MemoryBuffer& northQuadrantHeightmap = northQuadrantTree->getQuadrant()->getFloat32HeightsBuffer();
 					TheWorld_Utils::MemoryBuffer northQuadrantSouthSide;
 					northQuadrantHeightmap.getSouthBorder<float>(getPos().getNumVerticesPerSize(), northQuadrantSouthSide);
-					if (northQuadrantSouthSide.size() > 0 and northSide.size() > 0)
+					if (!northQuadrantSouthSide.empty() and !northSide.empty())
 					{
 						if (northQuadrantSouthSide.size() != northSide.size())
 						{
@@ -6433,7 +6427,7 @@ bool Quadrant::checkSouthSideBlendNeeded(bool& heavyCheckBlendExecuted, QuadTree
 					TheWorld_Utils::MemoryBuffer& southQuadrantHeightmap = southQuadrantTree->getQuadrant()->getFloat32HeightsBuffer();
 					TheWorld_Utils::MemoryBuffer southQuadrantNorthSide;
 					southQuadrantHeightmap.getNorthBorder<float>(getPos().getNumVerticesPerSize(), southQuadrantNorthSide);
-					if (southQuadrantNorthSide.size() > 0 and southSide.size() > 0)
+					if (!southQuadrantNorthSide.empty() and !southSide.empty())
 					{
 						if (southQuadrantNorthSide.size() != southSide.size())
 						{
@@ -6544,7 +6538,7 @@ bool Quadrant::checkEastSideBlendNeeded(bool& heavyCheckBlendExecuted, QuadTree*
 					TheWorld_Utils::MemoryBuffer& eastQuadrantHeightmap = eastQuadrantTree->getQuadrant()->getFloat32HeightsBuffer();
 					TheWorld_Utils::MemoryBuffer eastQuadrantWestSide;
 					eastQuadrantHeightmap.getWestBorder<float>(getPos().getNumVerticesPerSize(), eastQuadrantWestSide);
-					if (eastQuadrantWestSide.size() > 0 and eastSide.size() > 0)
+					if (!eastQuadrantWestSide.empty() and !eastSide.empty())
 					{
 						if (eastQuadrantWestSide.size() != eastSide.size())
 						{
@@ -6655,7 +6649,7 @@ bool Quadrant::checkWestSideBlendNeeded(bool& heavyCheckBlendExecuted, QuadTree*
 					TheWorld_Utils::MemoryBuffer& westQuadrantHeightmap = westQuadrantTree->getQuadrant()->getFloat32HeightsBuffer();
 					TheWorld_Utils::MemoryBuffer westQuadrantEastSide;
 					westQuadrantHeightmap.getEastBorder<float>(getPos().getNumVerticesPerSize(), westQuadrantEastSide);
-					if (westQuadrantEastSide.size() > 0 and westSide.size() > 0)
+					if (!westQuadrantEastSide.empty() and !westSide.empty())
 					{
 						if (westQuadrantEastSide.size() != westSide.size())
 						{
@@ -6850,7 +6844,7 @@ void Quadrant::populateGridVertices(float cameraX, float cameraY, float cameraZ,
 	TheWorld_Utils::MeshCacheBuffer cache = getInternalMeshCacheBuffer();
 	std::string meshId = cache.getMeshIdFromDisk(false, nullptr, true);
 
-	if (meshId.length() > 0)
+	if (!meshId.empty())
 	{
 		//clock.tick();
 		m_quadTree->Viewer()->Globals()->Client()->MapManagerGetQuadrantBuffer(m_quadTree->Viewer()->isInEditor(), cameraX, cameraY, cameraZ, cameraYaw, cameraPitch, cameraRoll,
@@ -6876,7 +6870,7 @@ void Quadrant::populateGridVertices(float cameraX, float cameraY, float cameraZ,
 
 void Quadrant::setMeshId(std::string meshId)
 {
-	if (meshId.length() == 0)
+	if (meshId.empty())
 		meshId = "";
 	m_meshId = meshId;
 }
@@ -7032,13 +7026,13 @@ void Quadrant::refreshGridVerticesFromServer(std::string& bufferFromServer, std:
 
 		TheWorld_Utils::MemoryBuffer m_normalsBuffer, m_splatmapBuffer, m_colormapBuffer;
 		dummyBuffer = m_cache.refreshMapsFromBuffer(bufferFromServer, outMeshIdFromBuffer, terrainEditValuesBufferFromServer, minAltitude, maxAltitude, m_float32HeightsBuffer, m_normalsBuffer, m_splatmapBuffer, m_colormapBuffer, m_globalmapBuffer, m_namedDataBuffer, updateCache, true);
-		if (terrainEditValuesBufferFromServer.size() > 0)
+		if (!terrainEditValuesBufferFromServer.empty())
 		{
 			getTerrainEdit()->deserialize(terrainEditValuesBufferFromServer);
 		}
 	}
 
-	if (outMeshIdFromBuffer.size() > 0)
+	if (!outMeshIdFromBuffer.empty())
 	{
 		//assert(outMeshIdFromBuffer == meshIdFromServer);
 		if (outMeshIdFromBuffer != meshIdFromServer)
@@ -7048,14 +7042,14 @@ void Quadrant::refreshGridVerticesFromServer(std::string& bufferFromServer, std:
 	//setEmpty(false);
 
 	TheWorld_Utils::MemoryBuffer terrainEditValuesBufferFromDisk;
-	if (dummyBuffer or outMeshIdFromBuffer.size() == 0 || terrainEditValuesBufferFromServer.empty())
+	if (dummyBuffer or outMeshIdFromBuffer.empty() || terrainEditValuesBufferFromServer.empty())
 	{
 		// Buffer from server was empty
 		TheWorld_Utils::GuardProfiler profiler(std::string("WorldDeploy 2.1.1.2 ") + __FUNCTION__, "m_cache.readMapsFromMeshCache");
 
 		TheWorld_Utils::MemoryBuffer m_normalsBuffer, m_splatmapBuffer, m_colormapBuffer;
 		m_cache.refreshMapsFromDisk(m_quadrantPos.getNumVerticesPerSize(), m_quadrantPos.getGridStepInWU(), meshIdFromServer, terrainEditValuesBufferFromDisk, minAltitude, maxAltitude, m_float32HeightsBuffer, m_normalsBuffer, m_splatmapBuffer, m_colormapBuffer, m_globalmapBuffer, m_namedDataBuffer, true);
-		if (terrainEditValuesBufferFromDisk.size() > 0 and terrainEditValuesBufferFromServer.size() == 0)
+		if (!terrainEditValuesBufferFromDisk.empty() and terrainEditValuesBufferFromServer.empty())
 		{
 			getTerrainEdit()->deserialize(terrainEditValuesBufferFromDisk);
 		}
@@ -7254,7 +7248,7 @@ void Quadrant::refreshGridVerticesFromServer(std::string& bufferFromServer, std:
 	m_globalCoordAABB.set_position(startPosition);
 	m_globalCoordAABB.set_size(size);
 	
-	if (meshIdFromServer.length() == 0)
+	if (meshIdFromServer.empty())
 		meshIdFromServer = "";
 	m_meshId = meshIdFromServer;
 

@@ -675,7 +675,7 @@ namespace godot
 			}
 			bool canCheckForRefresh()
 			{
-				return m_fileTimeStr.size() > 0;
+				return !m_fileTimeStr.empty();
 			}
 			void checkForRefreshDisabled()
 			{

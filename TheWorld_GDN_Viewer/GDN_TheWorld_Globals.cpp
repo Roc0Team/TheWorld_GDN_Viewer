@@ -84,11 +84,11 @@ namespace godot
 	godot::String GDN_TheWorld_Globals::getCacheDir(int level)
 	{
 		std::string clientDataDir = GDN_TheWorld_Globals::getClientDataDir();
-		if (clientDataDir.length() == 0)
+		if (clientDataDir.empty())
 			return "";
 
 		std::string mapName = getMapName();
-		if (mapName.length() == 0)
+		if (mapName.empty())
 			return "";
 
 		std::string cacheDir = TheWorld_Utils::MeshCacheBuffer::cacheDir(clientDataDir, mapName, gridStepInWU(), numVerticesPerQuadrantSize(), level);
@@ -110,11 +110,11 @@ namespace godot
 	std::string GDN_TheWorld_Globals::getGroundJsonFilePath()
 	{
 		std::string clientDataDir = GDN_TheWorld_Globals::getClientDataDir();
-		if (clientDataDir.length() == 0)
+		if (clientDataDir.empty())
 			return "";
 
 		std::string mapName = getMapName();
-		if (mapName.length() == 0)
+		if (mapName.empty())
 			return "";
 
 		std::string dir = tw_path_join(clientDataDir, "Cache", "maps", mapName);
@@ -413,7 +413,7 @@ namespace godot
 	std::string GDN_TheWorld_Globals::moduleLoadPath()
 	{
 		std::lock_guard<std::recursive_mutex> lock(s_internalMutex);
-		if (s_moduleLoadPath.size() == 0)
+		if (s_moduleLoadPath.empty())
 		{
 			s_moduleLoadPath = TheWorld_Utils::getModuleLoadPath();
 		}
@@ -425,7 +425,7 @@ namespace godot
 	std::string GDN_TheWorld_Globals::configFilePath()
 	{
 		std::lock_guard<std::recursive_mutex> lock(s_internalMutex);
-		if (s_configFilePath.size() == 0)
+		if (s_configFilePath.empty())
 		{
 			s_configFilePath = tw_path_join(moduleLoadPath(), "TheWorld_GDN_Viewer.json");
 		}
@@ -672,7 +672,7 @@ namespace godot
 
 				ClientServerVariant v = reply.getReplyParam(0);
 				const auto ptr0(std::get_if<float>(&v));
-				if (ptr0 == NULL)
+				if (ptr0 == nullptr)
 				{
 					std::string m = std::string("Server::initializeSession did not return a float as first param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -681,7 +681,7 @@ namespace godot
 
 				v = reply.getReplyParam(1);
 				const auto ptr1(std::get_if<std::string>(&v));
-				if (ptr1 == NULL)
+				if (ptr1 == nullptr)
 				{
 					std::string m = std::string("Server::initializeSession did not return a string as second param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -690,7 +690,7 @@ namespace godot
 
 				v = reply.getReplyParam(2);
 				const auto ptr2(std::get_if<std::string>(&v));
-				if (ptr2 == NULL)
+				if (ptr2 == nullptr)
 				{
 					std::string m = std::string("Server::initializeSession did not return a string as third param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -699,7 +699,7 @@ namespace godot
 
 				v = reply.getReplyParam(3);
 				const auto ptr3(std::get_if<std::string>(&v));
-				if (ptr3 == NULL)
+				if (ptr3 == nullptr)
 				{
 					std::string m = std::string("Server::initializeSession did not return a string as fourth param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -709,7 +709,7 @@ namespace godot
 
 				v = reply.getReplyParam(4);
 				const auto ptr4(std::get_if<int>(&v));
-				if (ptr4 == NULL)
+				if (ptr4 == nullptr)
 				{
 					std::string m = std::string("Server::initializeSession did not return an int as fifth param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -1172,16 +1172,16 @@ namespace godot
 
 	GDN_TheWorld_Viewer* GDN_TheWorld_Globals::Viewer(bool useCache)
 	{
-		if (m_viewer == NULL || !useCache)
+		if (m_viewer == nullptr || !useCache)
 		{
 			if (not is_inside_tree())
-				return NULL;
+				return nullptr;
 			SceneTree* scene = get_tree();
 			if (!scene)
-				return NULL;
+				return nullptr;
 			Viewport* root = scene->get_root();
 			if (!root)
-				return NULL;
+				return nullptr;
 			m_viewer = Object::cast_to<GDN_TheWorld_Viewer>(root->find_child(THEWORLD_WORLD_VIEWER_NODE_NAME, true, false));
 		}
 

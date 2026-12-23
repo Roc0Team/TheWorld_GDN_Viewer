@@ -1,5 +1,4 @@
 // dllmain.cpp : Defines the entry point for the DLL application.
-#include "pch.h"
 
 #if defined(_WIN32)
 BOOL APIENTRY DllMain( HMODULE hModule,

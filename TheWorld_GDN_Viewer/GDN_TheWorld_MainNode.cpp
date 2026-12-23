@@ -2,7 +2,6 @@
 #include "GDN_TheWorld_MainNode.h"
 #include "GDN_TheWorld_Globals.h"
 #include "GDN_TheWorld_Viewer.h"
-#include "GDN_Template.h"
 //#include "Utils.h"
 
 #pragma warning (push, 0)
@@ -406,16 +405,16 @@ void GDN_TheWorld_MainNode::deinit()
 
 GDN_TheWorld_Globals* GDN_TheWorld_MainNode::Globals(bool useCache)
 {
-	if (m_globals == NULL || !useCache)
+	if (m_globals == nullptr || !useCache)
 	{
 		if (not is_inside_tree())
-			return NULL;
+			return nullptr;
 		SceneTree* scene = get_tree();
 		if (!scene)
-			return NULL;
+			return nullptr;
 		Viewport* root = scene->get_root();
 		if (!root)
-			return NULL;
+			return nullptr;
 		m_globals = Object::cast_to<GDN_TheWorld_Globals>(root->find_child(THEWORLD_GLOBALS_NODE_NAME, true, false));
 	}
 
@@ -424,16 +423,16 @@ GDN_TheWorld_Globals* GDN_TheWorld_MainNode::Globals(bool useCache)
 
 GDN_TheWorld_Viewer* GDN_TheWorld_MainNode::Viewer(bool useCache)
 {
-	if (m_viewer == NULL || !useCache)
+	if (m_viewer == nullptr || !useCache)
 	{
 		if (not is_inside_tree())
-			return NULL;
+			return nullptr;
 		SceneTree* scene = get_tree();
 		if (!scene)
-			return NULL;
+			return nullptr;
 		Viewport* root = scene->get_root();
 		if (!root)
-			return NULL;
+			return nullptr;
 		m_viewer = Object::cast_to<GDN_TheWorld_Viewer>(root->find_child(THEWORLD_WORLD_VIEWER_NODE_NAME, true, false));
 	}
 

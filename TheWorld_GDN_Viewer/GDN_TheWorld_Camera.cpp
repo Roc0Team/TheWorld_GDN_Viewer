@@ -11,15 +11,13 @@
 #include <godot_cpp/classes/input_event_mouse_motion.hpp>
 #include <godot_cpp/classes/scene_tree.hpp>
 #include <godot_cpp/classes/viewport.hpp>
-#include <godot_cpp/classes/window.hpp>
 #include <godot_cpp/classes/array_mesh.hpp>
 #include <godot_cpp/classes/world3d.hpp>
 #include <godot_cpp/classes/physics_direct_space_state3d.hpp>
 #include <godot_cpp/classes/physics_ray_query_parameters3d.hpp>
 #include <godot_cpp/classes/physics_shape_query_parameters3d.hpp>
-#include <godot_cpp/classes/quad_mesh.hpp>
-#include <godot_cpp/classes/resource_loader.hpp>
 #include <godot_cpp/classes/fast_noise_lite.hpp>
+#include <godot_cpp/classes/window.hpp>
 #pragma warning (pop)
 
 #include <math.h> 
@@ -378,7 +376,7 @@ GDN_TheWorld_Camera::GDN_TheWorld_Camera()
 	m_pitchLimit = 360;
 	// Camera Rotation
 
-	m_globals = NULL;
+	m_globals = nullptr;
 
 	_init();
 }
@@ -1090,10 +1088,10 @@ void GDN_TheWorld_Camera::notifyActiveCameraFlag(bool active)
 GDN_TheWorld_Camera* GDN_TheWorld_Camera::getActiveCamera()
 {
 	if (not is_inside_tree())
-		return NULL;
+		return nullptr;
 	SceneTree* scene = get_tree();
-	if (scene == NULL)
-		return NULL;
+	if (scene == nullptr)
+		return nullptr;
 
 	godot::Array camArray = scene->get_nodes_in_group(GD_ACTIVE_CAMERA_GROUP);
 
@@ -1101,13 +1099,13 @@ GDN_TheWorld_Camera* GDN_TheWorld_Camera::getActiveCamera()
 	if (camArray.size() > 1)
 	{
 		Globals()->_setAppInError(THEWORLD_VIEWER_GENERIC_ERROR, "Too many active cameras");
-		return NULL;
+		return nullptr;
 	}
 
 	if (camArray.size() == 1)
 		return godot::Object::cast_to<GDN_TheWorld_Camera>(camArray[0]);
 	else
-		return NULL;
+		return nullptr;
 }
 
 //bool GDN_TheWorld_Camera::initPlayerCamera(void)
@@ -2017,16 +2015,17 @@ void GDN_TheWorld_Camera::updateAltitudeFromTerrain(bool force)
 
 GDN_TheWorld_Globals* GDN_TheWorld_Camera::Globals(bool useCache)
 {
-	if (m_globals == NULL || !useCache)
+	if (m_globals == nullptr || !useCache)
 	{
 		if (not is_inside_tree())
-			return NULL;
+			return nullptr;
 		SceneTree* scene = get_tree();
 		if (!scene)
-			return NULL;
-		Viewport* root = scene->get_root();
-		if (!root)
-			return NULL;
+			return nullptr;
+		Window* rootWindow = scene->get_root();
+		if (!rootWindow)
+			return nullptr;
+		Viewport* root = rootWindow;
 		m_globals = Object::cast_to<GDN_TheWorld_Globals>(root->find_child(THEWORLD_GLOBALS_NODE_NAME, true, false));
 	}
 

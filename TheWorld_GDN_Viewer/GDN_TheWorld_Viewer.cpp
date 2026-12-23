@@ -15569,7 +15569,7 @@ void GDN_TheWorld_Viewer::dump()
 			{
 				return m_totDiffFromPreviousStep > processStep.m_totDiffFromPreviousStep;
 			}
-			enum ProcessStep::ProcessStepIdx getIdx(void) const
+			[[nodiscard]] enum ProcessStep::ProcessStepIdx getIdx(void) const
 			{
 				return m_idx;
 			}

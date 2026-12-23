@@ -233,7 +233,7 @@ namespace godot
 		void preDeinit(void);
 		bool canDeinit(void);
 		void deinit(void);
-		bool initialized(void) const
+		[[nodiscard]] bool initialized(void) const
 		{
 			return m_initialized;
 		}
@@ -243,7 +243,7 @@ namespace godot
 		void prepareDisconnectFromServer(void);
 		bool canDisconnectFromServer(void);
 		void disconnectFromServer(void);
-		bool quitting(void) const
+		[[nodiscard]] bool quitting(void) const
 		{
 			return m_quitting;
 		}
@@ -256,48 +256,48 @@ namespace godot
 
 		virtual void replyFromServer(TheWorld_ClientServer::ClientServerExecution& reply) override;
 		
-		enum TheWorldStatus status(void) const
+		[[nodiscard]] enum TheWorldStatus status(void) const
 		{
 			return m_status;
 		}
-		bool statusError(void) const
+		[[nodiscard]] bool statusError(void) const
 		{
 			return status() == TheWorldStatus::error;
 		}
-		bool statusUninitialized(void) const
+		[[nodiscard]] bool statusUninitialized(void) const
 		{
 			return status() == TheWorldStatus::uninitialized;
 		}
-		bool statusInitialized(void) const
+		[[nodiscard]] bool statusInitialized(void) const
 		{
 			return status() == TheWorldStatus::initialized;
 		}
-		bool statusConnectedToServer(void) const
+		[[nodiscard]] bool statusConnectedToServer(void) const
 		{
 			return status() == TheWorldStatus::connectedToServer;
 		}
-		bool statusSessionInitialized(void) const
+		[[nodiscard]] bool statusSessionInitialized(void) const
 		{
 			return status() == TheWorldStatus::sessionInitialized;
 		}
-		bool statusWorldDeployInProgress(void) const
+		[[nodiscard]] bool statusWorldDeployInProgress(void) const
 		{
 			return status() == TheWorldStatus::worldDeployInProgress;
 		}
-		bool statusMinimalWorldDeployed(void) const
+		[[nodiscard]] bool statusMinimalWorldDeployed(void) const
 		{
 			return status() == TheWorldStatus::minimalWorldDeployed;
 		}
-		bool statusWorldDeployed(void) const
+		[[nodiscard]] bool statusWorldDeployed(void) const
 		{
 			return status() == TheWorldStatus::worldDeployed;
 		}
-		bool statusWorldUnDeployInProgress(void) const
+		[[nodiscard]] bool statusWorldUnDeployInProgress(void) const
 		{
 			return status() == TheWorldStatus::worldUnDeployInProgress;
 		}
 		void setStatus(enum TheWorldStatus status);
-		int get_status(void) const
+		[[nodiscard]] int get_status(void) const
 		{
 			return (int)status();
 		}
@@ -487,7 +487,7 @@ namespace godot
 		}
 
 		// Number of vertices of the side of a chunk (-1) which is fixed (not a function of the lod) and is a multiple of 2
-		int numVerticesPerChuckSide(void) const
+		[[nodiscard]] int numVerticesPerChuckSide(void) const
 		{
 			if (m_numVerticesPerChuckSide == 0)
 			{
@@ -497,39 +497,39 @@ namespace godot
 		}	// Chunk num vertices -1
 		
 		// m_mapManager->gridStepInWU();
-		float gridStepInWU(void) const;
+		[[nodiscard]] float gridStepInWU(void) const;
 		std::string getMapName(void);
 			
-		size_t numVerticesPerQuadrantSize(void) const
+		[[nodiscard]] size_t numVerticesPerQuadrantSize(void) const
 		{
 			return (size_t)heightmapResolution() + 1;
 		}
 		
 		// Number of vertices of the side of the heightmap (-1) with the elevations which is fixed and is a multiple of the number of vertices of the side of a chunk (numVerticesPerChuckSide) and is for this a multiple of 2 too
-		int heightmapResolution(void) const
+		[[nodiscard]] int heightmapResolution(void) const
 		{ 
 			return m_heightmapResolution; /* m_heightmapResolution = 1024 con THEWORLD_VIEWER_HEIGHTMAP_RESOLUTION_SHIFT = 10, m_heightmapResolution = 2048 con THEWORLD_VIEWER_HEIGHTMAP_RESOLUTION_SHIFT = 11 */
 		}	// Resolution of the heightmap = num point of the heightmap -1;
 		// Size of the heightmap in WUs
-		float heightmapSizeInWUs(void) const
+		[[nodiscard]] float heightmapSizeInWUs(void) const
 		{
 			return heightmapResolution() * gridStepInWU();
 		}
 
 		// Max value of the lod index (numLods - 1)
-		int lodMaxDepth(void) const
+		[[nodiscard]] int lodMaxDepth(void) const
 		{	
 			return m_lodMaxDepth; /* m_lodMaxDepth = 5 con THEWORLD_VIEWER_CHUNK_SIZE_SHIFT = 5 e THEWORLD_VIEWER_HEIGHTMAP_RESOLUTION_SHIFT = 10,  m_lodMaxDepth = 6 con THEWORLD_VIEWER_CHUNK_SIZE_SHIFT = 5 e THEWORLD_VIEWER_HEIGHTMAP_RESOLUTION_SHIFT = 11 */
 		}
 
 		// Max number of quad split that can be done until the the granularity of the vertices is the same of the World Grid map and of the heightmap (lodMaxDepth + 1)
-		int numLods(void) const
+		[[nodiscard]] int numLods(void) const
 		{ 
 			return m_numLods; /* m_numLods = 6 m_lodMaxDepth = 5 */
 		}
 
 		// The number of chunks required to cover every side of the heightmap at the specified lod value
-		int numChunksPerHeightmapSide(int lod) const
+		[[nodiscard]] int numChunksPerHeightmapSide(int lod) const
 		{
 			assert(!(lod < 0 || lod > lodMaxDepth()));
 			if (lod < 0 || lod > lodMaxDepth())
@@ -541,11 +541,11 @@ namespace godot
 		}
 		
 		// The number of World Grid vertices (-1) or heightmap vertices (-1) which separate the vertices of the mesh at the specified lod value
-		int strideInWorldGrid(int lod) const
+		[[nodiscard]] int strideInWorldGrid(int lod) const
 		{
 			return gridStepInVertices(lod);
 		}
-		int gridStepInVertices(int lod) const
+		[[nodiscard]] int gridStepInVertices(int lod) const
 		{
 			assert(!(lod < 0 || lod > lodMaxDepth()));
 			if (lod < 0 || lod > lodMaxDepth())
@@ -557,11 +557,11 @@ namespace godot
 		}
 
 		// The number of World Units which separate the vertices of the mesh at the specified lod value
-		float strideInWorldGridWUs(int lod) const
+		[[nodiscard]] float strideInWorldGridWUs(int lod) const
 		{
 			return gridStepInHeightmapWUs(lod);
 		}
-		float gridStepInHeightmapWUs(int lod) const
+		[[nodiscard]] float gridStepInHeightmapWUs(int lod) const
 		{
 			assert(!(lod < 0 || lod > lodMaxDepth()));
 			if (lod < 0 || lod > lodMaxDepth())
@@ -569,12 +569,12 @@ namespace godot
 			return (gridStepInVertices(lod) * gridStepInWU());
 		}
 
-		float splitScale(void) const
+		[[nodiscard]] float splitScale(void) const
 		{
 			return c_splitScale;
 		}
 
-		bool isDebugEnabled(void) const
+		[[nodiscard]] bool isDebugEnabled(void) const
 		{ 
 			//return m_isDebugEnabled;
 			return m_debugLogSeveverity > plog::Severity::info;
@@ -600,25 +600,25 @@ namespace godot
 			m_bAppInError = true;
 			PLOG_ERROR << errorText;
 		}
-		bool getAppInError(void) const
+		[[nodiscard]] bool getAppInError(void) const
 		{
 			return _getAppInError();
 		}
-		int getAppInErrorCode(void) const
+		[[nodiscard]] int getAppInErrorCode(void) const
 		{
 			int lastErrorCode = 0;
 			string message;
 			_getAppInError(lastErrorCode, message);
 			return lastErrorCode;
 		}
-		String getAppInErrorMsg(void) const
+		[[nodiscard]] String getAppInErrorMsg(void) const
 		{
 			int lastErrorCode = 0;
 			string message;
 			_getAppInError(lastErrorCode, message);
 			return message.c_str();
 		}
-		bool _getAppInError(void) const
+		[[nodiscard]] bool _getAppInError(void) const
 		{ 
 			return m_bAppInError; 
 		}
@@ -630,12 +630,12 @@ namespace godot
 		}
 
 		GDN_TheWorld_Viewer* Viewer(bool useCache = true);
-		GDN_TheWorld_Globals_Client* Client(void) const
+		[[nodiscard]] GDN_TheWorld_Globals_Client* Client(void) const
 		{ 
 			return m_client; 
 		}
 
-		int getTotElementToInitialize() const
+		[[nodiscard]] int getTotElementToInitialize() const
 		{
 			return (int)m_totElementToInitialize;
 		}
@@ -643,7 +643,7 @@ namespace godot
 		{
 			m_totElementToInitialize += num;
 		}
-		int getNumElementInitialized() const
+		[[nodiscard]] int getNumElementInitialized() const
 		{
 			return (int)m_numElementInitialized;
 		}
@@ -652,7 +652,7 @@ namespace godot
 			m_numElementInitialized += num;
 		}
 
-		bool getStreamWorld(void) const
+		[[nodiscard]] bool getStreamWorld(void) const
 		{
 			return m_streamWorld;
 		}
@@ -682,22 +682,22 @@ namespace godot
 		//	return m_paramCacheHeightsForLowResQuadrants;
 		//}
 		//void setParamCacheHeightsForLowResQuadrants(bool b);
-		float getParamThresholdCacheHeights(void) const
+		[[nodiscard]] float getParamThresholdCacheHeights(void) const
 		{
 			return m_paramThresholdCacheHeights;
 		}
 		void setParamThresholdCacheHeights(float f);
-		bool getParamForceHiResCollisionInfo(void) const
+		[[nodiscard]] bool getParamForceHiResCollisionInfo(void) const
 		{
 			return m_paramForceHiResCollisionInfo;
 		}
 		void setParamForceHiResCollisionInfo(bool b);
-		bool getParamDisableTerrainCollisions(void) const
+		[[nodiscard]] bool getParamDisableTerrainCollisions(void) const
 		{
 			return m_paramDisableTerrainCollisions;
 		}
 		void setParamDisableTerrainCollisions(bool b);
-		float getRefreshQuadrantTreeThreshold(void) const
+		[[nodiscard]] float getRefreshQuadrantTreeThreshold(void) const
 		{
 			float factor = getParamRefreshQuadrantsFactor();
 			if (factor == 0)
@@ -705,12 +705,12 @@ namespace godot
 			else
 				return heightmapSizeInWUs() * factor;
 		}
-		float getParamRefreshQuadrantsFactor(void) const
+		[[nodiscard]] float getParamRefreshQuadrantsFactor(void) const
 		{
 			return m_paramRefreshQuadrantsFactor;
 		}
 		void setParamRefreshQuadrantsFactor(float f);
-		float getRefreshChunkLodThreshold(void) const
+		[[nodiscard]] float getRefreshChunkLodThreshold(void) const
 		{
 			float factor = getParamRefreshChunksFactor();
 			if (factor == 0)
@@ -718,72 +718,72 @@ namespace godot
 			else
 				return  (numVerticesPerChuckSide() * gridStepInHeightmapWUs(0)) * factor;
 		}
-		float getParamRefreshChunksFactor(void) const
+		[[nodiscard]] float getParamRefreshChunksFactor(void) const
 		{
 			return m_paramRefreshChunksFactor;
 		}
 		void setParamRefreshChunksFactor(float f);
-		float getParamThresholdForGlobalmap(void) const
+		[[nodiscard]] float getParamThresholdForGlobalmap(void) const
 		{
 			return m_paramThresholdForGlobalmap;
 		}
 		void setParamThresholdForGlobalmap(float f);
-		float getParamThresholdForMapTextureOptimization(void) const
+		[[nodiscard]] float getParamThresholdForMapTextureOptimization(void) const
 		{
 			return m_paramThresholdForMapTextureOptimization;
 		}
 		void setParamThresholdForMapTextureOptimization(float f);
-		float getParamTextureOptimizationIncrementFactor(void) const
+		[[nodiscard]] float getParamTextureOptimizationIncrementFactor(void) const
 		{
 			return m_paramTextureOptimizationIncrementFactor;
 		}
 		void setParamTextureOptimizationIncrementFactor(float f);
-		int64_t getParamTextureOptimizationResolutionIncrement(void) const
+		[[nodiscard]] int64_t getParamTextureOptimizationResolutionIncrement(void) const
 		{
 			return m_paramTextureOptimizationResolutionIncrement;
 		}
 		void setParamTextureOptimizationResolutionIncrement(int64_t f);
-		int64_t getParamOriginShiftFactor(void) const
+		[[nodiscard]] int64_t getParamOriginShiftFactor(void) const
 		{
 			return m_paramOriginShiftFactor;
 		}
 		void setParamOriginShiftFactor(int64_t f);
-		bool getParamShowSea(void) const
+		[[nodiscard]] bool getParamShowSea(void) const
 		{
 			return m_paramShowSea;
 		}
 		void setParamShowSea(bool b);
-		bool getParamShowFog(void) const
+		[[nodiscard]] bool getParamShowFog(void) const
 		{
 			return m_paramShowFog;
 		}
 		void setParamShowFog(bool b);
-		bool getParamShowSeaChanged(void) const
+		[[nodiscard]] bool getParamShowSeaChanged(void) const
 		{
 			return m_paramShowSeaChanged;
 		}
 		void setParamShowSeaChanged(bool b);
-		bool getParamShowTerrain(void) const
+		[[nodiscard]] bool getParamShowTerrain(void) const
 		{
 			return m_paramShowTerrain;
 		}
 		void setParamShowTerrain(bool b);
-		bool getParamShowTerrainChanged(void) const
+		[[nodiscard]] bool getParamShowTerrainChanged(void) const
 		{
 			return m_paramShowTerrainChanged;
 		}
 		void setParamShowTerrainChanged(bool b);
-		bool getParamShowFogChanged(void) const
+		[[nodiscard]] bool getParamShowFogChanged(void) const
 		{
 			return m_paramShowFogChanged;
 		}
 		void setParamShowFogChanged(bool b);
-		bool getParamShowChunks(void) const
+		[[nodiscard]] bool getParamShowChunks(void) const
 		{
 			return m_paramShowChunks;
 		}
 		void setParamShowChunks(bool f);
-		bool getParamShowWireframe(void) const
+		[[nodiscard]] bool getParamShowWireframe(void) const
 		{
 			return m_paramShowWireframe;
 		}
@@ -791,22 +791,22 @@ namespace godot
 
 		void setParamCheckNeedBlending(bool b);
 		void setParamFullCheckBlend(bool b);
-		bool getParamFullCheckBlend(void) const;
+		[[nodiscard]] bool getParamFullCheckBlend(void) const;
 
-		bool checkNeedBlending(void) const;
+		[[nodiscard]] bool checkNeedBlending(void) const;
 
 		//int64_t getParamDepthQuadWithCollisionInfo(void)
 		//{
 		//	return m_paramDepthQuadWithCollisionInfo;
 		//}
 		//void setParamDepthQuadWithCollisionInfo(int64_t f);
-		bool getParamElevationZero(void) const
+		[[nodiscard]] bool getParamElevationZero(void) const
 		{
 			return m_paramElevationZero;
 		}
 		void setParamElevationZero(bool f);
 
-		float getParamFogDistanceFactor(void) const
+		[[nodiscard]] float getParamFogDistanceFactor(void) const
 		{
 			return m_paramFogDistanceFactor;
 		}
@@ -816,7 +816,7 @@ namespace godot
 		{
 			m_debugTextureOverflow = b;
 		}
-		bool getDebugTextureOverflow(void) const
+		[[nodiscard]] bool getDebugTextureOverflow(void) const
 		{
 			return m_debugTextureOverflow;
 		}
@@ -824,7 +824,7 @@ namespace godot
 		{
 			m_textureOverflowSize = f;
 		}
-		float getTextureOverflowSize(void) const
+		[[nodiscard]] float getTextureOverflowSize(void) const
 		{
 			return m_textureOverflowSize;
 		}
@@ -833,7 +833,7 @@ namespace godot
 		{
 			m_splatmapOverflowSize = f;
 		}
-		float getSplatmapOverflowSize(void) const
+		[[nodiscard]] float getSplatmapOverflowSize(void) const
 		{
 			return m_splatmapOverflowSize;
 		}
@@ -857,13 +857,13 @@ namespace godot
 			return m_startInternalTimeInSeconds;
 		}
 
-		double shaderParamGlobalTimeApplied(void) const
+		[[nodiscard]] double shaderParamGlobalTimeApplied(void) const
 		{
 			return m_shaderGlobalTimeApplied;
 		}
 		void shaderParamGlobalTimeApplied(double d);
 
-		bool loadingScreen(void) const
+		[[nodiscard]] bool loadingScreen(void) const
 		{
 			return m_loadingScreen;
 
@@ -878,7 +878,7 @@ namespace godot
 			loadingScreen(b);
 		}
 
-		bool loadingScreenExitOnFullWorldDeploy(void) const
+		[[nodiscard]] bool loadingScreenExitOnFullWorldDeploy(void) const
 		{
 			return m_loadingScreenExitOnFullWorldDeploy;
 		}
@@ -892,7 +892,7 @@ namespace godot
 			loadingScreenExitOnFullWorldDeploy(b);
 		}
 		
-		godot::Node3D* getWorldMainNode(void) const
+		[[nodiscard]] godot::Node3D* getWorldMainNode(void) const
 		{
 			return m_pWorldMainNode;
 		}
@@ -901,7 +901,7 @@ namespace godot
 			m_pWorldMainNode = pNode;
 		}
 
-		bool debugBuild(void) const
+		[[nodiscard]] bool debugBuild(void) const
 		{
 #ifdef _DEBUG
 			return true;

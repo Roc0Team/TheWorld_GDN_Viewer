@@ -232,7 +232,7 @@ namespace TheWorld_ClientServer
 
 		bool expiredTimeToLive(long long* elapsedFromStartOfClientMethod = nullptr);
 
-		bool replied(void) const
+		[[nodiscard]] bool replied(void) const
 		{ 
 			return m_replied; 
 		}
@@ -266,15 +266,15 @@ namespace TheWorld_ClientServer
 			m_errorCode = errorCode;
 			m_errorMessage = errorMessage;
 		}
-		bool error(void) const
+		[[nodiscard]] bool error(void) const
 		{
 			return m_error; 
 		}
-		int getErrorCode(void) const
+		[[nodiscard]] int getErrorCode(void) const
 		{
 			return m_errorCode; 
 		};
-		std::string getErrorMessage(void) const
+		[[nodiscard]] std::string getErrorMessage(void) const
 		{
 			return m_errorMessage; 
 		};
@@ -285,7 +285,7 @@ namespace TheWorld_ClientServer
 		{
 			return m_clientCallback != nullptr;
 		}
-		bool eraseMe(void)  const
+		[[nodiscard]] bool eraseMe(void)  const
 		{ 
 			return m_eraseMe; 
 		}
@@ -294,7 +294,7 @@ namespace TheWorld_ClientServer
 			m_eraseMe = eraseMe; 
 		}
 
-		bool completedOnServer(void) const
+		[[nodiscard]] bool completedOnServer(void) const
 		{
 			return m_serverExecutionStatus == ExecutionStatus::Completed;
 		}
@@ -306,11 +306,11 @@ namespace TheWorld_ClientServer
 		//{
 		//	return m_busyOnClient; 
 		//}
-		bool toStartOnClient(void) const
+		[[nodiscard]] bool toStartOnClient(void) const
 		{
 			return m_clientExecutionStatus == ExecutionStatus::ToStart;
 		}
-		bool completedOnClient(void) const
+		[[nodiscard]] bool completedOnClient(void) const
 		{
 			return m_clientExecutionStatus == ExecutionStatus::Completed;
 		}

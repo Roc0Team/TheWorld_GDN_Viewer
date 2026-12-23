@@ -68,13 +68,13 @@ namespace godot {
 		{
 			m_mouseMovementPaused = false;
 		}
-		bool mouseMovementSuspended(void) const
+		[[nodiscard]] bool mouseMovementSuspended(void) const
 		{
 			return m_mouseMovementPaused;
 		}
 
 		void setZoomFactor(float zoomFactor);
-		float getZoomFactor(void) const
+		[[nodiscard]] float getZoomFactor(void) const
 		{
 			return m_zoomFactor;
 		}
@@ -86,7 +86,7 @@ namespace godot {
 			m_altPressed = false;
 		}
 
-		bool initialized(void) const
+		[[nodiscard]] bool initialized(void) const
 		{
 			return m_mapViewer != nullptr;
 		}
@@ -149,18 +149,18 @@ namespace godot {
 		void activateCamera(void);
 		void deactivateCamera(void);
 		GDN_TheWorld_Camera* getActiveCamera(void);
-		bool isActiveCamera(void) const;
-		bool isWorldCamera() const
+		[[nodiscard]] bool isActiveCamera(void) const;
+		[[nodiscard]] bool isWorldCamera() const
 		{
 			return m_WorldCamera;
 		}
 		void notifyActiveCameraFlag(bool active);
 		GDN_TheWorld_Globals* Globals(bool useCache = true);
-		float getAngleFromNorthDeg(void) const
+		[[nodiscard]] float getAngleFromNorthDeg(void) const
 		{
 			return m_angleFromNorthDeg;
 		}
-		float getYaw(bool radiant = true) const
+		[[nodiscard]] float getYaw(bool radiant = true) const
 		{
 			if (radiant)
 				return m_yawEuler;
@@ -168,7 +168,7 @@ namespace godot {
 				return (m_yawEuler * 180) / TheWorld_Utils::kPi;
 		}
 		void setYaw(float yaw, bool radiant = true);
-		float getPitch(bool radiant = true) const
+		[[nodiscard]] float getPitch(bool radiant = true) const
 		{
 			if (radiant)
 				return m_pitchEuler;
@@ -176,7 +176,7 @@ namespace godot {
 				return (m_pitchEuler * 180) / TheWorld_Utils::kPi;
 		}
 		void setPitch(float pitch, bool radiant = true);
-		float getRoll(bool radiant = true) const
+		[[nodiscard]] float getRoll(bool radiant = true) const
 		{
 			if (radiant)
 				return m_rollEuler;
@@ -194,11 +194,11 @@ namespace godot {
 			m_trackedPlayer = nullptr;
 			m_trackingPlayer = false;
 		}
-		bool trackingPlayer(void) const
+		[[nodiscard]] bool trackingPlayer(void) const
 		{
 			return m_trackingPlayer;
 		}
-		float getCameraTrackingSpeed(void) const
+		[[nodiscard]] float getCameraTrackingSpeed(void) const
 		{
 			return m_trackingLerpSpeed;
 		}
@@ -223,8 +223,8 @@ namespace godot {
 		godot::Vector3 manageCollisionsPreMovement(godot::Vector3 cameraMovementLocalCoord, bool canSlide);
 		void manageCollisionsPostMovement(float preMoveCameraAltitudeFromTerrain, godot::Vector3 preMoveCameraPos);
 
-		float cameraMaxAltitudeFromTerrainDetected(void) const;
-		float cameraAltitudeFromTerrain(void) const
+		[[nodiscard]] float cameraMaxAltitudeFromTerrainDetected(void) const;
+		[[nodiscard]] float cameraAltitudeFromTerrain(void) const
 		{
 			return m_lastCameraAltitudeFromTerrain;
 		}
@@ -235,7 +235,7 @@ namespace godot {
 
 			return getSceneRealCamera()->get_global_transform().origin.y - THEWORLD_SEA_LEVEL;
 		}
-		float cameraAltitudeFromTerrainValid(void) const
+		[[nodiscard]] float cameraAltitudeFromTerrainValid(void) const
 		{
 			return m_lastCameraAltitudeFromTerrain != INVALID_CAMERA_ALTITUDE;
 		}
@@ -253,7 +253,7 @@ namespace godot {
 			set_global_transform(t);
 		}
 
-		bool cameraUnderWater(void) const
+		[[nodiscard]] bool cameraUnderWater(void) const
 		{
 			return m_cameraUnderWater;
 		}
@@ -266,7 +266,7 @@ namespace godot {
 		{
 			m_mouseMovementPaused = false;
 		}
-		bool mouseMovementSuspended(void) const
+		[[nodiscard]] bool mouseMovementSuspended(void) const
 		{
 			return m_mouseMovementPaused;
 		}
@@ -287,7 +287,7 @@ namespace godot {
 		{
 			return m_adjustPositionOnTerrainRequired;
 		}
-		float velocity(void) const
+		[[nodiscard]] float velocity(void) const
 		{
 			return m_velocity;
 		}

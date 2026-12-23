@@ -134,7 +134,7 @@ namespace godot
 		void init(GDN_TheWorld_Viewer* viewer);
 		//godot::Ref<godot::Image> getMapImage(TheWorld_Utils::QuadrantPos& quadrantPos);
 		//void setMapData(godot::Ref<godot::Image> mapImage, TheWorld_Utils::QuadrantPos& quadrantPos, std::string& meshId);
-		bool updated();
+		[[nodiscard]] bool updated() const;
 
 		void clearThrash();
 		void addUpdatedQuadrant(TheWorld_Utils::QuadrantPos& pos);
@@ -149,10 +149,10 @@ namespace godot
 
 		bool updateNeeded(TheWorld_Utils::QuadrantPos& pos);
 		bool scheduleQuadrantForUpdate(TheWorld_Utils::QuadrantPos& pos);
-		bool checkUpdatingQuadrants();
+		[[nodiscard]] bool checkUpdatingQuadrants() const;
 
-		void lock();
-		void unlock();
+		void lock() const;
+		void unlock() const;
 
 		//godot::Vector2i getMapImageSize(void) const
 		//{
@@ -244,7 +244,7 @@ namespace godot
 		{
 			m_viewer = viewer;
 		}
-		GDN_TheWorld_Viewer* getViewer()
+		[[nodiscard]] GDN_TheWorld_Viewer* getViewer() const
 		{
 			return m_viewer;
 		}
@@ -253,7 +253,7 @@ namespace godot
 		{
 			m_mapViewportContainer = mapViewportContainer;
 		}
-		GDN_TheWorld_MapViewportContainer* getMapViewportContainer()
+		[[nodiscard]] GDN_TheWorld_MapViewportContainer* getMapViewportContainer() const
 		{
 			return m_mapViewportContainer;
 		}
@@ -262,7 +262,7 @@ namespace godot
 		{
 			m_map = map;
 		}
-		GDN_TheWorld_Map* getMap()
+		[[nodiscard]] GDN_TheWorld_Map* getMap() const
 		{
 			return m_map;
 		}
@@ -279,7 +279,7 @@ namespace godot
 
 	protected:
 		static void _bind_methods();
-		void _notification(int p_what);
+		void _notification(int p_what) const;
 
 	public:
 		GDN_TheWorld_MapViewportContainer();
@@ -294,13 +294,13 @@ namespace godot
 		void _unhandled_input(const Ref<InputEvent>& event) override;
 
 	public:
-		void sizeChanged(godot::Vector2 newSize);
+		void sizeChanged(godot::Vector2 newSize) const;
 
 		void setMapViewer(GDN_TheWorld_MapViewer* mapViewer)
 		{
 			m_mapViewer = mapViewer;
 		}
-		GDN_TheWorld_MapViewer* getMapViewer()
+		[[nodiscard]] GDN_TheWorld_MapViewer* getMapViewer() const
 		{
 			return m_mapViewer;
 		}
@@ -308,7 +308,7 @@ namespace godot
 		{
 			m_mapViewport = mapViewport;
 		}
-		GDN_TheWorld_MapViewport* getMapViewport()
+		[[nodiscard]] GDN_TheWorld_MapViewport* getMapViewport() const
 		{
 			return m_mapViewport;
 		}
@@ -316,7 +316,7 @@ namespace godot
 		{
 			m_map = map;
 		}
-		GDN_TheWorld_Map* getMap()
+		[[nodiscard]] GDN_TheWorld_Map* getMap() const
 		{
 			return m_map;
 		}
@@ -352,7 +352,7 @@ namespace godot
 		{
 			m_mapViewportContainer = mapViewportContainer;
 		}
-		GDN_TheWorld_MapViewportContainer* getMapViewportContainer()
+		[[nodiscard]] GDN_TheWorld_MapViewportContainer* getMapViewportContainer() const
 		{
 			return m_mapViewportContainer;
 		}
@@ -360,7 +360,7 @@ namespace godot
 		{
 			m_map = map;
 		}
-		GDN_TheWorld_Map* getMap()
+		[[nodiscard]] GDN_TheWorld_Map* getMap() const
 		{
 			return m_map;
 		}
@@ -570,7 +570,7 @@ namespace godot
 				void freeResource();
 				void apply(GDN_TheWorld_Map::MapQuadrantOverride* mapQuadrantOverride);
 				void applyOverride();
-				bool canBeErased(GDN_TheWorld_Map::MapQuadrantOverride* mapQuadrantOverride);
+				bool canBeErased(GDN_TheWorld_Map::MapQuadrantOverride* mapQuadrantOverride) const;
 
 			private:
 				MapTextureRect* m_mapTextureRect = nullptr;
@@ -629,7 +629,7 @@ namespace godot
 				~MapTextureColorOverlay() override;
 
 				void init(MapTextureRect* mapTextureRect);
-				void rectStatusChanged();
+				void rectStatusChanged() const;
 
 			private:
 				MapTextureRect* m_mapTextureRect = nullptr;
@@ -650,17 +650,17 @@ namespace godot
 				return m_mapTextureRectPos;
 			}
 
-			bool rectFull(std::chrono::system_clock::time_point& moreRecentQuadrantTime);
+			bool rectFull(std::chrono::system_clock::time_point& moreRecentQuadrantTime) const;
 			void saveRectImage(godot::Ref<godot::Image> rectImage, std::chrono::system_clock::time_point moreRecentQuadrantTime);
 			bool setMapQuadrantData(const godot::Ref<godot::Image> mapImage, const TheWorld_Utils::QuadrantPos& quadrantPos, std::chrono::system_clock::time_point quadrantTime);
 			bool destroyInternalTextureRect();
-			bool isTextureRectRendered();
-			godot::TextureRect* getInternalTextureRect();
-			bool eraseCachedTexture();
+			[[nodiscard]] bool isTextureRectRendered() const;
+			[[nodiscard]] godot::TextureRect* getInternalTextureRect() const;
+			[[nodiscard]] bool eraseCachedTexture() const;
 			bool renderCachedTexture();
 			bool renderInternalTexture();
 			void renderImage(godot::Ref<godot::Image> image);
-			godot::String getImageCachePath();
+			[[nodiscard]] godot::String getImageCachePath() const;
 			[[nodiscard]] std::string fileTimeStr() const
 			{
 				return m_fileTimeStr;
@@ -673,7 +673,7 @@ namespace godot
 			{
 				m_fileTimeStr = TheWorld_Utils::last_write_time_str_utc(_pathFile);
 			}
-			bool canCheckForRefresh()
+			[[nodiscard]] bool canCheckForRefresh() const
 			{
 				return !m_fileTimeStr.empty();
 			}
@@ -681,7 +681,7 @@ namespace godot
 			{
 				m_fileTimeStr.clear();
 			}
-			bool internalImageDataValid()
+			[[nodiscard]] bool internalImageDataValid() const
 			{
 				return m_internalImageData.size() > 0;
 			}
@@ -925,7 +925,7 @@ namespace godot
 		void setStatus(TheWorld_Utils::MapTextureRectPos& mapTextureRectPos, MapTextureRect::Status status);
 		bool setMapQuadrantData(const godot::Ref<godot::Image> mapImage, const TheWorld_Utils::QuadrantPos& quadrantPos, std::chrono::system_clock::time_point quadrantTime);
 		void setWorldFlag(godot::String name, godot::Color c, bool setCameraDir = false, bool visible = true);
-		godot::String getCacheDir();
+		[[nodiscard]] godot::String getCacheDir() const;
 
 		void selectTextureRectForUpload(TheWorld_Utils::MapTextureRectPos& mapTextureRectPos, std::string& fileTimeStr, godot::Ref<godot::Image> rectImage);
 		bool uploadSelectedTextureRect();
@@ -945,9 +945,9 @@ namespace godot
 			return s_numImagesForTexture;
 		}
 
-		int32_t getNumTextureRects();
-		int32_t getMapQuadrantColorOverrideNum();
-		int32_t getMapQuadrantTextureOverrideNum();
+		[[nodiscard]] int32_t getNumTextureRects() const;
+		[[nodiscard]] int32_t getMapQuadrantColorOverrideNum() const;
+		[[nodiscard]] int32_t getMapQuadrantTextureOverrideNum() const;
 
 		void addMapTextureRectRefreshScheduled(TheWorld_Utils::MapTextureRectPos& pos);
 
@@ -960,8 +960,8 @@ namespace godot
 		MapTextureRect::MapQuadrantTextureOverride* getQuadrantTextureOverride(TheWorld_Utils::QuadrantPos& quadrantPos, bool createIfMissing = false);
 		void releaseQuadrantColorOverride(TheWorld_Utils::QuadrantPos& quadrantPos);
 		void releaseQuadrantTextureOverride(TheWorld_Utils::QuadrantPos& quadrantPos);
-		void getAllMapQuadrantOverridePos(std::list<TheWorld_Utils::QuadrantPos>& list, bool onlyEdited = false);
-		size_t getAllMapQuadrantOverrideNum(bool onlyEdited = false);
+		void getAllMapQuadrantOverridePos(std::list<TheWorld_Utils::QuadrantPos>& list, bool onlyEdited = false) const;
+		[[nodiscard]] size_t getAllMapQuadrantOverrideNum(bool onlyEdited = false) const;
 		MapQuadrantOverride* getMapQuadrantOverride(TheWorld_Utils::QuadrantPos& quadrantPos);
 		MapQuadrantOverride* addEditedMapQuadrantOverride(TheWorld_Utils::QuadrantPos& quadrantPos, TheWorld_Utils::TerrainEdit& terrainEdit);
 		void removeEditedMapQuadrantOverride(TheWorld_Utils::QuadrantPos& quadrantPos);
@@ -1067,8 +1067,8 @@ namespace godot
 		void setLoadingProgress(float v);
 		void resetLoadingProgress();
 		void showLoadingBar(bool reset = true);
-		void hideLoadingBar();
-		bool isLoadingBarVisibile();
+		void hideLoadingBar() const;
+		[[nodiscard]] bool isLoadingBarVisibile() const;
 
 		//
 		// Godot Standard Functions
@@ -1117,7 +1117,7 @@ namespace godot
 		void _input(const Ref<InputEvent>& event) override;
 
 		void custom_ready(GDN_TheWorld_Viewer* viewer, Node* parent, bool debug = false);
-		void debug_process(double _delta);
+		void debug_process(double _delta) const;
 
 		void framePostDraw();
 
@@ -1134,8 +1134,8 @@ namespace godot
 		void initForGlobalMap(QuadTree* quadtree, size_t tileSize = 512, bool signalRequired = false);
 		void deinit();
 		void startProcessing();
-		bool working();
-		bool ready();
+		[[nodiscard]] bool working() const;
+		[[nodiscard]] bool ready() const;
 		TheWorld_Utils::MemoryBuffer* getOutBuffer();
 		void startProcessRequired(bool b);
 		[[nodiscard]] bool startProcessRequired() const;
@@ -1173,7 +1173,7 @@ namespace godot
 		}
 
 	private:
-		bool workToDo();
+		[[nodiscard]] bool workToDo() const;
 
 	private:
 		//const int32_t c_uninitialized = 0;
@@ -1790,7 +1790,7 @@ namespace godot
 				return elapsed;
 			}
 
-			size_t elapsed()
+			[[nodiscard]] size_t elapsed() const
 			{
 				return static_cast<size_t>(m_processClock.partialDuration().count());
 			}
@@ -2053,7 +2053,7 @@ namespace godot
 		}
 		bool recalcGridOfQuadrantsInView();
 		[[nodiscard]] Node3D* getWorldNode() const;
-		MeshCache* getMeshCache()
+		[[nodiscard]] MeshCache* getMeshCache() const
 		{
 			return m_meshCache.get(); 
 		}
@@ -2067,12 +2067,12 @@ namespace godot
 		void dump();
 		void dumpRecurseIntoChildrenNodes(Array nodes, int level);
 		void setWorldCameraTerrainChunk(Chunk* chunk, QuadTree* quadTree);
-		AABB getWorldCameraTerrainChunkLocalAABB();
-		AABB getWorldCameraTerrainChunkLocalDebugAABB();
-		Transform3D getWorldCameraTerrainChunkGlobalTransformApplied();
-		Transform3D getWorldCameraTerrainChunkDebugGlobalTransformApplied();
-		String getWorldCameraTerrainChunkId();
-		String getWorldCameraTerrainQuadrantName();
+		AABB getWorldCameraTerrainChunkLocalAABB() const;
+		AABB getWorldCameraTerrainChunkLocalDebugAABB() const;
+		Transform3D getWorldCameraTerrainChunkGlobalTransformApplied() const;
+		Transform3D getWorldCameraTerrainChunkDebugGlobalTransformApplied() const;
+		[[nodiscard]] String getWorldCameraTerrainChunkId() const;
+		[[nodiscard]] String getWorldCameraTerrainQuadrantName() const;
 		[[nodiscard]] int getNumSplits() const;
 		[[nodiscard]] int getNumJoins() const;
 		[[nodiscard]] int getNumChunks() const;
@@ -2163,7 +2163,7 @@ namespace godot
 		void refreshQuadrantsStatistics();
 		void resetMaterialParamsForEveryQuadrant();
 		void updateMaterialParamsForEveryQuadrant();
-		void setColliderNeedUpdateForEveryQuadrant();
+		void setColliderNeedUpdateForEveryQuadrant() const;
 		[[nodiscard]] GDN_TheWorld_Globals::ChunkDebugMode getRequiredChunkDebugMode() const
 		{
 			return m_requiredChunkDebugMode;
@@ -2249,7 +2249,7 @@ namespace godot
 		{
 			return m_mouseQuadrantHitSize;
 		}
-		godot::String getMouseChunkHitId()
+		[[nodiscard]] godot::String getMouseChunkHitId() const
 		{
 			if (m_mouseTrackedOnSomething && m_mouseHitTerrainChunk != nullptr && m_mouseHitTerrainChunk->isActive() /* && m_mouseHitQuadTree != nullptr*/)
 			{
@@ -2259,7 +2259,7 @@ namespace godot
 			else
 				return "";
 		}
-		godot::Vector3 getMouseChunkHitPos()
+		godot::Vector3 getMouseChunkHitPos() const
 		{
 			if (m_mouseTrackedOnSomething && m_mouseHitTerrainChunk != nullptr && m_mouseHitTerrainChunk->isActive() /* && m_mouseHitQuadTree != nullptr*/)
 			{
@@ -2268,7 +2268,7 @@ namespace godot
 			else
 				return Vector3();
 		}
-		float getMouseChunkHitSize()
+		[[nodiscard]] float getMouseChunkHitSize() const
 		{
 			if (m_mouseTrackedOnSomething && m_mouseHitTerrainChunk != nullptr && m_mouseHitTerrainChunk->isActive() /* && m_mouseHitQuadTree != nullptr*/)
 			{
@@ -2278,7 +2278,7 @@ namespace godot
 				return 0.0;
 		}
 
-		float getMouseChunkHitDistFromCam()
+		[[nodiscard]] float getMouseChunkHitDistFromCam() const
 		{
 			if (m_mouseTrackedOnSomething && m_mouseHitTerrainChunk != nullptr && m_mouseHitTerrainChunk->isActive() /* && m_mouseHitQuadTree != nullptr*/)
 			{
@@ -2600,9 +2600,9 @@ namespace godot
 		godot::Ref<godot::Image> getTestQuadrantSplatmapImage();
 		godot::Ref<godot::Image> getTestQuadrantGlobalmapImage();
 		godot::Ref<godot::Image> getTestQuadrantColormapImage();
-		godot::Vector2 getQuadrantPos();
-		godot::Vector2i getQuadrantPosIndex();
-		godot::String getGroundTextureName(int type);
+		godot::Vector2 getQuadrantPos() const;
+		godot::Vector2i getQuadrantPosIndex() const;
+		[[nodiscard]] godot::String getGroundTextureName(int type) const;
 		int getGroundTextureIdx(godot::String& layout, godot::String texName);
 		godot::Vector4 getGroundTextureIdxs(godot::String layput);
 
@@ -2627,9 +2627,9 @@ namespace godot
 		void endLastStreamOfQuadrants();
 
 		void worldCameraTerrainChunk(Chunk* c);
-		Chunk* worldCameraTerrainChunk();
+		[[nodiscard]] Chunk* worldCameraTerrainChunk() const;
 		void mouseHitTerrainChunk(Chunk* c);
-		Chunk* mouseHitTerrainChunk();
+		[[nodiscard]] Chunk* mouseHitTerrainChunk() const;
 
 		bool allVisibleCollidersReady();
 		[[nodiscard]] bool allCollidersReady() const;
@@ -2655,9 +2655,9 @@ namespace godot
 				m_finishedResizingGrid = b;
 		}
 
-		void terrainHeightsChangedEvent();
+		void terrainHeightsChangedEvent() const;
 
-		void prepareToCheckBlendNeeded();
+		void prepareToCheckBlendNeeded() const;
 
 		[[nodiscard]] float shaderParamSeaFlatSeaHeightApplied() const
 		{
@@ -2791,7 +2791,7 @@ namespace godot
 		//	return Map();
 		//}
 
-		int32_t getImageNumPixelsPerSize()
+		[[nodiscard]] int32_t getImageNumPixelsPerSize() const
 		{
 			return m_mapQuadrantImagesMap.getImageNumPixelsPerSize();
 		}
@@ -2923,7 +2923,7 @@ namespace godot
 		{
 			m_checkServerTextureRectInProgress = b;
 		}
-		godot::Node3D* getAnchorForOriginShift();
+		[[nodiscard]] godot::Node3D* getAnchorForOriginShift() const;
 
 		void worldQuadrantReady(TheWorld_Utils::QuadrantPos& pos);
 		void worldQuadrantWorkInProgress(TheWorld_Utils::QuadrantPos& pos);
@@ -2997,8 +2997,8 @@ namespace godot
 		{
 			m_refreshRequired = b;
 		}
-		bool isWorldQuadrantSelectedForEdit();
-		bool isMapQuadrantSelectedForEdit();
+		[[nodiscard]] bool isWorldQuadrantSelectedForEdit() const;
+		[[nodiscard]] bool isMapQuadrantSelectedForEdit() const;
 
 	private:
 		void doSelectWorldQuadrant(TheWorld_Utils::QuadrantPos& pos);
@@ -3008,7 +3008,7 @@ namespace godot
 		void doDeselectMapQuadrant();
 		void _findChildNodes(godot::Array& foundNodes, godot::Array& searchNodes, String searchClass);
 		void onTransformChanged();
-		GDN_TheWorld_Camera* getCachedCustomWorldCamera(bool useCache = true)
+		[[nodiscard]] GDN_TheWorld_Camera* getCachedCustomWorldCamera(bool useCache = true) const
 		{ 
 			return m_customWorldCamera;
 		};

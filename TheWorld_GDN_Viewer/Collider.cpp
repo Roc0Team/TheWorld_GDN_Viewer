@@ -329,7 +329,7 @@ namespace godot
 		updateTransform(0.0f);
 	}
 
-	void Collider::onCameraTransformChanged()
+	void Collider::onCameraTransformChanged() const
 	{
 		if (m_quadTree->Viewer()->Globals()->getParamDisableTerrainCollisions())
 			return;

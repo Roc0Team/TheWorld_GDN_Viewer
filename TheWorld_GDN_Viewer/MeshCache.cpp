@@ -146,7 +146,7 @@ namespace godot
 		return mesh;
 	}
 
-	Mesh* MeshCache::getMesh(int seams, int lod)
+	Mesh* MeshCache::getMesh(int seams, int lod) const
 	{
 		return m_meshCache[seams][lod].ptr();
 	}

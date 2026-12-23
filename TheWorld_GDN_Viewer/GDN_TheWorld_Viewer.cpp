@@ -119,12 +119,12 @@ void MapQuadrantImagesMap::eraseByRef(TheWorld_Utils::QuadrantPos& pos)
 	eraseUpdatingQuadrant(pos);
 }
 
-void MapQuadrantImagesMap::lock()
+void MapQuadrantImagesMap::lock() const
 {
 	//m_internalMutex.lock();
 	m_viewer->getMainProcessingMutex().lock();
 }
-void MapQuadrantImagesMap::unlock()
+void MapQuadrantImagesMap::unlock() const
 {
 	//#pragma warning(suppress: 26110)
 				//m_internalMutex.unlock();
@@ -169,14 +169,14 @@ void MapQuadrantImagesMap::clearThrash()
 	}
 }
 
-bool MapQuadrantImagesMap::updated()
+bool MapQuadrantImagesMap::updated() const
 {
 	//std::lock_guard<std::recursive_mutex> lock(m_internalMutex);
 	std::lock_guard<std::recursive_mutex> lock(m_viewer->getMainProcessingMutex());
 	return (!m_updatedQuadrants.empty());
 }
 
-bool MapQuadrantImagesMap::checkUpdatingQuadrants()
+bool MapQuadrantImagesMap::checkUpdatingQuadrants() const
 {
 	//std::lock_guard<std::recursive_mutex> lock(m_internalMutex);
 	std::lock_guard<std::recursive_mutex> lock(m_viewer->getMainProcessingMutex());
@@ -370,7 +370,7 @@ void GDN_TheWorld_Map::MapTextureRect::saveRectImage(godot::Ref<godot::Image> re
 	fileTimeStrFromFile(_imagePath);
 }
 
-bool GDN_TheWorld_Map::MapTextureRect::rectFull(std::chrono::system_clock::time_point& moreRecentQuadrantTime)
+bool GDN_TheWorld_Map::MapTextureRect::rectFull(std::chrono::system_clock::time_point& moreRecentQuadrantTime) const
 {
 	if (m_quadrantImages.empty())
 		return false;
@@ -429,12 +429,12 @@ bool GDN_TheWorld_Map::MapTextureRect::destroyInternalTextureRect()
 	return true;
 }
 
-bool GDN_TheWorld_Map::MapTextureRect::isTextureRectRendered()
+bool GDN_TheWorld_Map::MapTextureRect::isTextureRectRendered() const
 {
 	return getInternalTextureRect() != nullptr;
 }
 
-godot::TextureRect* GDN_TheWorld_Map::MapTextureRect::getInternalTextureRect()
+godot::TextureRect* GDN_TheWorld_Map::MapTextureRect::getInternalTextureRect() const
 {
 	return m_internalTextureRect;
 }
@@ -645,7 +645,7 @@ void GDN_TheWorld_Map::MapTextureRect::releaseQuadrantTextureOverride(TheWorld_U
 	}
 }
 
-godot::String GDN_TheWorld_Map::MapTextureRect::getImageCachePath()
+godot::String GDN_TheWorld_Map::MapTextureRect::getImageCachePath() const
 {
 	std::string cacheDir = tw_path_join(std::string(m_map->getCacheDir().utf8().get_data()), "MapRects");
 	std::string imagePath = tw_path_join(cacheDir, m_mapTextureRectPos.getName() + ".png");
@@ -656,7 +656,7 @@ godot::String GDN_TheWorld_Map::MapTextureRect::getImageCachePath()
 	return imagePath.c_str();
 }
 
-bool GDN_TheWorld_Map::MapTextureRect::eraseCachedTexture()
+bool GDN_TheWorld_Map::MapTextureRect::eraseCachedTexture() const
 {
 	godot::String imagePath = getImageCachePath();
 	std::string _imagePath = imagePath.utf8().get_data();
@@ -815,7 +815,7 @@ void GDN_TheWorld_Map::MapTextureRect::MapQuadrantTextureOverride::apply(GDN_The
 		queue_free();
 }
 
-bool GDN_TheWorld_Map::MapTextureRect::MapQuadrantTextureOverride::canBeErased(GDN_TheWorld_Map::MapQuadrantOverride* mapQuadrantOverride)
+bool GDN_TheWorld_Map::MapTextureRect::MapQuadrantTextureOverride::canBeErased(GDN_TheWorld_Map::MapQuadrantOverride* mapQuadrantOverride) const
 {
 	if (get_texture() == nullptr)
 		return true;
@@ -1049,7 +1049,7 @@ void GDN_TheWorld_Map::MapTextureRect::MapTextureColorOverlay::init(MapTextureRe
 	call_deferred("rect_status_changed");
 }
 
-void GDN_TheWorld_Map::MapTextureRect::MapTextureColorOverlay::rectStatusChanged()
+void GDN_TheWorld_Map::MapTextureRect::MapTextureColorOverlay::rectStatusChanged() const
 {
 	godot::Ref<godot::ShaderMaterial> mat = get_material();
 	bool highlighted = false;
@@ -2076,7 +2076,7 @@ float GDN_TheWorld_Map::worldSizeToGlobalSize(float worldSize)
 	return globalSize;
 }
 
-int32_t GDN_TheWorld_Map::getNumTextureRects()
+int32_t GDN_TheWorld_Map::getNumTextureRects() const
 {
 	int32_t num = 0;
 	
@@ -2094,7 +2094,7 @@ int32_t GDN_TheWorld_Map::getNumTextureRects()
 	return num;
 }
 
-int32_t GDN_TheWorld_Map::getMapQuadrantColorOverrideNum()
+int32_t GDN_TheWorld_Map::getMapQuadrantColorOverrideNum() const
 {
 	int32_t num = 0;
 	
@@ -2102,7 +2102,7 @@ int32_t GDN_TheWorld_Map::getMapQuadrantColorOverrideNum()
 	return num;
 }
 
-int32_t GDN_TheWorld_Map::getMapQuadrantTextureOverrideNum()
+int32_t GDN_TheWorld_Map::getMapQuadrantTextureOverrideNum() const
 {
 	int32_t num = 0;
 	
@@ -2202,7 +2202,7 @@ void GDN_TheWorld_Map::releaseQuadrantTextureOverride(TheWorld_Utils::QuadrantPo
 	}
 }
 
-void GDN_TheWorld_Map::getAllMapQuadrantOverridePos(std::list<TheWorld_Utils::QuadrantPos>& list, bool onlyEdited)
+void GDN_TheWorld_Map::getAllMapQuadrantOverridePos(std::list<TheWorld_Utils::QuadrantPos>& list, bool onlyEdited) const
 {
 	std::lock_guard<std::recursive_mutex> lockM(m_mapViewer->getViewer()->getMainProcessingMutex());
 	list.clear();
@@ -2218,7 +2218,7 @@ void GDN_TheWorld_Map::getAllMapQuadrantOverridePos(std::list<TheWorld_Utils::Qu
 	}
 }
 
-size_t GDN_TheWorld_Map::getAllMapQuadrantOverrideNum(bool onlyEdited)
+size_t GDN_TheWorld_Map::getAllMapQuadrantOverrideNum(bool onlyEdited) const
 {
 	std::lock_guard<std::recursive_mutex> lockM(m_mapViewer->getViewer()->getMainProcessingMutex());
 	
@@ -2402,7 +2402,7 @@ void GDN_TheWorld_Map::worldQuadrantsMapReset()
 	}
 }
 
-godot::String GDN_TheWorld_Map::getCacheDir()
+godot::String GDN_TheWorld_Map::getCacheDir() const
 {
 	return m_mapViewer->getViewer()->Globals()->getCacheDir(m_mapViewer->getViewer()->getLevel());
 }
@@ -3041,7 +3041,7 @@ GDN_TheWorld_MapViewportContainer::~GDN_TheWorld_MapViewportContainer()
 {
 }
 
-void GDN_TheWorld_MapViewportContainer::_notification(int p_what)
+void GDN_TheWorld_MapViewportContainer::_notification(int p_what) const
 {
 	//if (p_what != NOTIFICATION_PROCESS
 	//	and p_what != NOTIFICATION_WM_MOUSE_ENTER and p_what != NOTIFICATION_WM_MOUSE_EXIT
@@ -3073,7 +3073,7 @@ void GDN_TheWorld_MapViewportContainer::_notification(int p_what)
 	}
 }
 
-void GDN_TheWorld_MapViewportContainer::sizeChanged(godot::Vector2 newSize)
+void GDN_TheWorld_MapViewportContainer::sizeChanged(godot::Vector2 newSize) const
 {
 	GDN_TheWorld_MapViewer* mapViewer = getMapViewer();
 	if (mapViewer != nullptr)
@@ -3271,13 +3271,13 @@ void GDN_TheWorld_HudControls::showLoadingBar(bool reset)
 	}
 }
 
-void GDN_TheWorld_HudControls::hideLoadingBar()
+void GDN_TheWorld_HudControls::hideLoadingBar() const
 {
 	if (m_loadingVBox != nullptr)
 		m_loadingVBox->set_visible(false);
 }
 
-bool GDN_TheWorld_HudControls::isLoadingBarVisibile()
+bool GDN_TheWorld_HudControls::isLoadingBarVisibile() const
 {
 	if (m_loadingVBox != nullptr)
 		return m_loadingVBox->is_visible();
@@ -3421,7 +3421,7 @@ void GDN_TheWorld_MapModder::initForGlobalMap(QuadTree* quadtree, size_t tileSiz
 	}
 }
 
-bool GDN_TheWorld_MapModder::ready()
+bool GDN_TheWorld_MapModder::ready() const
 {
 	if (working())
 		return false;
@@ -3434,7 +3434,7 @@ bool GDN_TheWorld_MapModder::ready()
 	return true;
 }
 
-bool GDN_TheWorld_MapModder::working()
+bool GDN_TheWorld_MapModder::working() const
 {
 	if (startProcessRequired())
 		return true;
@@ -3445,7 +3445,7 @@ bool GDN_TheWorld_MapModder::working()
 	return workToDo();
 }
 
-bool GDN_TheWorld_MapModder::workToDo()
+bool GDN_TheWorld_MapModder::workToDo() const
 {
 	if (!m_tilesQueue.empty())
 		return true;
@@ -4208,7 +4208,7 @@ void GDN_TheWorld_MapModder::custom_ready(GDN_TheWorld_Viewer* viewer, Node* par
 	//}
 }
 
-void GDN_TheWorld_MapModder::debug_process(double _delta)
+void GDN_TheWorld_MapModder::debug_process(double _delta) const
 {
 	{
 		if (m_debugSprite != nullptr)
@@ -4586,7 +4586,7 @@ void GDN_TheWorld_Viewer::setAnchorForOriginShift(godot::Node3D* anchorForOrigin
 	m_anchorForOriginShift = anchorForOriginShift;
 }
 
-godot::Node3D* GDN_TheWorld_Viewer::getAnchorForOriginShift()
+godot::Node3D* GDN_TheWorld_Viewer::getAnchorForOriginShift() const
 {
 	return m_anchorForOriginShift;
 }
@@ -14014,7 +14014,7 @@ void GDN_TheWorld_Viewer::createEditModeUI()
 	}
 }
 
-bool GDN_TheWorld_Viewer::isWorldQuadrantSelectedForEdit()
+bool GDN_TheWorld_Viewer::isWorldQuadrantSelectedForEdit() const
 {
 	if (m_selectedWorldQuadrantPos.empty())
 		return false;
@@ -14031,7 +14031,7 @@ bool GDN_TheWorld_Viewer::isWorldQuadrantSelectedForEdit()
 	}
 }
 
-bool GDN_TheWorld_Viewer::isMapQuadrantSelectedForEdit()
+bool GDN_TheWorld_Viewer::isMapQuadrantSelectedForEdit() const
 {
 	if (m_selectedMapQuadrantPos.empty())
 		return false;
@@ -14385,7 +14385,7 @@ godot::Camera3D* GDN_TheWorld_Viewer::getWorldCameraInEditor()
 	return editorCamera;
 }
 
-Chunk* GDN_TheWorld_Viewer::worldCameraTerrainChunk()
+Chunk* GDN_TheWorld_Viewer::worldCameraTerrainChunk() const
 {
 	return m_worldCameraTerrainChunk;
 }
@@ -14395,7 +14395,7 @@ void GDN_TheWorld_Viewer::worldCameraTerrainChunk(Chunk* c)
 	m_worldCameraTerrainChunk = c;
 }
 
-Chunk* GDN_TheWorld_Viewer::mouseHitTerrainChunk()
+Chunk* GDN_TheWorld_Viewer::mouseHitTerrainChunk() const
 {
 	return m_mouseHitTerrainChunk;
 }
@@ -14683,7 +14683,7 @@ void GDN_TheWorld_Viewer::updateMaterialParamsForEveryQuadrant()
 	}
 }
 
-void GDN_TheWorld_Viewer::setColliderNeedUpdateForEveryQuadrant()
+void GDN_TheWorld_Viewer::setColliderNeedUpdateForEveryQuadrant() const
 {
 	for (auto& itQuadTree : m_worldQuadrantsMap)
 		if (itQuadTree.second->isValid())
@@ -14704,7 +14704,7 @@ void GDN_TheWorld_Viewer::setColliderNeedUpdateForEveryQuadrant()
 //	onTransformChanged();
 //}
 
-AABB GDN_TheWorld_Viewer::getWorldCameraTerrainChunkLocalAABB()
+AABB GDN_TheWorld_Viewer::getWorldCameraTerrainChunkLocalAABB() const
 {
 	if (m_worldCameraTerrainChunk && !m_worldCameraTerrainChunk->isMeshNull())
 		return m_worldCameraTerrainChunk->getAABB();
@@ -14712,7 +14712,7 @@ AABB GDN_TheWorld_Viewer::getWorldCameraTerrainChunkLocalAABB()
 		return AABB();
 }
 
-AABB GDN_TheWorld_Viewer::getWorldCameraTerrainChunkLocalDebugAABB()
+AABB GDN_TheWorld_Viewer::getWorldCameraTerrainChunkLocalDebugAABB() const
 {
 	if (m_worldCameraTerrainChunk && !m_worldCameraTerrainChunk->isDebugMeshNull())
 		return m_worldCameraTerrainChunk->getDebugMeshAABB();
@@ -14720,7 +14720,7 @@ AABB GDN_TheWorld_Viewer::getWorldCameraTerrainChunkLocalDebugAABB()
 		return AABB();
 }
 
-Transform3D GDN_TheWorld_Viewer::getWorldCameraTerrainChunkGlobalTransformApplied()
+Transform3D GDN_TheWorld_Viewer::getWorldCameraTerrainChunkGlobalTransformApplied() const
 {
 	if (m_worldCameraTerrainChunk && !m_worldCameraTerrainChunk->isMeshNull())
 		return m_worldCameraTerrainChunk->getGlobalTransformApplied();
@@ -14728,7 +14728,7 @@ Transform3D GDN_TheWorld_Viewer::getWorldCameraTerrainChunkGlobalTransformApplie
 		return Transform3D();
 }
 
-Transform3D GDN_TheWorld_Viewer::getWorldCameraTerrainChunkDebugGlobalTransformApplied()
+Transform3D GDN_TheWorld_Viewer::getWorldCameraTerrainChunkDebugGlobalTransformApplied() const
 {
 	if (m_worldCameraTerrainChunk && !m_worldCameraTerrainChunk->isDebugMeshNull())
 		return m_worldCameraTerrainChunk->getDebugGlobalTransformApplied();
@@ -14737,7 +14737,7 @@ Transform3D GDN_TheWorld_Viewer::getWorldCameraTerrainChunkDebugGlobalTransformA
 }
 
 
-String GDN_TheWorld_Viewer::getWorldCameraTerrainChunkId()
+String GDN_TheWorld_Viewer::getWorldCameraTerrainChunkId() const
 {
 	if (m_worldCameraTerrainChunk)
 		return m_worldCameraTerrainChunk->getPos().getIdStr().c_str();
@@ -14745,7 +14745,7 @@ String GDN_TheWorld_Viewer::getWorldCameraTerrainChunkId()
 		return "";
 }
 
-String GDN_TheWorld_Viewer::getWorldCameraTerrainQuadrantName()
+String GDN_TheWorld_Viewer::getWorldCameraTerrainQuadrantName() const
 {
 	if (m_worldCameraTerrainChunk)
 		return m_worldCameraTerrainChunk->getQuadTree()->getQuadrant()->getPos().getName().c_str();
@@ -16110,17 +16110,17 @@ godot::Ref<godot::Image> GDN_TheWorld_Viewer::getTestQuadrantColormapImage()
 	return m_testQuadrantColormapImage;
 }
 
-godot::Vector2 GDN_TheWorld_Viewer::getQuadrantPos()
+godot::Vector2 GDN_TheWorld_Viewer::getQuadrantPos() const
 {
 	return godot::Vector2(m_tempPos.getLowerXGridVertex(), m_tempPos.getLowerZGridVertex());
 }
 
-godot::Vector2i GDN_TheWorld_Viewer::getQuadrantPosIndex()
+godot::Vector2i GDN_TheWorld_Viewer::getQuadrantPosIndex() const
 {
 	return godot::Vector2i(m_tempPos.getIndexPosX(), m_tempPos.getIndexPosZ());
 }
 
-godot::String GDN_TheWorld_Viewer::getGroundTextureName(int type)
+godot::String GDN_TheWorld_Viewer::getGroundTextureName(int type) const
 {
 	if (type == 0)
 	{
@@ -16253,7 +16253,7 @@ std::string GDN_TheWorld_Viewer::DebugRayToUpdateGridDimensionDrawer::sideToStri
 	}
 }
 
-void GDN_TheWorld_Viewer::terrainHeightsChangedEvent()
+void GDN_TheWorld_Viewer::terrainHeightsChangedEvent() const
 {
 	for (auto& item : m_worldQuadrantsMap)
 	{
@@ -16263,7 +16263,7 @@ void GDN_TheWorld_Viewer::terrainHeightsChangedEvent()
 	}
 }
 
-void GDN_TheWorld_Viewer::prepareToCheckBlendNeeded()
+void GDN_TheWorld_Viewer::prepareToCheckBlendNeeded() const
 {
 	for (auto& item : m_worldQuadrantsMap)
 	{

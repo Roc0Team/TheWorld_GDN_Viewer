@@ -49,9 +49,9 @@ namespace godot {
 		void _physics_process(double _delta) override;
 
 	public:
-		godot::Vector2 getSavedGlobalPosition();
-		godot::Transform2D getCameraWorldTransform();
-		godot::Vector2 getCameraWorldPos();
+		godot::Vector2 getSavedGlobalPosition() const;
+		godot::Transform2D getCameraWorldTransform() const;
+		godot::Vector2 getCameraWorldPos() const;
 
 		void init(GDN_TheWorld_MapViewer* mapViewer)
 		{

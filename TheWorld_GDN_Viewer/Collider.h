@@ -26,7 +26,7 @@ namespace godot
 		bool setData(bool hiResData);
 		void updateTransform(float gridStepInWU);
 		void onGlobalTransformChanged();
-		void onCameraTransformChanged();
+		void onCameraTransformChanged() const;
 		void setTransform(Transform3D t) const;
 		Transform3D getTransform() const;
 		[[nodiscard]] bool hasData() const

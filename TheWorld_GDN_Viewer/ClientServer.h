@@ -241,7 +241,7 @@ namespace TheWorld_ClientServer
 		{
 			return m_replyParams[index]; 
 		}
-		size_t getNumReplyParams()
+		[[nodiscard]] size_t getNumReplyParams() const
 		{
 			return m_replyParams.size(); 
 		}
@@ -250,7 +250,7 @@ namespace TheWorld_ClientServer
 		{
 			return m_inputParams[index]; 
 		}
-		size_t getNumInputParams()
+		[[nodiscard]] size_t getNumInputParams() const
 		{
 			return m_inputParams.size(); 
 		}
@@ -281,7 +281,7 @@ namespace TheWorld_ClientServer
 
 		void onExecMethodAsync();
 
-		bool clientCallbackSpecified()
+		[[nodiscard]] bool clientCallbackSpecified() const
 		{
 			return m_clientCallback != nullptr;
 		}

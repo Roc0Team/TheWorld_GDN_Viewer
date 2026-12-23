@@ -143,12 +143,12 @@ namespace godot
 		m_processInProgress = false;
 	}
 
-	void GDN_TheWorld_Quadrant::setColliderTransform(Transform3D t)
+	void GDN_TheWorld_Quadrant::setColliderTransform(Transform3D t) const
 	{
 		m_quadTree->getQuadrant()->getCollider()->setTransform(t);
 	}
 
-	Transform3D GDN_TheWorld_Quadrant::getColliderTransform()
+	Transform3D GDN_TheWorld_Quadrant::getColliderTransform() const
 	{
 		return m_quadTree->getQuadrant()->getCollider()->getTransform();
 	}

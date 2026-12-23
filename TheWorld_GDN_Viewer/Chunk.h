@@ -415,19 +415,19 @@ namespace godot
 				//m_lod = pos.m_lod;
 				return *this;
 			}
-			int getLod(void) const
+			[[nodiscard]] int getLod(void) const
 			{
 				return m_lod; 
 			}
-			int getSlotPosX(void) const
+			[[nodiscard]] int getSlotPosX(void) const
 			{
 				return m_slotPosX; 
 			}
-			int getSlotPosZ(void) const
+			[[nodiscard]] int getSlotPosZ(void) const
 			{
 				return m_slotPosZ; 
 			}
-			std::string getIdStr(void) const
+			[[nodiscard]] std::string getIdStr(void) const
 			{
 				return "LOD:" + std::to_string(m_lod) + "-X:" + std::to_string(m_slotPosX) + "-Z:" + std::to_string(m_slotPosZ);
 			}
@@ -445,7 +445,7 @@ namespace godot
 		virtual ~Chunk();
 		
 		static enum QuadType getQuadType(enum ChunkType type);
-		enum QuadType getOwnQuadType(void) const;
+		[[nodiscard]] enum QuadType getOwnQuadType(void) const;
 		void initVisual(godot::Ref<godot::Material>& mat);
 		//void initSeaVisual(godot::Ref<godot::Material>& seaMat);
 		void deinit(void);
@@ -477,19 +477,19 @@ namespace godot
 		virtual void update(bool isVisible);
 		virtual void setActive(bool b);
 
-		bool isActive(void) const
+		[[nodiscard]] bool isActive(void) const
 		{
 			return m_active; 
 		}
-		bool isVisible(void) const
+		[[nodiscard]] bool isVisible(void) const
 		{
 			return m_visible; 
 		}
-		bool isDebugContentVisible(void) const
+		[[nodiscard]] bool isDebugContentVisible(void) const
 		{
 			return m_debugContentVisible; 
 		}
-		bool isPendingUpdate(void) const
+		[[nodiscard]] bool isPendingUpdate(void) const
 		{
 			return m_pendingUpdate; 
 		}
@@ -497,7 +497,7 @@ namespace godot
 		{
 			m_pendingUpdate = b; 
 		}
-		bool gotJustJoined(void) const
+		[[nodiscard]] bool gotJustJoined(void) const
 		{
 			return m_justJoined; 
 		}
@@ -505,15 +505,15 @@ namespace godot
 		{
 			m_justJoined = b; 
 		}
-		int getLod(void) const
+		[[nodiscard]] int getLod(void) const
 		{
 			return m_lod; 
 		}
-		int getSlotPosX(void) const
+		[[nodiscard]] int getSlotPosX(void) const
 		{
 			return m_slotPosX; 
 		}
-		int getSlotPosZ(void) const
+		[[nodiscard]] int getSlotPosZ(void) const
 		{
 			return m_slotPosZ; 
 		}
@@ -525,7 +525,7 @@ namespace godot
 		{
 			return ChunkPos(m_slotPosX, m_slotPosZ, m_lod); 
 		}
-		float getChunkSizeInWUs(void) const
+		[[nodiscard]] float getChunkSizeInWUs(void) const
 		{
 			return m_chunkSizeInWUs;
 		}
@@ -535,7 +535,7 @@ namespace godot
 			return m_aabb;
 		};
 		//void getCameraPosInMap(Vector3& lastCameraPosInMap) const;
-		bool isCameraVerticalOnChunk(void) const
+		[[nodiscard]] bool isCameraVerticalOnChunk(void) const
 		{
 			return m_isCameraVerticalOnChunk;
 		}
@@ -553,7 +553,7 @@ namespace godot
 			else
 				m_quad = quad;
 		};
-		enum PosInQuad getPosInQuad(void) const
+		[[nodiscard]] enum PosInQuad getPosInQuad(void) const
 		{
 			return m_posInQuad;
 		}
@@ -562,41 +562,41 @@ namespace godot
 			return m_quadTree; 
 		};
 		bool isQuadTreeVisible(void);
-		float getLowerXInWUsGlobal(void) const
+		[[nodiscard]] float getLowerXInWUsGlobal(void) const
 		{
 			return m_originXInWUsGlobal;
 		}
-		float getLowerZInWUsGlobal(void) const
+		[[nodiscard]] float getLowerZInWUsGlobal(void) const
 		{
 			return m_originZInWUsGlobal;
 		}
 
-		int getFirstWorldVertRow(void) const
+		[[nodiscard]] int getFirstWorldVertRow(void) const
 		{
 			return m_firstWorldVertRow;
 		}
-		int getFirstWorldVertCol(void) const
+		[[nodiscard]] int getFirstWorldVertCol(void) const
 		{
 			return m_firstWorldVertCol;
 		}
-		int getLastWorldVertRow(void) const
+		[[nodiscard]] int getLastWorldVertRow(void) const
 		{
 			return m_lastWorldVertRow;
 		}
-		int getLastWorldVertCol(void) const
+		[[nodiscard]] int getLastWorldVertCol(void) const
 		{
 			return m_lastWorldVertCol;
 		}
 		void checkMouseHit(void);
 		bool checkHit(godot::Vector3 hit);
 		void setDistanceFromCamera(float distanceFromCamera);
-		float getDistanceFromCamera(void) const;
+		[[nodiscard]] float getDistanceFromCamera(void) const;
 		Quad* getQuad(void)
 		{
 			return m_quad;
 		}
 		//godot::AABB getSeaAABB(void);
-		enum ChunkType chunkType(void) const
+		[[nodiscard]] enum ChunkType chunkType(void) const
 		{
 			return m_chunkType;
 		}

@@ -35,7 +35,7 @@ namespace godot
 		};
 		THEWORLD_API ~GDN_TheWorld_Exception() {};
 
-		const char* what() const throw ()
+		[[nodiscard]] const char* what() const throw ()
 		{
 			return m_message.c_str();
 		}

@@ -115,12 +115,12 @@ namespace godot
 					m_lastStatusChangeTime = TIME()->get_ticks_msec();
 				}
 			}
-			enum UpdateStatus status(void) const
+			[[nodiscard]] enum UpdateStatus status(void) const
 			{
 				return m_status;
 			}
 
-			uint64_t elapsedFromLastStatusChange(void) const
+			[[nodiscard]] uint64_t elapsedFromLastStatusChange(void) const
 			{
 				return TIME()->get_ticks_msec() - m_lastStatusChangeTime;
 			}
@@ -163,16 +163,16 @@ namespace godot
 		{
 			return s_optimizationLevel;
 		}
-		int32_t getImageNumPixelsPerSize(void) const
+		[[nodiscard]] int32_t getImageNumPixelsPerSize(void) const
 		{
 			return m_imageNumPixelsPerSize;
 		}
 
-		size_t getNumUpdatingQuadrants(void) const
+		[[nodiscard]] size_t getNumUpdatingQuadrants(void) const
 		{
 			return m_updatingQuadrants.size();
 		}
-		size_t getNumQuadrantsToShow(void) const
+		[[nodiscard]] size_t getNumQuadrantsToShow(void) const
 		{
 			return m_updatedQuadrants.size();
 		}
@@ -396,28 +396,28 @@ namespace godot
 			~MapQuadrantOverride(void);
 
 			void internalSetName(void);
-			std::string getName(void) const
+			[[nodiscard]] std::string getName(void) const
 			{
 				return  m_name;
 			}
 			//void render(void);
 			void setVisible(bool b);
-			enum QuadTree::QuadrantDepth quadrantDepth(void) const
+			[[nodiscard]] enum QuadTree::QuadrantDepth quadrantDepth(void) const
 			{
 				return m_quadrantDepth;
 			}
-			int numQuadrantsFromCameraQuadrant(void) const
+			[[nodiscard]] int numQuadrantsFromCameraQuadrant(void) const
 			{
 				return m_numQuadrantsFromCameraQuadrant;
 			}
 			void quadrantDepth(enum QuadTree::QuadrantDepth quadrantDepth, int numQuadrantsFromCameraQuadrant);
-			bool isQuadrantReady(void) const
+			[[nodiscard]] bool isQuadrantReady(void) const
 			{
 				return m_quadrantReady;
 			}
 			void quadrantReady(void);
 			void quadrantWorkInProgress(void);
-			bool quadrantActuallyInWorld(void) const
+			[[nodiscard]] bool quadrantActuallyInWorld(void) const
 			{
 				return m_quadrantActuallyInWorld;
 			}
@@ -426,7 +426,7 @@ namespace godot
 				m_quadrantActuallyInWorld = b;
 			}
 
-			bool overrideTerrainTypeNull(void) const
+			[[nodiscard]] bool overrideTerrainTypeNull(void) const
 			{
 				if (m_terrainEdit.terrainType == TheWorld_Utils::TerrainEdit::TerrainType::notset)
 					return true;
@@ -434,15 +434,15 @@ namespace godot
 					return true;
 				return false;
 			}
-			bool overrideTerrainTypeUnknown(void) const
+			[[nodiscard]] bool overrideTerrainTypeUnknown(void) const
 			{
 				return m_terrainEdit.terrainType == TheWorld_Utils::TerrainEdit::TerrainType::unknown;
 			}
-			bool overrideTerrainTypeSet(void) const
+			[[nodiscard]] bool overrideTerrainTypeSet(void) const
 			{
 				return !overrideTerrainTypeNull();
 			}
-			bool edited(void) const
+			[[nodiscard]] bool edited(void) const
 			{
 				return overrideTerrainTypeSet();
 			}
@@ -455,7 +455,7 @@ namespace godot
 					applyTexture();
 				}
 			}
-			bool canBeErased(void) const
+			[[nodiscard]] bool canBeErased(void) const
 			{
 				if (overrideTerrainTypeNull() and not quadrantActuallyInWorld() and not refreshInProgress())
 					return true;
@@ -469,15 +469,15 @@ namespace godot
 			{
 				m_terrainEdit = terrainEdit;
 			}
-			TheWorld_Utils::TerrainEdit getTerrainEdit(void) const
+			[[nodiscard]] TheWorld_Utils::TerrainEdit getTerrainEdit(void) const
 			{
 				return m_terrainEdit;
 			}
-			TheWorld_Utils::TerrainEdit::TerrainType getTerrainType(void) const
+			[[nodiscard]] TheWorld_Utils::TerrainEdit::TerrainType getTerrainType(void) const
 			{
 				return m_terrainEdit.terrainType;
 			}
-			bool editMode(void) const
+			[[nodiscard]] bool editMode(void) const
 			{
 				return m_editMode;
 			}
@@ -486,7 +486,7 @@ namespace godot
 				m_editMode = b;
 			}
 
-			bool refreshInProgress(void) const
+			[[nodiscard]] bool refreshInProgress(void) const
 			{
 				return m_refreshInProgress;
 			}
@@ -495,7 +495,7 @@ namespace godot
 				m_refreshInProgress = b;
 			}
 
-			bool quadrantOverrideBlendNeeded(void) const
+			[[nodiscard]] bool quadrantOverrideBlendNeeded(void) const
 			{
 				return m_quadrantOverrideBlendNeeded;
 			}
@@ -504,7 +504,7 @@ namespace godot
 				m_quadrantOverrideBlendNeeded = b;
 			}
 
-			TheWorld_Utils::QuadrantPos getPos(void) const
+			[[nodiscard]] TheWorld_Utils::QuadrantPos getPos(void) const
 			{
 				return m_quadrantPos;
 			}
@@ -645,7 +645,7 @@ namespace godot
 			void detachTextureResource(TheWorld_Utils::QuadrantPos& quadrantPos);
 			void detachColorResource(TheWorld_Utils::QuadrantPos& quadrantPos);
 
-			TheWorld_Utils::MapTextureRectPos pos(void) const
+			[[nodiscard]] TheWorld_Utils::MapTextureRectPos pos(void) const
 			{
 				return m_mapTextureRectPos;
 			}
@@ -661,7 +661,7 @@ namespace godot
 			bool renderInternalTexture(void);
 			void renderImage(godot::Ref<godot::Image> image);
 			godot::String getImageCachePath(void);
-			std::string fileTimeStr(void) const
+			[[nodiscard]] std::string fileTimeStr(void) const
 			{
 				return m_fileTimeStr;
 			}
@@ -724,7 +724,7 @@ namespace godot
 			void releaseQuadrantColorOverride(TheWorld_Utils::QuadrantPos& quadrantPos);
 			void releaseQuadrantTextureOverride(TheWorld_Utils::QuadrantPos& quadrantPos);
 
-			GDN_TheWorld_Map* getMap(void) const
+			[[nodiscard]] GDN_TheWorld_Map* getMap(void) const
 			{
 				return m_map;
 			}
@@ -740,11 +740,11 @@ namespace godot
 				~QuadrantImage()
 				{
 				}
-				godot::Ref<godot::Image> image(void) const
+				[[nodiscard]] godot::Ref<godot::Image> image(void) const
 				{
 					return m_image;
 				}
-				std::chrono::system_clock::time_point quadrantTime(void) const
+				[[nodiscard]] std::chrono::system_clock::time_point quadrantTime(void) const
 				{
 					return m_quadrantTime;
 				}
@@ -797,11 +797,11 @@ namespace godot
 			{
 			}
 
-			TheWorld_Utils::MapTextureRectPos pos(void) const
+			[[nodiscard]] TheWorld_Utils::MapTextureRectPos pos(void) const
 			{
 				return m_mapTextureRectPos;
 			}
-			std::string utcFileTimeStr(void) const
+			[[nodiscard]] std::string utcFileTimeStr(void) const
 			{
 				return m_utcFileTimeStr;
 			}
@@ -818,11 +818,11 @@ namespace godot
 					m_status = Status::UploadRequired;
 				return m_status == Status::UploadRequired;
 			}
-			bool uploadInProgress(void) const
+			[[nodiscard]] bool uploadInProgress(void) const
 			{
 				return m_status == Status::UploadInProgress;
 			}
-			bool uploaded(void) const
+			[[nodiscard]] bool uploaded(void) const
 			{
 				return m_status == Status::Uploaded;
 			}
@@ -863,7 +863,7 @@ namespace godot
 		virtual void _physics_process(double _delta) override;
 
 	public:
-		bool dragBoxOn(void) const
+		[[nodiscard]] bool dragBoxOn(void) const
 		{
 			return m_dragBoxOn;
 		}
@@ -872,7 +872,7 @@ namespace godot
 		void enterMapMode(void);
 		void exitMapMode(void);
 		void setMapGridLineThickness(float thickness);
-		bool mapGridOn(void) const
+		[[nodiscard]] bool mapGridOn(void) const
 		{
 			return m_mapGridOn;
 		}
@@ -880,7 +880,7 @@ namespace godot
 		void replyFromServer(TheWorld_ClientServer::ClientServerExecution& reply) override;
 		virtual void threadInit(void) override {}
 		virtual void threadDeinit(void) override {}
-		GDN_TheWorld_MapViewer* getMapViewer(void) const
+		[[nodiscard]] GDN_TheWorld_MapViewer* getMapViewer(void) const
 		{
 			return m_mapViewer;
 		}
@@ -891,15 +891,15 @@ namespace godot
 
 		//void setScale(float scaleFactor);
 		float getQuadrantWorldSize(void);
-		float getQuadrantGlobalSize(void) const;
-		int32_t getNumQuadrantsPerSize(void) const;
+		[[nodiscard]] float getQuadrantGlobalSize(void) const;
+		[[nodiscard]] int32_t getNumQuadrantsPerSize(void) const;
 		godot::Vector2i getImageSize(void) const;
 		godot::Vector2i getTextureRectSize(void) const;
 		//godot::Vector2i getTextureRectIdxFromWorldPos(float x, float z, int level, int numVerticesPerSize, float gridStepInWU) const;
 		void getScreenTextureRects(std::vector<TheWorld_Utils::MapTextureRectPos>& rectsPos);
 		bool eraseNotInScreenTextureRects(void);
 		godot::Rect2 getScreenRectInGlobalCoord(void) const;
-		godot::Size2 getScreenSizeInGlobalCoord(void) const;
+		[[nodiscard]] godot::Size2 getScreenSizeInGlobalCoord(void) const;
 		godot::Vector2 getMousePosInGlobalCoord(void) const;
 		godot::Vector2 getMousePosInGlobalCoord(godot::Vector2 mousePosInViewport) const;
 
@@ -1138,9 +1138,9 @@ namespace godot
 		bool ready(void);
 		TheWorld_Utils::MemoryBuffer* getOutBuffer(void);
 		void startProcessRequired(bool b);
-		bool startProcessRequired(void) const;
+		[[nodiscard]] bool startProcessRequired(void) const;
 		void deinitRequired(bool b);
-		bool deinitRequired(void) const;
+		[[nodiscard]] bool deinitRequired(void) const;
 		//godot::Vector2 eastQuadrantheights(void) const
 		//{
 		//	return m_eastQuadrantheights;
@@ -1290,19 +1290,19 @@ namespace godot
 				m_viewer = event.m_viewer;
 				m_mousePosInViewport = event.m_mousePosInViewport;
 			}
-			enum TrackedInputEventType type(void) const
+			[[nodiscard]] enum TrackedInputEventType type(void) const
 			{
 				return m_type;
 			}
-			std::chrono::system_clock::time_point time(void) const
+			[[nodiscard]] std::chrono::system_clock::time_point time(void) const
 			{
 				return m_time;
 			}
-			std::string strTime(void) const
+			[[nodiscard]] std::string strTime(void) const
 			{
 				return TheWorld_Utils::time_point_to_str_time(m_time);
 			}
-			bool isAvailable(void) const
+			[[nodiscard]] bool isAvailable(void) const
 			{
 				if (m_delayToBeAvailable == 0)
 					return true;
@@ -1315,11 +1315,11 @@ namespace godot
 			{
 				m_type = TrackedInputEventType::NOT_SET;
 			}
-			bool isReset(void) const
+			[[nodiscard]] bool isReset(void) const
 			{
 				return m_type == TrackedInputEventType::NOT_SET;
 			}
-			GDN_TheWorld_Viewer* getViewer() const
+			[[nodiscard]] GDN_TheWorld_Viewer* getViewer() const
 			{
 				return m_viewer;
 			}
@@ -1561,7 +1561,7 @@ namespace godot
 					previousStepElapsedFromProcessStart = m_currentElapsedFromProcessStart;
 				}
 			}
-			size_t getNumInCurrentExecution(void) const
+			[[nodiscard]] size_t getNumInCurrentExecution(void) const
 			{
 				return m_numInCurrentExecution;
 			}
@@ -1670,7 +1670,7 @@ namespace godot
 					return "not_set";
 				}
 			}
-			std::string name(void) const
+			[[nodiscard]] std::string name(void) const
 			{
 				return idxToString(m_idx);
 			}
@@ -1680,7 +1680,7 @@ namespace godot
 				size_t averageElapsedFromProcessStart = getAverageElapsedFromProcessStart(num);
 				return name() + " - Avg execution (num " + std::to_string(num) + ") = " + TheWorld_Utils::quickAddThousandSeparators(std::to_string(averageElapsedFromProcessStart / 1000)) + " mcs" + (m_numInCurrentExecution > 0 ? std::string(" - Last execution ") + "(" + std::to_string(m_numInCurrentExecution) + " times)" + " = " + TheWorld_Utils::quickAddThousandSeparators(std::to_string(m_currentElapsedFromProcessStart / 1000)) + " mcs" : "");
 			}
-			enum ProcessStepIdx getIdx(void) const
+			[[nodiscard]] enum ProcessStepIdx getIdx(void) const
 			{
 				return m_idx;
 			}
@@ -1705,7 +1705,7 @@ namespace godot
 				//if (m_idx == ProcessStepIdx::EndOfProcessExecution)				// DEBUG
 				//	assert(m_idx == ProcessStepIdx::EndOfProcessExecution);		// DEBUG
 			}
-			bool setInOrdering(void) const
+			[[nodiscard]] bool setInOrdering(void) const
 			{
 				return m_setInOrdering;
 			}
@@ -1713,7 +1713,7 @@ namespace godot
 			{
 				m_setInOrdering = b;
 			}
-			size_t getTotDiffFromPreviousStep(void) const
+			[[nodiscard]] size_t getTotDiffFromPreviousStep(void) const
 			{
 				//return m_totDiffFromPreviousStep;
 				return m_totDiffFromPreviousStep_1;
@@ -1805,7 +1805,7 @@ namespace godot
 				return m_stepsOrder;
 			}
 
-			std::string lastAddedStepName(void) const
+			[[nodiscard]] std::string lastAddedStepName(void) const
 			{
 				return ProcessStep::idxToString(m_lastStepIdx);
 			}
@@ -1821,7 +1821,7 @@ namespace godot
 
 		GDN_TheWorld_Viewer();
 		~GDN_TheWorld_Viewer();
-		bool initRequired(void) const
+		[[nodiscard]] bool initRequired(void) const
 		{
 			return m_initRequired;
 		};
@@ -1833,7 +1833,7 @@ namespace godot
 		bool canDeinit(void);
 		void preDeinit(void);
 		void deinit(void);
-		bool quitting() const
+		[[nodiscard]] bool quitting() const
 		{
 			return m_quitting;
 		}
@@ -1881,11 +1881,11 @@ namespace godot
 		{
 			return m_shaderParam_groundUVScale;
 		}
-		bool getShaderParamDepthBlending() const
+		[[nodiscard]] bool getShaderParamDepthBlending() const
 		{
 			return m_shaderParam_depthBlending;
 		}
-		bool getShaderParamTriplanar() const
+		[[nodiscard]] bool getShaderParamTriplanar() const
 		{
 			return m_shaderParam_triplanar;
 		}
@@ -1893,11 +1893,11 @@ namespace godot
 		{
 			return m_shaderParam_tileReduction;
 		}
-		float getShaderParamGlobalmapBlendStart() const
+		[[nodiscard]] float getShaderParamGlobalmapBlendStart() const
 		{
 			return m_shaderParam_globalmapBlendStart;
 		}
-		float getShaderParamGlobalmapBlendDistance() const
+		[[nodiscard]] float getShaderParamGlobalmapBlendDistance() const
 		{
 			return m_shaderParam_globalmapBlendDistance;
 		}
@@ -1906,11 +1906,11 @@ namespace godot
 			return m_shaderParam_colormapOpacity;
 		}
 
-		float getShaderParamQuadBorderLineThickness(void) const
+		[[nodiscard]] float getShaderParamQuadBorderLineThickness(void) const
 		{
 			return m_shaderParam_quad_border_line_thickness;
 		}
-		float getShaderParamMouseHitRadius(void) const
+		[[nodiscard]] float getShaderParamMouseHitRadius(void) const
 		{
 			//if (positionVisible())
 				return m_shaderParam_mouse_hit_radius;
@@ -1945,23 +1945,23 @@ namespace godot
 		void setEditor3dOverlay(godot::Object* editor3dOverlay);
 		bool mapGridOn(void);
 		void mapGridOn(bool b);
-		bool trackMouse(void) const;
+		[[nodiscard]] bool trackMouse(void) const;
 		void trackMouse(bool b);
-		bool _mapMode(void) const
+		[[nodiscard]] bool _mapMode(void) const
 		{
 			return mapMode();
 		}
-		bool mapMode(void) const;
+		[[nodiscard]] bool mapMode(void) const;
 		void mapMode(bool b);
-		bool _worldMode(void) const
+		[[nodiscard]] bool _worldMode(void) const
 		{
 			return worldMode();
 		}
-		bool adjustWorldCameraRequired(void) const;
+		[[nodiscard]] bool adjustWorldCameraRequired(void) const;
 		void adjustWorldCameraRequired(bool b, godot::Vector2 desideredCameraWorldPos = godot::Vector2());
-		bool delayedWorldMode(void) const;
+		[[nodiscard]] bool delayedWorldMode(void) const;
 		void delayedWorldMode(bool b);
-		bool adjustEnvironmentRequired(void) const
+		[[nodiscard]] bool adjustEnvironmentRequired(void) const
 		{
 			return m_adjustEnvironmentRequired;
 		}
@@ -1969,25 +1969,25 @@ namespace godot
 		{
 			m_adjustEnvironmentRequired = b;
 		}
-		bool worldMode(void) const;
+		[[nodiscard]] bool worldMode(void) const;
 		void toggleMapView(void);
 		void adjustWorldCamera(godot::Vector2 desideredCameraGlobalPos);
 		void toggleMapGrid(void);
 		void toggleTrackMouse(void);
 		void toggleEditMode(void);
 		void setEditMode(bool editMode);
-		bool isEditMode(void) const;
-		bool infoPanelVisible(void) const
+		[[nodiscard]] bool isEditMode(void) const;
+		[[nodiscard]] bool infoPanelVisible(void) const
 		{
 			return m_infoPanelVisible;
 		}
 		void setInfoPanelVisible(bool b);
 		void toggleDebugVisibility(void);
-		enum GDN_TheWorld_Globals::ChunkDebugMode getChunkDebugMode(void) const;
+		[[nodiscard]] enum GDN_TheWorld_Globals::ChunkDebugMode getChunkDebugMode(void) const;
 		void rotateChunkDebugMode(void);
 		void toggleWireframe(void) const;
 		void rotateDrawingMode(void);
-		bool getTrackMouseState(void) const
+		[[nodiscard]] bool getTrackMouseState(void) const
 		{
 			return trackMouse();
 		}
@@ -2010,20 +2010,20 @@ namespace godot
 		godot::Camera3D* getWorldCameraInEditor(void);
 		void setWorldEditorCamera(godot::Camera3D* editorCamera);
 		void setMinDepthQuadOnPerimeter(int depth);
-		int getMinDepthQuadOnPerimeter(void) const;
+		[[nodiscard]] int getMinDepthQuadOnPerimeter(void) const;
 		void setCacheQuadOnPerimeter(int cache);
-		int getCacheQuadOnPerimeter(void) const;
+		[[nodiscard]] int getCacheQuadOnPerimeter(void) const;
 		void setMaxDepthQuadOnPerimeter(int depth);
-		size_t numQuadrantsPerGridSize(void) const;
+		[[nodiscard]] size_t numQuadrantsPerGridSize(void) const;
 		godot::Vector2 getGridPosInWUs(void);
 		float getMaxGridSizeInWUs(void);
 
-		int getMaxDepthQuadOnPerimeter(void) const;
-		int maxActualDepthQuadInAllDirections(void) const;
+		[[nodiscard]] int getMaxDepthQuadOnPerimeter(void) const;
+		[[nodiscard]] int maxActualDepthQuadInAllDirections(void) const;
 		void checkNewVisibleQuadrantsRectSize(godot::Transform3D newCameraT, godot::Transform3D oldCameraT);
 		godot::Rect2 getVisibleQuadrantsRect(TheWorld_Utils::QuadrantPos& cameraQuadrantPos, bool& valid);
 		void setForceShaderElevation0(bool elevation0);
-		bool getForceShaderElevation0(void) const;
+		[[nodiscard]] bool getForceShaderElevation0(void) const;
 		String getInfoCamera(void);
 		int getCameraProjectionMode(void);
 		GDN_TheWorld_Globals* Globals(bool useCache = true);
@@ -2047,12 +2047,12 @@ namespace godot
 		void deployWorld(float cameraX, float cameraY, float cameraZ, float cameraDistanceFromTerrainForced, float cameraYaw, float cameraPitch, float cameraRoll, int level, int chunkSizeShift, int heightmapResolutionShift);
 		void undeployWorld(void);
 		void destroyModeUIControl(void);
-		bool initialWorldViewerPosSet(void) const
+		[[nodiscard]] bool initialWorldViewerPosSet(void) const
 		{
 			return m_initialWorldViewerPosSet;
 		}
 		bool recalcGridOfQuadrantsInView(void);
-		Node3D* getWorldNode(void) const;
+		[[nodiscard]] Node3D* getWorldNode(void) const;
 		MeshCache* getMeshCache(void)
 		{
 			return m_meshCache.get(); 
@@ -2073,37 +2073,37 @@ namespace godot
 		Transform3D getWorldCameraTerrainChunkDebugGlobalTransformApplied(void);
 		String getWorldCameraTerrainChunkId(void);
 		String getWorldCameraTerrainQuadrantName(void);
-		int getNumSplits(void) const;
-		int getNumJoins(void) const;
-		int getNumChunks(void) const;
-		int getNumActiveChunks(void) const;
-		int getNumTerrainChunks(void) const;
-		int getNumActiveTerrainChunks(void) const;
-		int getNumSeaChunks(void) const;
-		int getNumActiveSeaChunks(void) const;
-		int getProcessDuration(void) const;
+		[[nodiscard]] int getNumSplits(void) const;
+		[[nodiscard]] int getNumJoins(void) const;
+		[[nodiscard]] int getNumChunks(void) const;
+		[[nodiscard]] int getNumActiveChunks(void) const;
+		[[nodiscard]] int getNumTerrainChunks(void) const;
+		[[nodiscard]] int getNumActiveTerrainChunks(void) const;
+		[[nodiscard]] int getNumSeaChunks(void) const;
+		[[nodiscard]] int getNumActiveSeaChunks(void) const;
+		[[nodiscard]] int getProcessDuration(void) const;
 		//int getRefreshMapQuadDuration(void) const;
-		int getUpdateQuads1Duration(void) const;
-		int getUpdateQuads2Duration(void) const;
-		int getUpdateQuads3Duration(void) const;
-		int getUpdateChunksDuration(void) const;
-		int getUpdateMaterialParamsDuration(void) const;
-		int getMouseTrackHitDuration(void) const;
-		int getProcessNotOwnsLock(void) const;
+		[[nodiscard]] int getUpdateQuads1Duration(void) const;
+		[[nodiscard]] int getUpdateQuads2Duration(void) const;
+		[[nodiscard]] int getUpdateQuads3Duration(void) const;
+		[[nodiscard]] int getUpdateChunksDuration(void) const;
+		[[nodiscard]] int getUpdateMaterialParamsDuration(void) const;
+		[[nodiscard]] int getMouseTrackHitDuration(void) const;
+		[[nodiscard]] int getProcessNotOwnsLock(void) const;
 		float getLoadingProgress(void);
-		int getMinNumQuadrants(void) const
+		[[nodiscard]] int getMinNumQuadrants(void) const
 		{
 			return (int)pow((getMinDepthQuadOnPerimeter() + getCacheQuadOnPerimeter()) * 2 + 1, 2);
 		}
-		int getMinNumVisibleQuadrants(void) const
+		[[nodiscard]] int getMinNumVisibleQuadrants(void) const
 		{
 			return (int)pow((getMinDepthQuadOnPerimeter()) * 2 + 1, 2);
 		}
-		int getMaxNumQuadrants(void) const
+		[[nodiscard]] int getMaxNumQuadrants(void) const
 		{
 			return (int)pow((getMaxDepthQuadOnPerimeter() + getCacheQuadOnPerimeter()) * 2 + 1, 2);
 		}
-		int getMaxNumVisibleQuadrants(void) const
+		[[nodiscard]] int getMaxNumVisibleQuadrants(void) const
 		{
 			return (int)pow(getMaxDepthQuadOnPerimeter() * 2 + 1, 2);
 		}
@@ -2126,24 +2126,24 @@ namespace godot
 		int getNumReadyQuadrantsAtDepth(int& numEvaluated, float& numReady, QuadTree::QuadrantDepth depth1, QuadTree::QuadrantDepth depth2, QuadTree::QuadrantDepth depth3);
 		int getNumReadyQuadrants(void);
 		int getNumInitializedQuadrants2(bool recalcNow);
-		int getNumToEraseQuadrants(void) const;
-		int getNumVisibleQuadrants(void) const;
-		int getNumInitializedVisibleQuadrants(void) const;
-		int getNumNeedShaderResetQuadrants(void) const;
+		[[nodiscard]] int getNumToEraseQuadrants(void) const;
+		[[nodiscard]] int getNumVisibleQuadrants(void) const;
+		[[nodiscard]] int getNumInitializedVisibleQuadrants(void) const;
+		[[nodiscard]] int getNumNeedShaderResetQuadrants(void) const;
 		void setNumNeedShaderResetQuadrants(int num);
-		int getNumNeedShaderUpdateQuadrants(void) const;
+		[[nodiscard]] int getNumNeedShaderUpdateQuadrants(void) const;
 		void setNumNeedShaderUpdateQuadrants(int num);
-		int getNumEmptyQuadrants(void) const;
-		int getNumQuadrantsLoadingFromServer(void) const;
-		int getNumQuadrantsLoadingFromLocalCache(void) const;
-		int getNumFlushedQuadrants(void) const;
-		int getQuadrantNumWithCollider(void) const;
-		int getQuadrantNumWithEnabledCollider(void) const;
-		int getQuadrantNumWithHiResCollider(void) const;
-		int getQuadrantNumWithLowResCollider(void) const;
+		[[nodiscard]] int getNumEmptyQuadrants(void) const;
+		[[nodiscard]] int getNumQuadrantsLoadingFromServer(void) const;
+		[[nodiscard]] int getNumQuadrantsLoadingFromLocalCache(void) const;
+		[[nodiscard]] int getNumFlushedQuadrants(void) const;
+		[[nodiscard]] int getQuadrantNumWithCollider(void) const;
+		[[nodiscard]] int getQuadrantNumWithEnabledCollider(void) const;
+		[[nodiscard]] int getQuadrantNumWithHiResCollider(void) const;
+		[[nodiscard]] int getQuadrantNumWithLowResCollider(void) const;
 		float getDelayDegree(void);
 		void calcDelayDegree(void);
-		bool allQuadrantsInitialized(void) const
+		[[nodiscard]] bool allQuadrantsInitialized(void) const
 		{
 			return m_allQuadrantsInitialized;
 		}
@@ -2151,7 +2151,7 @@ namespace godot
 		{
 			m_allQuadrantsInitialized = b;
 		}
-		bool allVisibleQuadrantsInitialized(void) const
+		[[nodiscard]] bool allVisibleQuadrantsInitialized(void) const
 		{
 			return m_allVisibleQuadrantsInitialized;
 		}
@@ -2164,17 +2164,17 @@ namespace godot
 		void resetMaterialParamsForEveryQuadrant(void);
 		void updateMaterialParamsForEveryQuadrant(void);
 		void setColliderNeedUpdateForEveryQuadrant(void);
-		GDN_TheWorld_Globals::ChunkDebugMode getRequiredChunkDebugMode(void) const
+		[[nodiscard]] GDN_TheWorld_Globals::ChunkDebugMode getRequiredChunkDebugMode(void) const
 		{
 			return m_requiredChunkDebugMode;
 		}
-		String getChunkDebugModeStr(void) const;
-		bool getDebugContentVisibility(void) const
+		[[nodiscard]] String getChunkDebugModeStr(void) const;
+		[[nodiscard]] bool getDebugContentVisibility(void) const
 		{
 			return m_debugContentVisibility; 
 		}
-		String getDebugDrawMode(void) const;
-		bool useVisualServer(void) const
+		[[nodiscard]] String getDebugDrawMode(void) const;
+		[[nodiscard]] bool useVisualServer(void) const
 		{
 			return m_useVisualServer; 
 		}
@@ -2245,7 +2245,7 @@ namespace godot
 		{
 			return m_mouseQuadrantHitPos;
 		}
-		float getMouseQuadrantHitSize(void) const
+		[[nodiscard]] float getMouseQuadrantHitSize(void) const
 		{
 			return m_mouseQuadrantHitSize;
 		}
@@ -2297,12 +2297,12 @@ namespace godot
 		//	m_mouseHitQuadTree = quadTree;
 		//}
 
-		bool editMode(void) const
+		[[nodiscard]] bool editMode(void) const
 		{
 			return m_editMode;
 		}
 
-		bool canProcessWorldDataUpdate(void) const
+		[[nodiscard]] bool canProcessWorldDataUpdate(void) const
 		{
 			static bool canProcessDataUpdate = false;
 			return (canProcessDataUpdate or editMode());
@@ -2380,13 +2380,13 @@ namespace godot
 			}
 		}
 		
-		godot::Size2 getSavedViewportSize(void) const
+		[[nodiscard]] godot::Size2 getSavedViewportSize(void) const
 		{
 			return m_savedViewportSize;
 		}
 
 		void viewportSizeChanged(void);
-		bool ReloadAllShadersRequired(void) const
+		[[nodiscard]] bool ReloadAllShadersRequired(void) const
 		{
 			return m_reloadAllShadersRequired;
 		}
@@ -2394,7 +2394,7 @@ namespace godot
 		{
 			m_reloadAllShadersRequired = b;
 		}
-		bool ReloadSelectedQuadrantShaderRequired(void) const
+		[[nodiscard]] bool ReloadSelectedQuadrantShaderRequired(void) const
 		{
 			return m_reloadSelectedQuadrantShaderRequired;
 		}
@@ -2404,7 +2404,7 @@ namespace godot
 		}
 		void trackedMouseHitChanged(godot::Camera3D* activeWorldCamera, QuadTree* quadrantHit, std::list<QuadTree*>& adjacentQuadrantsHit, bool hit, godot::Vector3 mouseHit, godot::Vector3 normalHit = Vector3Zero);
 		void clearQuadrantsMaps(void);
-		bool gizmoVisible(void) const
+		[[nodiscard]] bool gizmoVisible(void) const
 		{
 			return m_gizmoVisible;
 		}
@@ -2412,7 +2412,7 @@ namespace godot
 		{
 			m_gizmoVisible = b;
 		}
-		bool normalVisible(void) const
+		[[nodiscard]] bool normalVisible(void) const
 		{
 			return m_normalVisible;
 		}
@@ -2420,7 +2420,7 @@ namespace godot
 		{
 			m_normalVisible = b;
 		}
-		bool showPositionOnCursorHit(void) const
+		[[nodiscard]] bool showPositionOnCursorHit(void) const
 		{
 			return m_showPositionOnCursorHit;
 		}
@@ -2431,11 +2431,11 @@ namespace godot
 				trackingDistance(false);
 		}
 		void highlightHitQuadrant(bool b, bool force = false);
-		bool highlightHitQuadrant(void) const
+		[[nodiscard]] bool highlightHitQuadrant(void) const
 		{
 			return m_highlightingHitQuadrant;
 		}
-		bool gridOn(void) const
+		[[nodiscard]] bool gridOn(void) const
 		{
 			return m_gridOn;
 		}
@@ -2458,7 +2458,7 @@ namespace godot
 
 			m_gridOn = b;
 		}
-		bool castRayFromCamera(void) const
+		[[nodiscard]] bool castRayFromCamera(void) const
 		{
 			return m_castRayFromCamera;
 		}
@@ -2466,7 +2466,7 @@ namespace godot
 		{
 			m_castRayFromCamera = b;
 		}
-		bool trackingDistance(void) const
+		[[nodiscard]] bool trackingDistance(void) const
 		{
 			return m_trackingDistance;
 		}
@@ -2568,7 +2568,7 @@ namespace godot
 				return false;
 		}
 
-		bool recalcGridOfQuadrantsInViewJustExecuted(void) const
+		[[nodiscard]] bool recalcGridOfQuadrantsInViewJustExecuted(void) const
 		{
 			return m_recalcGridOfQuadrantsInViewJustExecuted;
 		}
@@ -2580,7 +2580,7 @@ namespace godot
 				m_recalcGridOfQuadrantsInViewJustExecuted = b;
 		}
 
-		bool recalcGridOfQuadrantsInViewNeeded(void) const
+		[[nodiscard]] bool recalcGridOfQuadrantsInViewNeeded(void) const
 		{
 			return m_recalcGridOfQuadrantsInViewNeeded;
 		}
@@ -2622,7 +2622,7 @@ namespace godot
 		godot::Vector2 worldPosToGlobalPos2d(godot::Vector2 worldPos);
 		godot::Vector2 worldPosToGlobalPos(godot::Vector2 worldPos);
 
-		bool streamingQuadrantsInProgress(void) const;
+		[[nodiscard]] bool streamingQuadrantsInProgress(void) const;
 		void startNewStreamOfQuadrants(void);
 		void endLastStreamOfQuadrants(void);
 
@@ -2632,9 +2632,9 @@ namespace godot
 		Chunk* mouseHitTerrainChunk(void);
 
 		bool allVisibleCollidersReady(void);
-		bool allCollidersReady(void) const;
+		[[nodiscard]] bool allCollidersReady(void) const;
 		void allCollidersReady(bool b);
-		bool worldQuadrantsMapValid(void) const
+		[[nodiscard]] bool worldQuadrantsMapValid(void) const
 		{
 			return m_worldQuadrantsMapValid;
 		}
@@ -2643,7 +2643,7 @@ namespace godot
 			return m_worldQuadrantsMap;
 		}
 
-		bool finishedResizingGrid(void) const
+		[[nodiscard]] bool finishedResizingGrid(void) const
 		{
 			return m_finishedResizingGrid;
 		}
@@ -2659,7 +2659,7 @@ namespace godot
 
 		void prepareToCheckBlendNeeded(void);
 
-		float shaderParamSeaFlatSeaHeightApplied(void) const
+		[[nodiscard]] float shaderParamSeaFlatSeaHeightApplied(void) const
 		{
 			return m_shaderParamSeaFlatSeaHeightApplied;
 		}
@@ -2669,7 +2669,7 @@ namespace godot
 			godot::RenderingServer::get_singleton()->global_shader_parameter_set(GLOBAL_SHADER_PARAM_SEA_FLAT_SEA_HEIGHT, m_shaderParamSeaFlatSeaHeightApplied);
 		}
 
-		float shaderParamSeaNoiseScaleApplied(void) const
+		[[nodiscard]] float shaderParamSeaNoiseScaleApplied(void) const
 		{
 			return m_shaderParamSeaNoiseScaleApplied;
 		}
@@ -2679,7 +2679,7 @@ namespace godot
 			godot::RenderingServer::get_singleton()->global_shader_parameter_set(GLOBAL_SHADER_PARAM_SEA_NOISE_SCALE, m_shaderParamSeaNoiseScaleApplied);
 		}
 
-		float shaderParamSeaTimeScaleApplied(void) const
+		[[nodiscard]] float shaderParamSeaTimeScaleApplied(void) const
 		{
 			return m_shaderParamSeaTimeScaleApplied;
 		}
@@ -2689,7 +2689,7 @@ namespace godot
 			godot::RenderingServer::get_singleton()->global_shader_parameter_set(GLOBAL_SHADER_PARAM_SEA_TIME_SCALE, m_shaderParamSeaTimeScaleApplied);
 		}
 
-		float shaderParamSeaHeightScaleApplied(void) const
+		[[nodiscard]] float shaderParamSeaHeightScaleApplied(void) const
 		{
 			return m_shaderParamSeaHeightScaleApplied;
 		}
@@ -2699,7 +2699,7 @@ namespace godot
 			godot::RenderingServer::get_singleton()->global_shader_parameter_set(GLOBAL_SHADER_PARAM_SEA_HEIGHT_SCALE, m_shaderParamSeaHeightScaleApplied);
 		}
 
-		float shaderParamSeaRoughFactorApplied(void) const
+		[[nodiscard]] float shaderParamSeaRoughFactorApplied(void) const
 		{
 			return m_shaderParamSeaRoughFactorApplied;
 		}
@@ -2709,7 +2709,7 @@ namespace godot
 			godot::RenderingServer::get_singleton()->global_shader_parameter_set(GLOBAL_SHADER_PARAM_SEA_ROUGH_FACTOR, m_shaderParamSeaRoughFactorApplied);
 		}
 
-		float shaderParamSeaEndCamAltForWavesApplied(void) const
+		[[nodiscard]] float shaderParamSeaEndCamAltForWavesApplied(void) const
 		{
 			return m_shaderParamSeaEndCamAltForWavesApplied;
 		}
@@ -2719,7 +2719,7 @@ namespace godot
 			godot::RenderingServer::get_singleton()->global_shader_parameter_set(GLOBAL_SHADER_PARAM_SEA_END_CAM_ALT_FOR_WAVES, m_shaderParamSeaEndCamAltForWavesApplied);
 		}
 
-		float shaderParamSeaStartCamAltForWavesAttenuationApplied(void) const
+		[[nodiscard]] float shaderParamSeaStartCamAltForWavesAttenuationApplied(void) const
 		{
 			return m_shaderParamSeaStartCamAltForWavesAttenuationApplied;
 		}
@@ -2729,7 +2729,7 @@ namespace godot
 			godot::RenderingServer::get_singleton()->global_shader_parameter_set(GLOBAL_SHADER_PARAM_SEA_START_CAM_ALT_FOR_WAVES_ATTENUATION, m_shaderParamSeaStartCamAltForWavesAttenuationApplied);
 		}
 
-		float shaderParamSeaStartTerrDepthForWavesAttenuationApplied(void) const
+		[[nodiscard]] float shaderParamSeaStartTerrDepthForWavesAttenuationApplied(void) const
 		{
 			return m_shaderParamSeaStartTerrDepthForWavesAttenuationApplied;
 		}
@@ -2739,7 +2739,7 @@ namespace godot
 			godot::RenderingServer::get_singleton()->global_shader_parameter_set(GLOBAL_SHADER_PARAM_SEA_START_TERR_DEPTH_FOR_WAVES_ATTENUATION, m_shaderParamSeaStartTerrDepthForWavesAttenuationApplied);
 		}
 
-		float shaderParamSeaScaleOffsetThresholdApplied(void) const
+		[[nodiscard]] float shaderParamSeaScaleOffsetThresholdApplied(void) const
 		{
 			return m_shaderParamSeaScaleOffsetThresholdApplied;
 		}
@@ -2749,7 +2749,7 @@ namespace godot
 			godot::RenderingServer::get_singleton()->global_shader_parameter_set(GLOBAL_SHADER_PARAM_SEA_SCALE_OFFSET_THRESHOLD, m_shaderParamSeaScaleOffsetThresholdApplied);
 		}
 
-		bool shaderParamCameraUnderWaterApplied(void) const
+		[[nodiscard]] bool shaderParamCameraUnderWaterApplied(void) const
 		{
 			return m_shaderParamCameraUnderWaterApplied;
 		}
@@ -2774,7 +2774,7 @@ namespace godot
 			}
 		}
 
-		bool initialized(void) const
+		[[nodiscard]] bool initialized(void) const
 		{
 			return m_initialized;
 		}
@@ -2806,7 +2806,7 @@ namespace godot
 		{
 			m_forceProcessNewMapQuadrants = b;
 		}
-		bool forceProcessNewMapQuadrants(void) const
+		[[nodiscard]] bool forceProcessNewMapQuadrants(void) const
 		{
 			return m_forceProcessNewMapQuadrants;
 		}
@@ -2822,35 +2822,35 @@ namespace godot
 			return s;
 		}
 
-		size_t getMapQuadrantNum(void) const
+		[[nodiscard]] size_t getMapQuadrantNum(void) const
 		{
 			return m_mapQuadrantNum;
 		}
-		size_t getUpdatingMapQuadrantNum(void) const
+		[[nodiscard]] size_t getUpdatingMapQuadrantNum(void) const
 		{
 			return m_updatingMapQuadrantNum;
 		}
-		size_t getToShowMapQuadrantNum(void) const
+		[[nodiscard]] size_t getToShowMapQuadrantNum(void) const
 		{
 			return m_toShowMapQuadrantNum;
 		}
-		size_t getMapQuadrantOverrideNum(void) const
+		[[nodiscard]] size_t getMapQuadrantOverrideNum(void) const
 		{
 			return m_mapQuadrantOverrideNum;
 		}
-		size_t getMapQuadrantEditedOverrideNum(void) const
+		[[nodiscard]] size_t getMapQuadrantEditedOverrideNum(void) const
 		{
 			return m_mapQuadrantEditedOverrideNum;
 		}
-		size_t getMapQuadrantColorOverrideNum(void) const
+		[[nodiscard]] size_t getMapQuadrantColorOverrideNum(void) const
 		{
 			return m_mapQuadrantColorOverrideNum;
 		}
-		size_t getMapQuadrantTextureOverrideNum(void) const
+		[[nodiscard]] size_t getMapQuadrantTextureOverrideNum(void) const
 		{
 			return m_mapQuadrantTextureOverrideNum;
 		}
-		size_t getMapQuadrantRects(void) const
+		[[nodiscard]] size_t getMapQuadrantRects(void) const
 		{
 			return m_mapQuadrantRects;
 		}
@@ -2858,7 +2858,7 @@ namespace godot
 		void pauseMouseMovement(void);
 		void resumeMouseMovement(void);
 
-		int getLevel() const
+		[[nodiscard]] int getLevel() const
 		{
 			return m_worldViewerLevel;
 		}
@@ -2900,7 +2900,7 @@ namespace godot
 			return ret;
 		}
 
-		bool worldStreamingInProgress(void) const
+		[[nodiscard]] bool worldStreamingInProgress(void) const
 		{
 			return m_streamingInProgress;
 		}
@@ -2928,7 +2928,7 @@ namespace godot
 		void worldQuadrantReady(TheWorld_Utils::QuadrantPos& pos);
 		void worldQuadrantWorkInProgress(TheWorld_Utils::QuadrantPos& pos);
 
-		bool serverGenerationInProgress(void) const
+		[[nodiscard]] bool serverGenerationInProgress(void) const
 		{
 			return m_serverGenerationInProgress;
 		}
@@ -2937,14 +2937,14 @@ namespace godot
 			m_serverGenerationInProgress = b;
 		}
 
-		bool debugTrace(void) const
+		[[nodiscard]] bool debugTrace(void) const
 		{
 			return m_debugTrace;
 		}
 
 		void ctrlPressed(bool b);
 
-		bool ctrlPressed(void) const
+		[[nodiscard]] bool ctrlPressed(void) const
 		{
 			return m_ctrlPressed;
 		}
@@ -2989,7 +2989,7 @@ namespace godot
 			m_numQuadrantLoadingFromServer--;
 		}
 
-		bool refreshRequired(void) const
+		[[nodiscard]] bool refreshRequired(void) const
 		{
 			return m_refreshRequired;
 		}
@@ -3046,7 +3046,7 @@ namespace godot
 		TheWorld_Utils::QuadrantPos getWorldQuadrantSelForEdit(QuadTree** quadTreeSel);
 		bool initNewQuadsAtPriority(size_t numQuadrantsFromCameraQuadrant, size_t& numInitialized);
 		bool setWorldCameraWorldPos(godot::Vector2 worldPos, float altitudeFromTerrain, bool altitudeIsAbsolute, godot::Transform3D worldCameraWorldTransform, bool overSea, bool adjustPositionOnTerrain = true);
-		bool worldGridDimensionChanged(void) const
+		[[nodiscard]] bool worldGridDimensionChanged(void) const
 		{
 			return m_gridDimensionChanged;
 		}

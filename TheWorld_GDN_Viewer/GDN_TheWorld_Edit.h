@@ -76,7 +76,7 @@ namespace godot
 							}
 						}
 						
-						int getlastPointIndexDrawed() const
+						[[nodiscard]] int getlastPointIndexDrawed() const
 						{
 							return m_lastPointIndexDrawed;
 						}
@@ -187,17 +187,17 @@ namespace godot
 						return m_tracks[idx].get();
 					}
 
-					std::time_t timestamp() const
+					[[nodiscard]] std::time_t timestamp() const
 					{
 						return m_timestamp;
 					}
 
-					bool isEmpty() const
+					[[nodiscard]] bool isEmpty() const
 					{
 						return m_tracks.empty();
 					}
 
-					float height(void) const
+					[[nodiscard]] float height(void) const
 					{
 						return m_height;
 					}
@@ -724,7 +724,7 @@ namespace godot
 		//	return String("Test, {0} {1} {2}!").format(Array::make(target1, target2, target3)); 
 		//};
 
-		bool initialized(void) const
+		[[nodiscard]] bool initialized(void) const
 		{
 			return m_initialized;
 		}
@@ -788,7 +788,7 @@ namespace godot
 		void editModeMouseEnteredEditPanel(void);
 		void editModeMouseExitedEditPanel(void);
 		void setUIAcceptFocus(bool b);
-		bool UIAcceptingFocus(void) const;
+		[[nodiscard]] bool UIAcceptingFocus(void) const;
 
 		void resetPanelsOnQuadrantDeselection(void);
 		
@@ -870,12 +870,12 @@ namespace godot
 		std::string groundLayout(void);
 		void resetTerrainBoxTextures(void);
 
-		bool actionInProgress(void) const
+		[[nodiscard]] bool actionInProgress(void) const
 		{
 			return m_actionInProgress;
 		}
 
-		QuadTree* getQuadrantHit(void) const;
+		[[nodiscard]] QuadTree* getQuadrantHit(void) const;
 		void setQuadrantHit(QuadTree* quadTree);
 		void setMouseHitPos(godot::Vector3 mouseHitPos);
 		void setMouseQuadHitLabelText(std::string text);
@@ -1024,7 +1024,7 @@ namespace godot
 			m_requestedThreadExit = true;
 		}
 
-		bool terrainDataLocked(void) const
+		[[nodiscard]] bool terrainDataLocked(void) const
 		{
 			return m_terrainDataLocked;
 		}
@@ -1036,7 +1036,7 @@ namespace godot
 		void setServerProcGenStatus(TheWorld_Utils::MapManagerProceduralGenerationStatus& s);
 		void resetServerProcGenStatus(void);
 		void waitingForServerGen(bool b);
-		bool waitingForServerGen(void) const
+		[[nodiscard]] bool waitingForServerGen(void) const
 		{
 			return m_innerData->m_waitingForServerGen;
 		}
@@ -1053,7 +1053,7 @@ namespace godot
 		void showFogPressed(bool b);
 		void showChunksPressed(bool b);
 		void showWireframePressed(bool b);
-		bool showLevelCurves(void) const
+		[[nodiscard]] bool showLevelCurves(void) const
 		{
 			return m_innerData->m_showLevelCurvesRequired;
 		}
@@ -1070,12 +1070,12 @@ namespace godot
 				godot::RenderingServer::get_singleton()->global_shader_parameter_set(GLOBAL_SHADER_PARAM_HOLD_BLENDING, m_holdBlending);
 			}
 		}
-		bool holdBlending(void) const
+		[[nodiscard]] bool holdBlending(void) const
 		{
 			return m_holdBlending;
 		}
 
-		bool uploadToServerInProgress(void) const;
+		[[nodiscard]] bool uploadToServerInProgress(void) const;
 		
 		void worldQuadrantSelected(const TheWorld_Utils::QuadrantPos& pos);
 		void worldQuadrantDeselected(const TheWorld_Utils::QuadrantPos& pos);

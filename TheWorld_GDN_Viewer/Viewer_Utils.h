@@ -367,7 +367,7 @@ namespace TheWorld_Viewer_Utils
 		{
 		};
 
-		const char* what() const throw ()
+		[[nodiscard]] const char* what() const throw ()
 		{
 			return m_message.c_str();
 		}
@@ -502,7 +502,7 @@ namespace TheWorld_Viewer_Utils
 			//return equalApartFromAltitude(p);
 		}
 
-		bool equalApartFromAltitude(const GridVertex& p) const
+		[[nodiscard]] bool equalApartFromAltitude(const GridVertex& p) const
 		{
 			if (x == p.x && z == p.z && level == p.level)
 				return true;
@@ -510,7 +510,7 @@ namespace TheWorld_Viewer_Utils
 				return false;
 		}
 
-		bool exactlyEqual(const GridVertex& p) const
+		[[nodiscard]] bool exactlyEqual(const GridVertex& p) const
 		{
 			if (x == p.x && y == p.y && z == p.z && level == p.level)
 				return true;
@@ -542,24 +542,24 @@ namespace TheWorld_Viewer_Utils
 			size += sz;
 		}
 
-		std::string toString() const
+		[[nodiscard]] std::string toString() const
 		{
 			return "Level=" + std::to_string(level) + "-X=" + std::to_string(x) + "-Z=" + std::to_string(z) + "-Altitude=" + std::to_string(y);
 		}
 
-		float altitude(void) const
+		[[nodiscard]] float altitude(void) const
 		{
 			return y; 
 		}
-		float posX(void) const
+		[[nodiscard]] float posX(void) const
 		{
 			return x; 
 		}
-		float posZ(void) const
+		[[nodiscard]] float posZ(void) const
 		{
 			return z; 
 		}
-		int lvl(void)  const
+		[[nodiscard]] int lvl(void)  const
 		{
 			return level; 
 		}

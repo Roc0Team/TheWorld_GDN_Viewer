@@ -34,7 +34,7 @@ namespace godot
 
 	class GDN_TheWorld_Quadrant : public Node3D
 	{
-		GDCLASS(GDN_TheWorld_Quadrant, Node3D)
+		GDCLASS(GDN_TheWorld_Quadrant, Node3D) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 	protected:
 		static void _bind_methods();

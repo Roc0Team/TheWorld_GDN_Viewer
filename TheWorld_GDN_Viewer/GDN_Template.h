@@ -10,7 +10,7 @@ namespace godot
 
 	class GDN_Template : public Node
 	{
-		GDCLASS(GDN_Template, Node)
+		GDCLASS(GDN_Template, Node) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 	protected:
 		static void _bind_methods();

@@ -15,7 +15,7 @@ namespace godot
 
 	class GDN_TheWorld_MainNode : public Node
 	{
-		GDCLASS(GDN_TheWorld_MainNode, Node)
+		GDCLASS(GDN_TheWorld_MainNode, Node) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 	public:
 		GDN_TheWorld_MainNode();

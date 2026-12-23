@@ -43,7 +43,7 @@ namespace godot
 
 	class GDN_TheWorld_Gizmo3d : public godot::Node3D
 	{
-		GDCLASS(GDN_TheWorld_Gizmo3d, Node3D)
+		GDCLASS(GDN_TheWorld_Gizmo3d, Node3D) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 	public:
 		GDN_TheWorld_Gizmo3d();
@@ -101,7 +101,7 @@ namespace godot
 	// C++ conversion
 	class GDN_TheWorld_Drawer : public godot::MeshInstance3D
 	{
-		GDCLASS(GDN_TheWorld_Drawer, MeshInstance3D)
+		GDCLASS(GDN_TheWorld_Drawer, MeshInstance3D) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 	public:
 		class Drawing
@@ -182,7 +182,7 @@ namespace godot
 
 	class SegmentLine3D : public godot::MeshInstance3D
 	{
-		GDCLASS(SegmentLine3D, MeshInstance3D);
+		GDCLASS(SegmentLine3D, MeshInstance3D); // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 	private:
 		godot::Ref<godot::ImmediateMesh> imm_mesh;
@@ -208,7 +208,7 @@ namespace godot
 	// WARNING: This class is a work in progress and may not be fully functional yet. Use with caution.
 	class DynamicTrail3D : public godot::MeshInstance3D
 	{
-		GDCLASS(DynamicTrail3D, godot::MeshInstance3D);
+		GDCLASS(DynamicTrail3D, godot::MeshInstance3D); // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 	private:
 		godot::Ref<godot::ArrayMesh> array_mesh;
@@ -241,7 +241,7 @@ namespace godot
 	// WARNING: This class is a work in progress and may not be fully functional yet. Use with caution.
 	class DynamicTube3D : public MeshInstance3D
 	{
-		GDCLASS(DynamicTube3D, MeshInstance3D);
+		GDCLASS(DynamicTube3D, MeshInstance3D); // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 	public:
 		enum TrailMode

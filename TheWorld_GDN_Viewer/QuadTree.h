@@ -267,7 +267,7 @@ namespace godot
 			if (m_heightsForCollider.size() == 0 && reload)
 			{
 				int numVertices = getPos().getNumVerticesPerSize() * getPos().getNumVerticesPerSize();
-				m_heightsForCollider.resize((int)numVertices);
+				m_heightsForCollider.resize(numVertices);
 				my_assert(getFloat32HeightsBuffer().size() == numVertices * sizeof(float));
 #ifdef REAL_T_IS_DOUBLE
 				float* f = (float*)getFloat32HeightsBuffer().ptr();
@@ -277,7 +277,7 @@ namespace godot
 					f++;
 				}
 #else
-				memcpy((char*)m_heightsForCollider.ptrw(), getFloat32HeightsBuffer().ptr(), getFloat32HeightsBuffer().size());
+				memcpy(reinterpret_cast<char*>(m_heightsForCollider.ptrw()), getFloat32HeightsBuffer().ptr(), getFloat32HeightsBuffer().size());
 #endif // REAL_T_IS_DOUBLE
 			}
 			return m_heightsForCollider;
@@ -1152,9 +1152,9 @@ namespace godot
 		public:
 			GridControlData()
 			{
-				m_gridControl1Image = godot::Image::create_empty((int32_t)1, (int32_t)1, false, godot::Image::Format::FORMAT_RF);
-				m_gridControl2Image = godot::Image::create_empty((int32_t)1, (int32_t)1, false, godot::Image::Format::FORMAT_RGBAF);
-				m_gridControl3Image = godot::Image::create_empty((int32_t)1, (int32_t)1, false, godot::Image::Format::FORMAT_RGBAF);
+				m_gridControl1Image = godot::Image::create_empty(static_cast<int32_t>(1), static_cast<int32_t>(1), false, godot::Image::Format::FORMAT_RF);
+				m_gridControl2Image = godot::Image::create_empty(static_cast<int32_t>(1), static_cast<int32_t>(1), false, godot::Image::Format::FORMAT_RGBAF);
+				m_gridControl3Image = godot::Image::create_empty(static_cast<int32_t>(1), static_cast<int32_t>(1), false, godot::Image::Format::FORMAT_RGBAF);
 
 				m_gridControl1Texture = godot::ImageTexture::create_from_image(m_gridControl1Image);
 				m_gridControl2Texture = godot::ImageTexture::create_from_image(m_gridControl2Image);
@@ -1672,7 +1672,7 @@ namespace godot
 				m_name = name;
 				m_layout = layout;
 			}
-			std::string name()
+			[[nodiscard]] std::string name() const
 			{
 				return m_name;
 			}
@@ -1906,8 +1906,8 @@ namespace godot
 		void checkMouseHit(enum QuadType type);
 		void internalCheckMouseHit(Quad* quad);
 		void update(Vector3 cameraPosInMap, enum UpdateStage updateStage, int& numSplitRequired, enum QuadType type);
-		Chunk* getChunkAt(Chunk::ChunkPos pos, enum Chunk::DirectionSlot dir, enum QuadType type);
-		Chunk* getChunkAt(Chunk::ChunkPos pos, enum QuadType type);
+		[[nodiscard]] Chunk* getChunkAt(Chunk::ChunkPos pos, enum Chunk::DirectionSlot dir, enum QuadType type) const;
+		[[nodiscard]] Chunk* getChunkAt(Chunk::ChunkPos pos, enum QuadType type) const;
 		bool isChunkOnBorderOfQuadrant(Chunk::ChunkPos pos, TheWorld_Utils::QuadrantPos& XMinusQuadrantPos, TheWorld_Utils::QuadrantPos& XPlusQuadrantPos, TheWorld_Utils::QuadrantPos& ZMinusQuadrantPos, TheWorld_Utils::QuadrantPos& ZPlusQuadrantPos);
 		void addChunk(Chunk* chunk, enum QuadType type);
 		void addChunkUpdate(Chunk* chunk, enum QuadType type);
@@ -1948,11 +1948,11 @@ namespace godot
 			case QuadType::NotUsed:
 			{
 				int num = 0;
-				for (int i = 0; i < (int)QuadType::NotUsed; i++)
+				for (int i = 0; i < static_cast<int>(QuadType::NotUsed); i++)
 				{
-					if (containsQuadOfType((enum QuadType)i))
+					if (containsQuadOfType(static_cast<enum QuadType>(i)))
 					{
-						num += getNumChunks(onlyVisible, (enum QuadType)i);
+						num += getNumChunks(onlyVisible, static_cast<enum QuadType>(i));
 					}
 				}
 				return num;
@@ -1964,8 +1964,8 @@ namespace godot
 				if (containsQuadOfType(type))
 				{
 					Chunk::MapChunk::iterator itMapChunk;
-					for (Chunk::MapChunk::iterator itMapChunk = m_quads[type]->m_chunks.begin(); itMapChunk != m_quads[type]->m_chunks.end(); itMapChunk++)
-						num += (int)itMapChunk->second.size();
+					for (auto itMapChunk = m_quads[type]->m_chunks.begin(); itMapChunk != m_quads[type]->m_chunks.end(); itMapChunk++)
+						num += static_cast<int>(itMapChunk->second.size());
 				}
 				return num;
 			}
@@ -1989,11 +1989,11 @@ namespace godot
 			case QuadType::NotUsed:
 			{
 				int num = 0;
-				for (int i = 0; i < (int)QuadType::NotUsed; i++)
+				for (int i = 0; i < static_cast<int>(QuadType::NotUsed); i++)
 				{
-					if (containsQuadOfType((enum QuadType)i))
+					if (containsQuadOfType(static_cast<enum QuadType>(i)))
 					{
-						num += getNumActiveChunks(mapNumActiveChunksPerLod, (enum QuadType)i);
+						num += getNumActiveChunks(mapNumActiveChunksPerLod, static_cast<enum QuadType>(i));
 					}
 				}
 				return num;
@@ -2005,10 +2005,10 @@ namespace godot
 				if (containsQuadOfType(type))
 				{
 					Chunk::MapChunk::iterator itMapChunk;
-					for (Chunk::MapChunk::iterator itMapChunk = m_quads[type]->m_chunks.begin(); itMapChunk != m_quads[type]->m_chunks.end(); itMapChunk++)
+					for (auto itMapChunk = m_quads[type]->m_chunks.begin(); itMapChunk != m_quads[type]->m_chunks.end(); itMapChunk++)
 					{
 						int numPerLod = 0;
-						for (Chunk::MapChunkPerLod::iterator itMapChunkPerLod = itMapChunk->second.begin(); itMapChunkPerLod != itMapChunk->second.end(); itMapChunkPerLod++)
+						for (auto itMapChunkPerLod = itMapChunk->second.begin(); itMapChunkPerLod != itMapChunk->second.end(); itMapChunkPerLod++)
 						{
 							if (itMapChunkPerLod->second->isActive())
 							{
@@ -2041,7 +2041,7 @@ namespace godot
 		bool materialParamsNeedReset();
 		void materialParamsNeedReset(bool b);
 		bool updateCollider(enum QuadType type);
-		bool colliderNeedReset(enum QuadType type);
+		[[nodiscard]] bool colliderNeedReset(enum QuadType type) const;
 		void colliderNeedReset(bool b, enum QuadType type);
 		bool updateMaterialParams(bool updateTerrainData = true);
 		bool materialParamsNeedUpdate();
@@ -2143,7 +2143,7 @@ namespace godot
 			m_tag = tag;
 			m_worldQuadrant->m_quadrantPos.setTag(tag);
 		}
-		std::string getTag()
+		[[nodiscard]] std::string getTag() const
 		{
 			return m_tag;
 		}
@@ -2182,10 +2182,10 @@ namespace godot
 		void mouseHitChanged(godot::Vector3 mouseHit, bool hit, enum QuadType type);
 		void getAdjacentQuadrants(std::list<QuadTree*>& adjacentQuadrantsHit);
 
-		Quad* getQuadRoot(enum QuadType type)
+		[[nodiscard]] Quad* getQuadRoot(enum QuadType type) const
 		{
 			if (containsQuadOfType(type))
-				return m_quads[type]->m_quadRoot.get();
+				return m_quads.at(type)->m_quadRoot.get();
 			else
 				return nullptr;
 		}
@@ -2198,7 +2198,7 @@ namespace godot
 		{
 			my_assert(status() == QuadrantStatus::uninitialized && !m_initDelayedRequested);
 			if (status() != QuadrantStatus::uninitialized || m_initDelayedRequested)
-				throw(GDN_TheWorld_Exception(__FUNCTION__, std::string("Quadrant status not compliant: " + std::to_string((int)status())).c_str()));
+				throw(GDN_TheWorld_Exception(__FUNCTION__, std::string("Quadrant status not compliant: " + std::to_string(static_cast<int>(status()))).c_str()));
 
 			m_initDelayedRequested = true;
 			m_cameraX = cameraX;
@@ -2266,7 +2266,7 @@ namespace godot
 		}
 		void numQuadrantsFromCameraQuadrant(size_t n)
 		{
-			m_numQuadrantsFromCameraQuadrant = (int)n;
+			m_numQuadrantsFromCameraQuadrant = static_cast<int>(n);
 		}
 
 		void autoSaveRequired(bool b)
@@ -2289,11 +2289,11 @@ namespace godot
 			m_canContainSea = i;
 		}
 
-		bool updateForAllChunksForced(enum QuadType type)
+		[[nodiscard]] bool updateForAllChunksForced(enum QuadType type) const
 		{
 			if (containsQuadOfType(type))
 			{
-				return m_quads[type]->m_updateForAllChunksForced;
+				return m_quads.at(type)->m_updateForAllChunksForced;
 			}
 			else
 				return false;

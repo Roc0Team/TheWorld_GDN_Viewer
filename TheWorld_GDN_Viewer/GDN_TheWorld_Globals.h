@@ -111,7 +111,7 @@ namespace godot
 
 	static bool equal(Vector3 v1, Vector3 v2, const float epsilon = 0.00001)
 	{
-		return ::equal((float)v1.x, (float)v2.x, epsilon) && ::equal((float)v1.y, (float)v2.y, epsilon) && ::equal((float)v1.z, (float)v2.z, epsilon);
+		return ::equal(static_cast<float>(v1.x), static_cast<float>(v2.x), epsilon) && ::equal(static_cast<float>(v1.y), static_cast<float>(v2.y), epsilon) && ::equal(static_cast<float>(v1.z), static_cast<float>(v2.z), epsilon);
 	}
 	
 	class GDN_TheWorld_Globals_Client : public TheWorld_ClientServer::ClientInterface
@@ -142,7 +142,7 @@ namespace godot
 
 	class GDN_TheWorld_Globals : public Node, public TheWorld_ClientServer::ClientCallback
 	{
-		GDCLASS(GDN_TheWorld_Globals, Node)
+		GDCLASS(GDN_TheWorld_Globals, Node) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 		const float c_splitScale = 2.0F;	// 21/05/2024
 		//const float c_splitScale = 1.0F;
@@ -249,9 +249,9 @@ namespace godot
 		}
 
 		static std::string getClientDataDir();
-		godot::String getCacheDir(int level);
-		godot::String getConfigFilename(int level);
-		std::string getGroundJsonFilePath();
+		[[nodiscard]] godot::String getCacheDir(int level) const;
+		[[nodiscard]] godot::String getConfigFilename(int level) const;
+		[[nodiscard]] std::string getGroundJsonFilePath() const;
 
 
 		void replyFromServer(TheWorld_ClientServer::ClientServerExecution& reply) override;
@@ -299,11 +299,11 @@ namespace godot
 		void setStatus(enum TheWorldStatus status);
 		[[nodiscard]] int get_status() const
 		{
-			return (int)status();
+			return static_cast<int>(status());
 		}
 		void set_status(int status)
 		{
-			setStatus((enum TheWorldStatus)status);
+			setStatus(static_cast<enum TheWorldStatus>(status));
 		}
 
 		std::string statusStr(enum TheWorldStatus status)
@@ -379,7 +379,7 @@ namespace godot
 				if (godotPrint)
 					godot::UtilityFunctions::print(msg);
 				godot::PackedByteArray array = msg.to_ascii_buffer();
-				std::string m((char*)array.ptr(), array.size());
+				std::string m(const_cast<char*>(reinterpret_cast<const char*>(array.ptr())), array.size());
 				//std::string m = msg.utf8().get_data();
 				PLOG_DEBUG << m;
 			}
@@ -394,7 +394,7 @@ namespace godot
 			if (godotPrint)
 				godot::UtilityFunctions::print(msg);
 			godot::PackedByteArray array = msg.to_ascii_buffer();
-			std::string m((char*)array.ptr(), array.size());
+			std::string m(const_cast<char*>(reinterpret_cast<const char*>(array.ptr())), array.size());
 			//std::string m = msg.utf8().get_data();
 			PLOG_WARNING << m;
 		}
@@ -408,7 +408,7 @@ namespace godot
 			if (godotPrint)
 				godot::UtilityFunctions::print(msg);
 			godot::PackedByteArray array = msg.to_ascii_buffer();
-			std::string m((char*)array.ptr(), array.size());
+			std::string m(const_cast<char*>(reinterpret_cast<const char*>(array.ptr())), array.size());
 			//std::string m = msg.utf8().get_data();
 			PLOG_ERROR << m;
 		}
@@ -429,7 +429,7 @@ namespace godot
 			if (godotPrint)
 				godot::UtilityFunctions::print(message);
 			godot::PackedByteArray array = message.to_ascii_buffer();
-			std::string m((char*)array.ptr(), array.size());
+			std::string m(const_cast<char*>(reinterpret_cast<const char*>(array.ptr())), array.size());
 			//std::string m = message.utf8().get_data();
 			PLOG_INFO << m;
 		}
@@ -498,11 +498,11 @@ namespace godot
 		
 		// m_mapManager->gridStepInWU();
 		[[nodiscard]] float gridStepInWU() const;
-		std::string getMapName();
+		[[nodiscard]] std::string getMapName() const;
 			
 		[[nodiscard]] size_t numVerticesPerQuadrantSize() const
 		{
-			return (size_t)heightmapResolution() + 1;
+			return static_cast<size_t>(heightmapResolution()) + 1;
 		}
 		
 		// Number of vertices of the side of the heightmap (-1) with the elevations which is fixed and is a multiple of the number of vertices of the side of a chunk (numVerticesPerChuckSide) and is for this a multiple of 2 too
@@ -588,7 +588,7 @@ namespace godot
 		void setAppInError(int errorCode, String errorText)
 		{
 			godot::PackedByteArray array = errorText.to_ascii_buffer();
-			std::string err((char*)array.ptr(), array.size());
+			std::string err(const_cast<char*>(reinterpret_cast<const char*>(array.ptr())), array.size());
 			//const char* m = errorText.utf8().get_data();
 			_setAppInError(errorCode, err.c_str());
 		}
@@ -637,7 +637,7 @@ namespace godot
 
 		[[nodiscard]] int getTotElementToInitialize() const
 		{
-			return (int)m_totElementToInitialize;
+			return static_cast<int>(m_totElementToInitialize);
 		}
 		void addElementToInitialize(int num = 1)
 		{
@@ -645,7 +645,7 @@ namespace godot
 		}
 		[[nodiscard]] int getNumElementInitialized() const
 		{
-			return (int)m_numElementInitialized;
+			return static_cast<int>(m_numElementInitialized);
 		}
 		void addNumElementInitialized(int num = 1)
 		{
@@ -848,7 +848,7 @@ namespace godot
 
 		double elapsedFromStartInSeconds()
 		{
-			return double(elapsedFromStart()) / 1000;
+			return static_cast<double>(elapsedFromStart()) / 1000;
 		}
 
 		double internalTimeInSeconds(double _delta)

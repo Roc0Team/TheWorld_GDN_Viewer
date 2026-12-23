@@ -221,7 +221,7 @@ namespace godot
 
 	class GDN_TheWorld_MapViewer : public godot::Node2D
 	{
-		GDCLASS(GDN_TheWorld_MapViewer, Node2D)
+		GDCLASS(GDN_TheWorld_MapViewer, Node2D) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 	protected:
 		static void _bind_methods();
@@ -275,7 +275,7 @@ namespace godot
 
 	class GDN_TheWorld_MapViewportContainer : public godot::SubViewportContainer
 	{
-		GDCLASS(GDN_TheWorld_MapViewportContainer, SubViewportContainer)
+		GDCLASS(GDN_TheWorld_MapViewportContainer, SubViewportContainer) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 	protected:
 		static void _bind_methods();
@@ -329,7 +329,7 @@ namespace godot
 
 	class GDN_TheWorld_MapViewport : public godot::SubViewport
 	{
-		GDCLASS(GDN_TheWorld_MapViewport, SubViewport)
+		GDCLASS(GDN_TheWorld_MapViewport, SubViewport) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 	protected:
 		static void _bind_methods();
@@ -372,7 +372,7 @@ namespace godot
 
 	class GDN_TheWorld_Map : public godot::Node2D, public TheWorld_ClientServer::ClientCallback, public TheWorld_Utils::ThreadInitDeinit
 	{
-		GDCLASS(GDN_TheWorld_Map, godot::Node2D)
+		GDCLASS(GDN_TheWorld_Map, godot::Node2D) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 	protected:
 		static void _bind_methods();
@@ -548,7 +548,7 @@ namespace godot
 
 			class MapQuadrantTextureOverride : public godot::TextureRect
 			{
-				GDCLASS(MapQuadrantTextureOverride, godot::TextureRect)
+				GDCLASS(MapQuadrantTextureOverride, godot::TextureRect) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 			protected:
 				static void _bind_methods();
@@ -579,7 +579,7 @@ namespace godot
 
 			class MapQuadrantColorOverride : public godot::ColorRect
 			{
-				GDCLASS(MapQuadrantColorOverride, godot::ColorRect)
+				GDCLASS(MapQuadrantColorOverride, godot::ColorRect) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 			protected:
 				static void _bind_methods();
@@ -610,7 +610,7 @@ namespace godot
 
 			class MapTextureColorOverlay : public godot::ColorRect
 			{
-				GDCLASS(MapTextureColorOverlay, godot::ColorRect)
+				GDCLASS(MapTextureColorOverlay, godot::ColorRect) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 			protected:
 				static void _bind_methods();
@@ -1052,7 +1052,7 @@ namespace godot
 
 	class GDN_TheWorld_HudControls : public godot::Container
 	{
-		GDCLASS(GDN_TheWorld_HudControls, Container)
+		GDCLASS(GDN_TheWorld_HudControls, Container) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 	protected:
 		static void _bind_methods() {};
@@ -1088,7 +1088,7 @@ namespace godot
 
 	class GDN_TheWorld_MapModder : public godot::Node
 	{
-		GDCLASS(GDN_TheWorld_MapModder, Node)
+		GDCLASS(GDN_TheWorld_MapModder, Node) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 	public:
 		enum class MapType
@@ -1242,7 +1242,7 @@ namespace godot
 	// Z growing on South direction
 	class GDN_TheWorld_Viewer : public godot::Node3D, public TheWorld_ClientServer::ClientCallback, public TheWorld_Utils::ThreadInitDeinit
 	{
-		GDCLASS(GDN_TheWorld_Viewer, Node3D)
+		GDCLASS(GDN_TheWorld_Viewer, Node3D) // NOLINT(modernize-use-auto): GDCLASS macro argument is a type name
 
 		class TrackedInputEvent
 		{
@@ -1352,7 +1352,7 @@ namespace godot
 				{
 					// invalidating last single button left still not available
 					int32_t num = 0;
-					for (reverse_iterator it = rbegin(); it != rend(); it++)
+					for (auto it = rbegin(); it != rend(); it++)
 					{
 						if (it->type() == TrackedInputEvent::TrackedInputEventType::MOUSE_BUTTON_LEFT and !it->isAvailable() and !it->isReset())
 						{
@@ -1381,7 +1381,7 @@ namespace godot
 				{
 					// invalidating last 2 single button left still not available
 					int32_t num = 0;
-					for (reverse_iterator it = rbegin(); it != rend(); it++)
+					for (auto it = rbegin(); it != rend(); it++)
 					{
 						if (it->type() == TrackedInputEvent::TrackedInputEventType::MOUSE_BUTTON_LEFT and !it->isAvailable() and !it->isReset())
 						{
@@ -1400,7 +1400,7 @@ namespace godot
 				{
 					// invalidating last single button right still not available
 					int32_t num = 0;
-					for (reverse_iterator it = rbegin(); it != rend(); it++)
+					for (auto it = rbegin(); it != rend(); it++)
 					{
 						if (it->type() == TrackedInputEvent::TrackedInputEventType::MOUSE_BUTTON_RIGHT and !it->isAvailable() and !it->isReset())
 						{
@@ -1429,7 +1429,7 @@ namespace godot
 				{
 					// invalidating last 2 single button right still not available
 					int32_t num = 0;
-					for (reverse_iterator it = rbegin(); it != rend(); it++)
+					for (auto it = rbegin(); it != rend(); it++)
 					{
 						if (it->type() == TrackedInputEvent::TrackedInputEventType::MOUSE_BUTTON_RIGHT and !it->isAvailable() and !it->isReset())
 						{
@@ -1528,7 +1528,7 @@ namespace godot
 				, process_materialParams
 				// if you add a new index here, update maxProcessStepIdx below
 			};
-			static const int maxProcessStepIdx = int(ProcessStepIdx::process_materialParams);
+			static const int maxProcessStepIdx = static_cast<int>(ProcessStepIdx::process_materialParams);
 			static const size_t numProcessStepIndices = maxProcessStepIdx + 1;
 
 			ProcessStep(enum ProcessStepIdx idx)
@@ -1780,11 +1780,11 @@ namespace godot
 
 			size_t addElapsedFromProcessStart(enum ProcessStep::ProcessStepIdx idx)
 			{
-				size_t elapsed = (size_t)m_processClock.partialDuration().count();
+				size_t elapsed = static_cast<size_t>(m_processClock.partialDuration().count());
 				size_t deltaFromPreviousStep = elapsed;
 				if (m_lastStepIdx != ProcessStep::ProcessStepIdx::not_set)
 					deltaFromPreviousStep = elapsed - m_lastStepElapsedFromProcessStart;
-				m_steps[int(idx)].setElapsedFromProcessStart(elapsed, deltaFromPreviousStep);
+				m_steps[static_cast<int>(idx)].setElapsedFromProcessStart(elapsed, deltaFromPreviousStep);
 				m_lastStepIdx = idx;
 				m_lastStepElapsedFromProcessStart = elapsed;
 				return elapsed;
@@ -1792,7 +1792,7 @@ namespace godot
 
 			size_t elapsed()
 			{
-				return (size_t)m_processClock.partialDuration().count();
+				return static_cast<size_t>(m_processClock.partialDuration().count());
 			}
 
 			std::vector<ProcessStep>& steps()
@@ -1940,7 +1940,7 @@ namespace godot
 		}
 		void setEditorInterface(godot::Object* editorInterface)
 		{
-			m_editorInterface = (godot::EditorInterface*)editorInterface;
+			m_editorInterface = reinterpret_cast<godot::EditorInterface*>(editorInterface);
 		}
 		void setEditor3dOverlay(godot::Object* editor3dOverlay);
 		bool mapGridOn();
@@ -2093,19 +2093,19 @@ namespace godot
 		float getLoadingProgress();
 		[[nodiscard]] int getMinNumQuadrants() const
 		{
-			return (int)pow((getMinDepthQuadOnPerimeter() + getCacheQuadOnPerimeter()) * 2 + 1, 2);
+			return static_cast<int>(pow((getMinDepthQuadOnPerimeter() + getCacheQuadOnPerimeter()) * 2 + 1, 2));
 		}
 		[[nodiscard]] int getMinNumVisibleQuadrants() const
 		{
-			return (int)pow((getMinDepthQuadOnPerimeter()) * 2 + 1, 2);
+			return static_cast<int>(pow((getMinDepthQuadOnPerimeter()) * 2 + 1, 2));
 		}
 		[[nodiscard]] int getMaxNumQuadrants() const
 		{
-			return (int)pow((getMaxDepthQuadOnPerimeter() + getCacheQuadOnPerimeter()) * 2 + 1, 2);
+			return static_cast<int>(pow((getMaxDepthQuadOnPerimeter() + getCacheQuadOnPerimeter()) * 2 + 1, 2));
 		}
 		[[nodiscard]] int getMaxNumVisibleQuadrants() const
 		{
-			return (int)pow(getMaxDepthQuadOnPerimeter() * 2 + 1, 2);
+			return static_cast<int>(pow(getMaxDepthQuadOnPerimeter() * 2 + 1, 2));
 		}
 		int getNumQuadrantsInView()
 		{
@@ -2220,24 +2220,24 @@ namespace godot
 				if (camera == nullptr)
 					return 0.0f;
 				else
-					return (float)camera->get_global_transform().origin.distance_to(m_trackedMouseHitGlobalPos);
+					return static_cast<float>(camera->get_global_transform().origin.distance_to(m_trackedMouseHitGlobalPos));
 			}
 			else
 				return 0.0f;
 		}
-		godot::String _getMouseQuadrantHitName()
+		[[nodiscard]] godot::String _getMouseQuadrantHitName() const
 		{
 			return getMouseQuadrantHitName().c_str();
 		}
-		std::string getMouseQuadrantHitName()
+		[[nodiscard]] std::string getMouseQuadrantHitName() const
 		{
 			return m_mouseQuadrantHitName;
 		}
-		godot::String _getMouseQuadrantHitTag()
+		[[nodiscard]] godot::String _getMouseQuadrantHitTag() const
 		{
 			return getMouseQuadrantHitTag().c_str();
 		}
-		std::string getMouseQuadrantHitTag()
+		[[nodiscard]] std::string getMouseQuadrantHitTag() const
 		{
 			return m_mouseQuadrantHitTag;
 		}

@@ -326,7 +326,7 @@ namespace TheWorld_Viewer_Utils
 
 		static int ftoi_ceil(float val) 
 		{
-			return (int)ceilf(val);
+			return static_cast<int>(ceilf(val));
 		}
 
 		static bool isZero(const float f, const float epsilon) 

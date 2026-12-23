@@ -329,7 +329,7 @@ static void GDN_TheWorld_Quadrant_showCollider_makeIndices(godot::PackedInt32Arr
 
 	int vertex = 0;
 	int idx = 0;
-	indices.resize((int64_t)pow(numColumnsOrRows, 2) * 6);
+	indices.resize(static_cast<int64_t>(pow(numColumnsOrRows, 2)) * 6);
 	for (int z = 0; z < numColumnsOrRows; z++)
 	{
 		// sliding all rows with the exclusion of the ones on the border if it nead a seam (on the top or on the bottom) against a less defined mesh

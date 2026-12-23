@@ -244,7 +244,7 @@ void GDN_TheWorld_Gizmo3d::_process(double _delta)
 		//m_zAxisLabel3d->look_at(cameraPos, godot::Vector3(0, 1, 0));
 		//m_zAxisLabel3d->rotate_y(TheWorld_Utils::kPi);
 
-		float distanceFromCamera = (float)cameraPos.distance_to(get_global_transform().origin);
+		float distanceFromCamera = static_cast<float>(cameraPos.distance_to(get_global_transform().origin));
 		float scaleFactor = 1.2f;
 		if (distanceFromCamera > 5000)
 			scaleFactor = distanceFromCamera / 400.0f;
@@ -336,10 +336,10 @@ void GDN_TheWorld_Drawer::_ready()
 	m_mat->set("point_size", 5.0f);
 	m_mat->set("no_depth_test", false);
 	//m_mat->set("shading_mode", (int)godot::BaseMaterial3D::ShadingMode::SHADING_MODE_PER_PIXEL);
-	m_mat->set("shading_mode", (int)godot::BaseMaterial3D::ShadingMode::SHADING_MODE_UNSHADED);
+	m_mat->set("shading_mode", static_cast<int>(godot::BaseMaterial3D::ShadingMode::SHADING_MODE_UNSHADED));
 	m_mat->set("vertex_color_use_as_albedo", true);
 	//m_mat->set("transparency", (int)godot::BaseMaterial3D::Transparency::TRANSPARENCY_ALPHA);
-	m_mat->set("transparency", (int)godot::BaseMaterial3D::Transparency::TRANSPARENCY_DISABLED);
+	m_mat->set("transparency", static_cast<int>(godot::BaseMaterial3D::Transparency::TRANSPARENCY_DISABLED));
 
 	godot::Ref<godot::ImmediateMesh> mesh = memnew(godot::ImmediateMesh);
 	m_mesh = mesh;
@@ -401,7 +401,7 @@ void GDN_TheWorld_Drawer::_process(double _delta)
 								item.second->label3d = memnew(godot::Label3D);
 								add_child(item.second->label3d);
 								item.second->label3d->set_font_size(font_size);
-								item.second->label3d->set_pixel_size(float(pixel_size));
+								item.second->label3d->set_pixel_size(static_cast<float>(pixel_size));
 								item.second->label3d->set_outline_size(outline_size);
 								item.second->label3d->set_outline_modulate(godot::Color(0.27f, 0.27f, 0.27f, 1.0f));
 							}
@@ -638,7 +638,7 @@ void GDN_TheWorld_Drawer::drawSphere(godot::Vector3 center, float radius, godot:
 		for (int i = 0; i <= numSteps; i++)
 		{
 			Vector3 vert = (primaryAxis[axis] * radius);
-			vert = vert.rotated(rotationAxis[axis], stepSize * float(i));
+			vert = vert.rotated(rotationAxis[axis], stepSize * static_cast<float>(i));
 			vert += center;
 			m_mesh->surface_add_vertex(vert);
 		}
@@ -919,7 +919,7 @@ void DynamicTrail3D::rebuild_mesh()
 {
 	array_mesh->clear_surfaces();
 
-    int total_points = int(points.size());
+    int total_points = static_cast<int>(points.size());
     if (total_points < 2)
 	{
         return; // Servono almeno due punti per generare dei triangoli 3D
@@ -969,7 +969,7 @@ void DynamicTrail3D::rebuild_mesh()
         vertices[i * 2 + 1] = points[i] + offset;
 
         // Calcola le coordinate UV (utili se vuoi applicare texture animate lungo i segmenti)
-        float progress = (float)i / (float)(total_points - 1);
+        float progress = static_cast<float>(i) / static_cast<float>(total_points - 1);
         uvs[i * 2] = godot::Vector2(progress, 0.0f);
         uvs[i * 2 + 1] = godot::Vector2(progress, 1.0f);
 
@@ -1102,7 +1102,7 @@ void DynamicTube3D::rebuild_mesh()
 {
 	array_mesh->clear_surfaces();
 
-	int total_points = int(points.size());
+	int total_points = static_cast<int>(points.size());
 	if (total_points < 2) return;
 
 	PackedVector3Array vertices;
@@ -1144,7 +1144,7 @@ void DynamicTube3D::rebuild_mesh()
 
 		for (int side = 0; side <= tube_sides; ++side)
 		{
-			float angle = float(((float)side / (float)tube_sides) * godot::Math::TAU);		// angle in radians for the current side (from 0 to 2*PI with increments of 2*PI/tube_sides)
+			auto angle = static_cast<float>((static_cast<float>(side) / static_cast<float>(tube_sides)) * godot::Math::TAU);		// angle in radians for the current side (from 0 to 2*PI with increments of 2*PI/tube_sides)
 			float cos_a = godot::Math::cos(angle);
 			float sin_a = godot::Math::sin(angle);
 
@@ -1155,8 +1155,8 @@ void DynamicTube3D::rebuild_mesh()
 			vertices[vert_idx] = vertex_pos;
 			normals[vert_idx] = normal;
 
-			float u = (float)i / (float)(total_points - 1);
-			float v = (float)side / (float)tube_sides;
+			float u = static_cast<float>(i) / static_cast<float>(total_points - 1);
+			float v = static_cast<float>(side) / static_cast<float>(tube_sides);
 			uvs[vert_idx] = Vector2(u, v);
 
 			if (i > 0 && side < tube_sides)

@@ -69,7 +69,7 @@ enum QuadType Chunk::getQuadType(enum ChunkType type)
 	}
 }
 
-enum QuadType Chunk::getOwnQuadType(void) const
+enum QuadType Chunk::getOwnQuadType() const
 {
 	return getQuadType(m_chunkType);
 }
@@ -217,7 +217,7 @@ void Chunk::printDebugInfo(std::string method)
 	}
 }
 
-void Chunk::deinit(void)
+void Chunk::deinit()
 {
 	if (m_meshInstanceRID != godot::RID())
 	{
@@ -238,7 +238,7 @@ void Chunk::deinit(void)
 	}
 }
 
-void Chunk::enterWorld(void)
+void Chunk::enterWorld()
 {
 	if (!m_worldEntered)
 	{
@@ -253,7 +253,7 @@ void Chunk::enterWorld(void)
 	}
 }
 
-void Chunk::exitWorld(void)
+void Chunk::exitWorld()
 {
 	if (m_worldEntered)
 	{
@@ -264,7 +264,7 @@ void Chunk::exitWorld(void)
 	}
 }
 
-void Chunk::onGlobalTransformChanged(void)
+void Chunk::onGlobalTransformChanged()
 {
 	assert(m_meshInstanceRID != godot::RID());
 	m_globalTransformApplied = getGlobalTransform();
@@ -317,7 +317,7 @@ void Chunk::setDebugContentVisible(bool b)
 //	return aabb;
 //}
 
-void Chunk::applyAABB(void)
+void Chunk::applyAABB()
 {
 	checkAndCalcAABB();
 	
@@ -358,17 +358,17 @@ void Chunk::setMesh(godot::Ref<godot::Mesh> mesh)
 //	printDebugInfo("setSeaMesh");
 //}
 
-bool Chunk::isMeshNull(void)
+bool Chunk::isMeshNull()
 {
 	return (m_meshRID == godot::RID() ? true : false);
 }
 
-bool Chunk::isDebugMeshNull(void)
+bool Chunk::isDebugMeshNull()
 {
 	return true;
 }
 
-bool Chunk::isQuadTreeVisible(void)
+bool Chunk::isQuadTreeVisible()
 {
 	return m_quadTree->isVisible() && m_quadTree->isValid();
 }
@@ -671,7 +671,7 @@ void Chunk::refresh(bool isVisible)
 	m_quadTree->addChunkUpdate(this, getOwnQuadType());
 }
 
-void Chunk::terrainHeightsChanged(void)
+void Chunk::terrainHeightsChanged()
 {
 	m_aabb = AABB();
 	Quad* quad = getQuad();
@@ -679,7 +679,7 @@ void Chunk::terrainHeightsChanged(void)
 		quad->resetChachedChunkAABB();
 }
 
-void Chunk::seaInfoChanged(void)
+void Chunk::seaInfoChanged()
 {
 }
 
@@ -708,7 +708,7 @@ void Chunk::setActive(bool b)
 //	lastCameraPosInMap = m_lastCameraPosInMap;
 //}
 
-Transform3D Chunk::getGlobalTransform(void)
+Transform3D Chunk::getGlobalTransform()
 {
 	Transform3D igt = m_viewer->getInternalGlobalTransform();
 	Transform3D gt = igt * m_initialGlobalTransform;
@@ -716,17 +716,17 @@ Transform3D Chunk::getGlobalTransform(void)
 	return gt;
 }
 
-Transform3D Chunk::getGlobalTransformApplied(void)
+Transform3D Chunk::getGlobalTransformApplied()
 {
 	return m_globalTransformApplied;
 }
 
-Transform3D Chunk::getDebugGlobalTransform(void)
+Transform3D Chunk::getDebugGlobalTransform()
 {
 	return Transform3D();
 }
 
-Transform3D Chunk::getDebugGlobalTransformApplied(void)
+Transform3D Chunk::getDebugGlobalTransformApplied()
 {
 	return Transform3D();
 }
@@ -745,12 +745,12 @@ void Chunk::setDistanceFromCamera(float distanceFromCamera)
 	m_distanceFromCamera = distanceFromCamera;
 }
 
-float Chunk::getDistanceFromCamera(void) const
+float Chunk::getDistanceFromCamera() const
 {
 	return m_distanceFromCamera;
 }
 
-void Chunk::checkMouseHit(void)
+void Chunk::checkMouseHit()
 {
 	if (m_chunkType == ChunkType::Terrain)
 	{
@@ -785,7 +785,7 @@ bool Chunk::checkHit(godot::Vector3 hit)
 		return false;
 }
 
-void Chunk::dump(void)
+void Chunk::dump()
 {
 	if (!isActive())
 		return;
@@ -908,13 +908,13 @@ void Chunk::getGlobalCoordTerrainAABB(godot::AABB& aabb, int firstWorldVertCol, 
 	aabb.set_size(size);
 }
 
-void TerrainChunk::terrainHeightsChanged(void)
+void TerrainChunk::terrainHeightsChanged()
 {
 	Chunk::terrainHeightsChanged();
 	seaInfoChanged();
 }
 
-void TerrainChunk::seaInfoChanged(void)
+void TerrainChunk::seaInfoChanged()
 {
 	Chunk::seaInfoChanged();
 	m_containsSea = QUADRANT_SEA_INFO_NOTSET;
@@ -990,7 +990,7 @@ DebugTerrainChunk::~DebugTerrainChunk()
 	}
 }
 
-void DebugTerrainChunk::enterWorld(void)
+void DebugTerrainChunk::enterWorld()
 {
 	TerrainChunk::enterWorld();
 
@@ -1005,7 +1005,7 @@ void DebugTerrainChunk::enterWorld(void)
 	}
 }
 
-void DebugTerrainChunk::exitWorld(void)
+void DebugTerrainChunk::exitWorld()
 {
 	TerrainChunk::exitWorld();
 	
@@ -1026,7 +1026,7 @@ void DebugTerrainChunk::refresh(bool isVisible)
 	m_debugMeshAABB = m_aabb;
 }
 
-void DebugTerrainChunk::terrainHeightsChanged(void)
+void DebugTerrainChunk::terrainHeightsChanged()
 {
 	TerrainChunk::terrainHeightsChanged();
 	m_debugMeshAABB = AABB();
@@ -1034,7 +1034,7 @@ void DebugTerrainChunk::terrainHeightsChanged(void)
 	m_debugWiresquareMeshNeedRegen = true;
 }
 
-void DebugTerrainChunk::seaInfoChanged(void)
+void DebugTerrainChunk::seaInfoChanged()
 {
 	TerrainChunk::seaInfoChanged();
 }
@@ -1044,7 +1044,7 @@ void DebugTerrainChunk::update(bool isVisible)
 	TerrainChunk::update(isVisible);
 }
 
-godot::Transform3D DebugTerrainChunk::getDebugGlobalTransform(void)
+godot::Transform3D DebugTerrainChunk::getDebugGlobalTransform()
 {
 	checkAndCalcAABB();
 	Transform3D worldTransform = getGlobalTransformApplied() * godot::Transform3D(Basis().scaled(m_aabb.size));
@@ -1069,7 +1069,7 @@ void DebugTerrainChunk::onGlobalTransformChanged()
 	//assert(m_debugGlobaTransformApplied.origin == m_meshGlobaTransformApplied.origin);	// DEBUGRIC
 }
 
-Transform3D DebugTerrainChunk::getDebugGlobalTransformApplied(void)
+Transform3D DebugTerrainChunk::getDebugGlobalTransformApplied()
 {
 	return m_debugGlobaTransformApplied;
 }
@@ -1107,7 +1107,7 @@ void DebugTerrainChunk::setDebugContentVisible(bool b)
 	godot::RenderingServer::get_singleton()->instance_set_visible(m_debugMeshInstanceRID, isDebugContentVisible());
 }
 
-void DebugTerrainChunk::applyAABB(void)
+void DebugTerrainChunk::applyAABB()
 {
 	TerrainChunk::applyAABB();
 
@@ -1140,7 +1140,7 @@ void DebugTerrainChunk::setDebugMesh(godot::Ref<godot::Mesh> mesh, enum GDN_TheW
 	m_debugModeApplied = debugModeApplied;
 }
 
-bool DebugTerrainChunk::isDebugMeshNull(void)
+bool DebugTerrainChunk::isDebugMeshNull()
 {
 	return (m_debugMeshRID == godot::RID() ? true : false);
 }
@@ -1432,7 +1432,7 @@ godot::Ref<godot::ArrayMesh> DebugTerrainChunk::createWireSquareMesh(Color c)
 	return mesh;
 }
 
-void DebugTerrainChunk::dump(void)
+void DebugTerrainChunk::dump()
 {
 	TerrainChunk::dump();
 
@@ -1472,19 +1472,19 @@ void SeaChunk::checkAndCalcAABB()
 	}
 }
 
-void SeaChunk::terrainHeightsChanged(void)
+void SeaChunk::terrainHeightsChanged()
 {
 	Chunk::terrainHeightsChanged();
 	seaInfoChanged();
 }
 
-void SeaChunk::seaInfoChanged(void)
+void SeaChunk::seaInfoChanged()
 {
 	Chunk::seaInfoChanged();
 	m_containsSea = QUADRANT_SEA_INFO_NOTSET;
 }
 
-bool SeaChunk::containsSea(void)
+bool SeaChunk::containsSea()
 {
 	if (m_containsSea == QUADRANT_SEA_INFO_NOTSET)
 	{

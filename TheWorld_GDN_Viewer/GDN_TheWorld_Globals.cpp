@@ -18,7 +18,7 @@ static bool g_plogInitialized = false;
 //#include <MapManager.h>
 #include <plog/Initializers/RollingFileInitializer.h>
 
-std::string getModuleLoadPath(void);
+std::string getModuleLoadPath();
 
 // Gestire le eccezioni della comunicazione verso il server
 
@@ -63,7 +63,7 @@ const godot::Color godot::GDN_TheWorld_Globals::g_color_black = godot::Color(0.0
 namespace godot
 {
 
-	std::string GDN_TheWorld_Globals::getClientDataDir(void)
+	std::string GDN_TheWorld_Globals::getClientDataDir()
 	{
 		String userPath = OS::get_singleton()->get_user_data_dir();
 		godot::PackedByteArray array = userPath.to_ascii_buffer();
@@ -107,7 +107,7 @@ namespace godot
 	}
 
 
-	std::string GDN_TheWorld_Globals::getGroundJsonFilePath(void)
+	std::string GDN_TheWorld_Globals::getGroundJsonFilePath()
 	{
 		std::string clientDataDir = GDN_TheWorld_Globals::getClientDataDir();
 		if (clientDataDir.length() == 0)
@@ -148,7 +148,7 @@ namespace godot
 		m_globals = globals;
 	}
 
-	bool GDN_TheWorld_Globals_Client::quitting(void)
+	bool GDN_TheWorld_Globals_Client::quitting()
 	{
 		return m_globals->quitting();
 	}
@@ -410,7 +410,7 @@ namespace godot
 
 	std::string GDN_TheWorld_Globals::s_moduleLoadPath;
 
-	std::string GDN_TheWorld_Globals::moduleLoadPath(void)
+	std::string GDN_TheWorld_Globals::moduleLoadPath()
 	{
 		std::lock_guard<std::recursive_mutex> lock(s_internalMutex);
 		if (s_moduleLoadPath.size() == 0)
@@ -422,7 +422,7 @@ namespace godot
 
 	std::string GDN_TheWorld_Globals::s_configFilePath;
 
-	std::string GDN_TheWorld_Globals::configFilePath(void)
+	std::string GDN_TheWorld_Globals::configFilePath()
 	{
 		std::lock_guard<std::recursive_mutex> lock(s_internalMutex);
 		if (s_configFilePath.size() == 0)
@@ -778,7 +778,7 @@ namespace godot
 		return true;
 	}
 
-	void GDN_TheWorld_Globals::printParameterInfo(void)
+	void GDN_TheWorld_Globals::printParameterInfo()
 	{
 		PLOG_INFO << "Performance Parameter - Profiler: " << (m_profilerActivated == -1 ? "default" : (m_profilerActivated == 0 ? "deactivated" : "activated")) << "(" << m_profilerActivated << ") - Active: " << (TheWorld_Utils::Profiler::isActive() ? "true" : "false");
 		PLOG_INFO << "Performance Parameter - Stream World: " << (m_streamWorld ? "true" : "false");
@@ -954,7 +954,7 @@ namespace godot
 			return false;
 	}
 
-	void GDN_TheWorld_Globals::printGlobalShaderParameters(void)
+	void GDN_TheWorld_Globals::printGlobalShaderParameters()
 	{
 		godot::TypedArray<godot::StringName> globalShaderParameters = godot::RenderingServer::get_singleton()->global_shader_parameter_get_list();
 		if (globalShaderParameters.size() > 0)
@@ -974,16 +974,16 @@ namespace godot
 			PLOG_INFO << "No Global Shader Parameter Set";
 	}
 
-	void GDN_TheWorld_Globals::preDeinit(void)
+	void GDN_TheWorld_Globals::preDeinit()
 	{
 	}
 
-	bool GDN_TheWorld_Globals::canDeinit(void)
+	bool GDN_TheWorld_Globals::canDeinit()
 	{
 		return true;
 	}
 
-	void GDN_TheWorld_Globals::deinit(void)
+	void GDN_TheWorld_Globals::deinit()
 	{
 		if (m_initialized)
 		{
@@ -1004,17 +1004,17 @@ namespace godot
 		}
 	}
 
-	float GDN_TheWorld_Globals::gridStepInWU(void) const
+	float GDN_TheWorld_Globals::gridStepInWU() const
 	{
 		return m_gridStepInWU;
 	}
 
-	std::string GDN_TheWorld_Globals::getMapName(void)
+	std::string GDN_TheWorld_Globals::getMapName()
 	{
 		return m_mapName;
 	}
 
-	void GDN_TheWorld_Globals::_init(void)
+	void GDN_TheWorld_Globals::_init()
 	{
 		//Cannot find Globals pointer as current node is not yet in the scene
 		//godot::UtilityFunctions::print("GDN_TheWorld_Globals::Init");
@@ -1022,7 +1022,7 @@ namespace godot
 		set_name(THEWORLD_GLOBALS_NODE_NAME);
 	}
 
-	bool GDN_TheWorld_Globals::connectedToServer(void)
+	bool GDN_TheWorld_Globals::connectedToServer()
 	{
 		if (m_client != nullptr && m_client->connected())
 			return true;
@@ -1030,7 +1030,7 @@ namespace godot
 			return false;
 	}
 	
-	void GDN_TheWorld_Globals::connectToServer(void)
+	void GDN_TheWorld_Globals::connectToServer()
 	{
 		if (status() != TheWorldStatus::initialized)
 			throw(GDN_TheWorld_Exception(__FUNCTION__, (std::string("Connect to server failed: not valid status, status=") + std::to_string((size_t)status())).c_str()));
@@ -1053,7 +1053,7 @@ namespace godot
 		m_client->ServerInitializeSession(IS_EDITOR_HINT(), m_debugLogSeveverity);
 	}
 
-	void GDN_TheWorld_Globals::prepareDisconnectFromServer(void)
+	void GDN_TheWorld_Globals::prepareDisconnectFromServer()
 	{
 		if ((int)status() >= (int)TheWorldStatus::connectedToServer or status() == TheWorldStatus::error)
 		{
@@ -1062,7 +1062,7 @@ namespace godot
 		}
 	}
 
-	bool GDN_TheWorld_Globals::canDisconnectFromServer(void)
+	bool GDN_TheWorld_Globals::canDisconnectFromServer()
 	{
 		bool can;
 		
@@ -1077,7 +1077,7 @@ namespace godot
 			return false;
 	}
 
-	void GDN_TheWorld_Globals::disconnectFromServer(void)
+	void GDN_TheWorld_Globals::disconnectFromServer()
 	{
 		if ((int)status() < (int)TheWorldStatus::connectedToServer)
 			return;
@@ -1096,7 +1096,7 @@ namespace godot
 		setStatus(TheWorldStatus::initialized);
 	}
 
-	void GDN_TheWorld_Globals::_ready(void)
+	void GDN_TheWorld_Globals::_ready()
 	{
 		debugPrint("GDN_TheWorld_Globals::_ready");
 
@@ -1448,12 +1448,12 @@ namespace godot
 			}
 		}
 	}
-	bool GDN_TheWorld_Globals::getParamFullCheckBlend(void) const
+	bool GDN_TheWorld_Globals::getParamFullCheckBlend() const
 	{
 		return m_fullCheckBlend;
 	}
 
-	bool GDN_TheWorld_Globals::checkNeedBlending(void) const
+	bool GDN_TheWorld_Globals::checkNeedBlending() const
 	{
 		return m_checkNeedBlending;
 	}
@@ -1553,13 +1553,13 @@ namespace godot
 		return resolution;
 	}
 
-	size_t GDN_TheWorld_Globals::getMaxTextureOptimizationLevel(void)
+	size_t GDN_TheWorld_Globals::getMaxTextureOptimizationLevel()
 	{
 		return heightmapResolutionShift() - MIN_RESOLUTION_SHIFT_FOR_TEXTURE_OPTIMIZATIONS;
 	}
 }
 
-std::string getModuleLoadPath(void)
+std::string getModuleLoadPath()
 {
 	try
 	{

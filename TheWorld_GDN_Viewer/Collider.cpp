@@ -25,7 +25,7 @@ namespace godot
 		m_bodyRID = RID();
 	}
 	
-	Collider::~Collider(void)
+	Collider::~Collider()
 	{
 		deinit();
 	}
@@ -78,7 +78,7 @@ namespace godot
 		m_initialized = true;
 	}
 
-	void Collider::deinit(void)
+	void Collider::deinit()
 	{
 		if (m_quadTree->Viewer()->Globals()->getParamDisableTerrainCollisions())
 			return;
@@ -103,7 +103,7 @@ namespace godot
 		}
 	}
 
-	void Collider::enterWorld(void)
+	void Collider::enterWorld()
 	{
 		if (m_quadTree->Viewer()->Globals()->getParamDisableTerrainCollisions())
 			return;
@@ -122,7 +122,7 @@ namespace godot
 		m_worldEntered = true;
 	}
 
-	void Collider::exitWorld(void)
+	void Collider::exitWorld()
 	{
 		if (m_quadTree->Viewer()->Globals()->getParamDisableTerrainCollisions())
 			return;
@@ -140,7 +140,7 @@ namespace godot
 		m_worldEntered = false;
 	}
 
-	void Collider::enable(void)
+	void Collider::enable()
 	{
 		if (m_initialized)
 		{
@@ -149,7 +149,7 @@ namespace godot
 		}
 	}
 
-	void Collider::disable(void)
+	void Collider::disable()
 	{
 		if (m_initialized)
 		{
@@ -158,7 +158,7 @@ namespace godot
 		}
 	}
 
-	bool Collider::colliderEnabled(void) const
+	bool Collider::colliderEnabled() const
 	{
 		return m_colliderEnabled;
 	}
@@ -319,7 +319,7 @@ namespace godot
 		return updated;
 	}
 	
-	void Collider::onGlobalTransformChanged(void)
+	void Collider::onGlobalTransformChanged()
 	{
 		if (m_quadTree->Viewer()->Globals()->getParamDisableTerrainCollisions())
 			return;
@@ -330,7 +330,7 @@ namespace godot
 		updateTransform(0.0f);
 	}
 
-	void Collider::onCameraTransformChanged(void)
+	void Collider::onCameraTransformChanged()
 	{
 		if (m_quadTree->Viewer()->Globals()->getParamDisableTerrainCollisions())
 			return;
@@ -345,7 +345,7 @@ namespace godot
 		setTransform(t);
 	}
 	
-	float Collider::getColliderAltitude(void) const
+	float Collider::getColliderAltitude() const
 	{
 		//float colliderAltitude = float(-(m_cameraGlobalTranform.origin.y / (float)2.34));
 		float colliderAltitude = 0;
@@ -398,7 +398,7 @@ namespace godot
 		//ps->body_set_shape_transform(m_bodyRID, 0, t);
 	}
 
-	Transform3D Collider::getTransform(void) const
+	Transform3D Collider::getTransform() const
 	{
 		assert(m_initialized);
 		if (!m_initialized)

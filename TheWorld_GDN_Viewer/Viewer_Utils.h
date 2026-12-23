@@ -432,7 +432,7 @@ namespace TheWorld_Viewer_Utils
 	class GridVertex
 	{
 	public:
-		GridVertex(void) : x(0.0f), y(0.0f), z(0.0f), level(0) 
+		GridVertex() : x(0.0f), y(0.0f), z(0.0f), level(0)
 		{
 		}
 		GridVertex(float _x, float _y, float _z, int _level)
@@ -547,19 +547,19 @@ namespace TheWorld_Viewer_Utils
 			return "Level=" + std::to_string(level) + "-X=" + std::to_string(x) + "-Z=" + std::to_string(z) + "-Altitude=" + std::to_string(y);
 		}
 
-		float altitude(void) const
+		float altitude() const
 		{
 			return y; 
 		}
-		float posX(void) const
+		float posX() const
 		{
 			return x; 
 		}
-		float posZ(void) const
+		float posZ() const
 		{
 			return z; 
 		}
-		int lvl(void)  const
+		int lvl()  const
 		{
 			return level; 
 		}

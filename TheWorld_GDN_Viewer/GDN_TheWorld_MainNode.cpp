@@ -35,7 +35,7 @@ GDN_TheWorld_MainNode::~GDN_TheWorld_MainNode()
 	deinit();
 }
 
-void GDN_TheWorld_MainNode::_init(void)
+void GDN_TheWorld_MainNode::_init()
 {
 	//Cannot find Globals pointer as current node is not yet in the scene
 	//godot::UtilityFunctions::print("GDN_TheWorld_MainNode::_init");
@@ -43,7 +43,7 @@ void GDN_TheWorld_MainNode::_init(void)
 	set_name(THEWORLD_MAIN_NODE_NAME);
 }
 
-void GDN_TheWorld_MainNode::_ready(void)
+void GDN_TheWorld_MainNode::_ready()
 {
 	GDN_TheWorld_Globals* globals = Globals();
 	if (globals != nullptr)
@@ -321,7 +321,7 @@ bool GDN_TheWorld_MainNode::init(Node3D* pWorldMainNode, bool isInEditor)
 	return true;
 }
 
-void GDN_TheWorld_MainNode::preDeinit(void)
+void GDN_TheWorld_MainNode::preDeinit()
 {
 	GDN_TheWorld_Globals* globals = Globals();
 	if (globals)
@@ -336,7 +336,7 @@ void GDN_TheWorld_MainNode::preDeinit(void)
 	}
 }
 
-bool GDN_TheWorld_MainNode::canDeinit(void)
+bool GDN_TheWorld_MainNode::canDeinit()
 {
 	GDN_TheWorld_Globals* globals = Globals();
 	if (globals)
@@ -354,7 +354,7 @@ bool GDN_TheWorld_MainNode::canDeinit(void)
 		return true;
 }
 
-void GDN_TheWorld_MainNode::deinit(void)
+void GDN_TheWorld_MainNode::deinit()
 {
 	if (m_initialized)
 	{

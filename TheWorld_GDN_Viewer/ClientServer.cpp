@@ -15,7 +15,7 @@ namespace TheWorld_ClientServer
 	bool ServerInterface::s_staticServerInitializationDone = false;
 	std::recursive_mutex ServerInterface::s_staticServerInitializationMtx;
 
-	void ClientServerExecution::onExecMethodAsync(void)
+	void ClientServerExecution::onExecMethodAsync()
 	{
 		//TheWorld_Viewer_Utils::TimerMs clock("ClientServerExecution::onExecMethodAsync", "SERVER SIDE " + m_method + " " + m_ref, false, true);
 		//clock.tick();
@@ -56,7 +56,7 @@ namespace TheWorld_ClientServer
 		return false;
 	}
 
-	void ClientServerExecution::callCallback(void)
+	void ClientServerExecution::callCallback()
 	{
 		//TheWorld_Viewer_Utils::TimerMs clock("ClientServerExecution::callCallback", "CLIENT SIDE " + m_method + " " + m_ref, false, true);
 		//clock.tick();
@@ -86,12 +86,12 @@ namespace TheWorld_ClientServer
 		m_receiverThreadRunning = false;
 	}
 
-	ClientInterface::~ClientInterface(void)
+	ClientInterface::~ClientInterface()
 	{
 		ClientInterface::disconnect();
 	}
 
-	bool ClientInterface::connected(void)
+	bool ClientInterface::connected()
 	{
 		if (m_server != nullptr)
 			return true;
@@ -99,7 +99,7 @@ namespace TheWorld_ClientServer
 			return false;
 	}
 
-	int ClientInterface::connect(void)
+	int ClientInterface::connect()
 	{
 		if (m_server != nullptr)
 			return THEWORLD_CLIENTSERVER_RC_ALREADY_CONNECTED;
@@ -118,7 +118,7 @@ namespace TheWorld_ClientServer
 		return THEWORLD_CLIENTSERVER_RC_OK;
 	}
 
-	void ClientInterface::prepareDisconnect(void)
+	void ClientInterface::prepareDisconnect()
 	{
 		m_receiverThreadRequiredExit = true;
 		//if (m_receiverThread.joinable())
@@ -128,7 +128,7 @@ namespace TheWorld_ClientServer
 		//}
 	}
 
-	bool ClientInterface::canDisconnect(void)
+	bool ClientInterface::canDisconnect()
 	{
 		return !m_receiverThreadRunning;
 		//if (m_receiverThread.joinable())
@@ -138,7 +138,7 @@ namespace TheWorld_ClientServer
 		//}
 	}
 
-	void ClientInterface::disconnect(void)
+	void ClientInterface::disconnect()
 	{
 		m_receiverThreadRequiredExit = true;
 		if (m_receiverThread.joinable())
@@ -169,14 +169,14 @@ namespace TheWorld_ClientServer
 			//PLOG_DEBUG << "ClientInterface::execMethodAsync - " + method + " " + ref;
 
 			ClientServerExecution* clientServerExecution = m_ReplyMap[ref].get();
-			std::function<void(void)> f = std::bind(&ClientServerExecution::onExecMethodAsync, clientServerExecution);
+			std::function<void()> f = std::bind(&ClientServerExecution::onExecMethodAsync, clientServerExecution);
 			m_server->queueJob(f, clientServerExecution);
 		}
 		
 		return THEWORLD_CLIENTSERVER_RC_OK;
 	}
 
-	size_t ClientInterface::getNumCallbacksRunning(void)
+	size_t ClientInterface::getNumCallbacksRunning()
 	{
 		size_t maxThreads;
 		return m_tpCallBack.getNumWorkingThreads(maxThreads);
@@ -272,7 +272,7 @@ namespace TheWorld_ClientServer
 			return THEWORLD_CLIENTSERVER_RC_METHOD_ONGOING;
 	}
 
-	void ClientInterface::receiver(void)
+	void ClientInterface::receiver()
 	{
 		m_receiverThreadRunning = true;
 
@@ -364,7 +364,7 @@ namespace TheWorld_ClientServer
 					{
 						if (itReply->second->toStartOnClient())
 						{
-							std::function<void(void)> f = std::bind(&ClientServerExecution::callCallback, itReply->second.get());
+							std::function<void()> f = std::bind(&ClientServerExecution::callCallback, itReply->second.get());
 							itReply->second->clientExecutionStatus(ExecutionStatus::InProgress);
 							m_tpCallBack.QueueJob(f);
 						}
@@ -388,7 +388,7 @@ namespace TheWorld_ClientServer
 		m_sev = sev;
 	}
 
-	ServerInterface::~ServerInterface(void)
+	ServerInterface::~ServerInterface()
 	{
 		ServerInterface::onDisconnect();
 	}
@@ -417,7 +417,7 @@ namespace TheWorld_ClientServer
 		return THEWORLD_CLIENTSERVER_RC_OK;
 	}
 
-	void ServerInterface::onDisconnect(void)
+	void ServerInterface::onDisconnect()
 	{
 		if (m_client != nullptr)
 		{
@@ -947,13 +947,13 @@ namespace TheWorld_ClientServer
 			m_tp.QueueJob(job);
 	}
 
-	void ServerInterface::serverThreadInit(void)
+	void ServerInterface::serverThreadInit()
 	{
 		TheWorld_Utils::GuardProfiler profiler(std::string("ServerThreadInit ") + __FUNCTION__, "m_threadContextPool->getCurrentContext()");
 		m_threadContextPool->getCurrentContext();
 	}
 
-	void ServerInterface::serverThreadDeinit(void)
+	void ServerInterface::serverThreadDeinit()
 	{
 		m_threadContextPool->resetForCurrentThread();
 	}

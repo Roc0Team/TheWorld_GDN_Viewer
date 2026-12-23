@@ -27,12 +27,12 @@ GDN_Template::~GDN_Template()
 	deinit();
 }
 
-void GDN_Template::init(void)
+void GDN_Template::init()
 {
 	m_initialized = true;
 }
 
-void GDN_Template::deinit(void)
+void GDN_Template::deinit()
 {
 	if (m_initialized)
 	{
@@ -45,7 +45,7 @@ void GDN_Template::deinit(void)
 //	//Godot::print("GDN_Template::Init");
 //}
 
-void GDN_Template::_ready(void)
+void GDN_Template::_ready()
 {
 	//Godot::print("GDN_Template::_ready");
 	//get_node(NodePath("/root/Main/Reset"))->connect("pressed", this, "on_Reset_pressed");

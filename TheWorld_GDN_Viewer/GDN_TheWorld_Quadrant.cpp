@@ -34,7 +34,7 @@ namespace godot
 		m_initialized = true;
 	}
 
-	void GDN_TheWorld_Quadrant::deinit(void)
+	void GDN_TheWorld_Quadrant::deinit()
 	{
 		if (m_initialized)
 		{
@@ -63,11 +63,11 @@ namespace godot
 		//ClassDB::bind_method(D_METHOD("show_collider_mesh"), &GDN_TheWorld_Quadrant::showDebugColliderMesh);
 	}
 
-	void GDN_TheWorld_Quadrant::_init(void)
+	void GDN_TheWorld_Quadrant::_init()
 	{
 	}
 
-	void GDN_TheWorld_Quadrant::_ready(void)
+	void GDN_TheWorld_Quadrant::_ready()
 	{
 		m_ready = true;
 	}
@@ -148,7 +148,7 @@ namespace godot
 		m_quadTree->getQuadrant()->getCollider()->setTransform(t);
 	}
 
-	Transform3D GDN_TheWorld_Quadrant::getColliderTransform(void)
+	Transform3D GDN_TheWorld_Quadrant::getColliderTransform()
 	{
 		return m_quadTree->getQuadrant()->getCollider()->getTransform();
 	}
@@ -256,7 +256,7 @@ namespace godot
 	//	}
 	//}
 
-	void GDN_TheWorld_Quadrant::onGlobalTransformChanged(void)
+	void GDN_TheWorld_Quadrant::onGlobalTransformChanged()
 	{
 		//if (m_colliderMeshInstance != nullptr)
 		//{

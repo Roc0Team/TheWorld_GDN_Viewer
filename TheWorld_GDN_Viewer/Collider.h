@@ -13,47 +13,47 @@ namespace godot
 	{
 	public:
 		Collider(QuadTree* quadTree);
-		~Collider(void);
+		~Collider();
 
 		void init(Node* attachedNode, uint32_t layer, uint32_t mask);
-		void deinit(void);
+		void deinit();
 
-		void enterWorld(void);
-		void exitWorld(void);
-		void enable(void);
-		void disable(void);
-		bool colliderEnabled(void) const;
+		void enterWorld();
+		void exitWorld();
+		void enable();
+		void disable();
+		bool colliderEnabled() const;
 		bool setData(bool hiResData);
 		void updateTransform(float gridStepInWU);
-		void onGlobalTransformChanged(void);
-		void onCameraTransformChanged(void);
+		void onGlobalTransformChanged();
+		void onCameraTransformChanged();
 		void setTransform(Transform3D t) const;
-		Transform3D getTransform(void) const;
-		bool hasData(void) const
+		Transform3D getTransform() const;
+		bool hasData() const
 		{
 			if (m_initialized && m_hasData)
 				return true;
 			else
 				return false;
 		}
-		bool hasHiResData(void) const
+		bool hasHiResData() const
 		{
 			if (m_initialized && m_hasData && m_hasHiResData)
 				return true;
 			else
 				return false;
 		}
-		bool initialized(void) const
+		bool initialized() const
 		{
 			return m_initialized;
 		}
-		bool worldEntered(void) const
+		bool worldEntered() const
 		{
 			return m_worldEntered;
 		}
 
 	private:
-		inline float getColliderAltitude(void) const;
+		inline float getColliderAltitude() const;
 
 	private:
 		bool m_initialized;

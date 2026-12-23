@@ -310,8 +310,8 @@ bool GDN_TheWorld_MainNode::init(Node3D* pWorldMainNode, bool isInEditor)
 	//else
 	//	return false;
 
-	viewer = globals->Viewer(false);
-	viewer = Viewer(false);
+	globals->Viewer(false);
+	Viewer(false);
 	
 	m_initInProgress = false;
 	m_initialized = true;

@@ -64,8 +64,6 @@ namespace TheWorld_ClientServer
 		clientExecutionStatus(ExecutionStatus::InProgress);
 
 		// Set the server execution elapsed
-		size_t d = duration();
-
 		//if (m_client->quitting())
 		//{
 		//	clientExecutionStatus(ExecutionStatus::Completed);
@@ -952,7 +950,7 @@ namespace TheWorld_ClientServer
 	void ServerInterface::serverThreadInit(void)
 	{
 		TheWorld_Utils::GuardProfiler profiler(std::string("ServerThreadInit ") + __FUNCTION__, "m_threadContextPool->getCurrentContext()");
-		ServerThreadContext* threadCtx = m_threadContextPool->getCurrentContext();
+		m_threadContextPool->getCurrentContext();
 	}
 
 	void ServerInterface::serverThreadDeinit(void)

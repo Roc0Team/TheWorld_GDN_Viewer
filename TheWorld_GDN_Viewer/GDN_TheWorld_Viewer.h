@@ -1351,7 +1351,6 @@ namespace godot
 				case TrackedInputEvent::TrackedInputEventType::MOUSE_BUTTON_LEFT:
 				{
 					// invalidating last single button left still not available
-					size_t _size = size();
 					int32_t num = 0;
 					for (reverse_iterator it = rbegin(); it != rend(); it++)
 					{
@@ -1381,7 +1380,6 @@ namespace godot
 				case TrackedInputEvent::TrackedInputEventType::MOUSE_DOUBLE_BUTTON_LEFT:
 				{
 					// invalidating last 2 single button left still not available
-					size_t _size = size();
 					int32_t num = 0;
 					for (reverse_iterator it = rbegin(); it != rend(); it++)
 					{
@@ -1401,7 +1399,6 @@ namespace godot
 				case TrackedInputEvent::TrackedInputEventType::MOUSE_BUTTON_RIGHT:
 				{
 					// invalidating last single button right still not available
-					size_t _size = size();
 					int32_t num = 0;
 					for (reverse_iterator it = rbegin(); it != rend(); it++)
 					{
@@ -1431,7 +1428,6 @@ namespace godot
 				case TrackedInputEvent::TrackedInputEventType::MOUSE_DOUBLE_BUTTON_RIGHT:
 				{
 					// invalidating last 2 single button right still not available
-					size_t _size = size();
 					int32_t num = 0;
 					for (reverse_iterator it = rbegin(); it != rend(); it++)
 					{

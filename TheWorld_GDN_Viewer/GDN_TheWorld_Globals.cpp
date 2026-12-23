@@ -68,7 +68,6 @@ namespace godot
 		String userPath = OS::get_singleton()->get_user_data_dir();
 		godot::PackedByteArray array = userPath.to_ascii_buffer();
 		std::string dir((char*)array.ptr(), array.size());
-		size_t l = dir.length();
 		//const char* s = userPath.utf8().get_data();
 		//std::string dir = std::string(s) + "\\TheWorld";
 
@@ -140,7 +139,6 @@ namespace godot
 		args.append(custom2);
 		args.append(custom3);
 
-		int64_t size = args.size();
 		godot::Error e = node->connect(signal, Callable(callableObject, callableMethod).bindv(args));
 		return e;
 	}
@@ -679,7 +677,7 @@ namespace godot
 					std::string m = std::string("Server::initializeSession did not return a float as first param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
 				}
-				m_gridStepInWU = *ptr0;
+				m_gridStepInWU = *ptr0; // NOLINT(clang-analyzer-core.uninitialized.Assign): std::variant false positive
 
 				v = reply.getReplyParam(1);
 				const auto ptr1(std::get_if<std::string>(&v));

@@ -129,7 +129,7 @@ void GDN_TheWorld_Edit::replyFromServer(TheWorld_ClientServer::ClientServerExecu
 				std::string m = std::string("Reply MapManager::uploadCacheBuffer did not have a float as first input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
 			}
-			float lowerXGridVertex = *_lowerXGridVertex;
+			float lowerXGridVertex = *_lowerXGridVertex; // NOLINT(clang-analyzer-core.uninitialized.Assign): std::variant false positive
 
 			v = reply.getInputParam(1);
 			const auto _lowerZGridVertex(std::get_if<float>(&v));
@@ -520,12 +520,10 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 
 	godot::HBoxContainer* hBoxContainer = nullptr;
 	godot::VBoxContainer* vBoxContainer = nullptr;
-	godot::Control* separator = nullptr;
 	godot::Button* button = nullptr;
 	godot::Label* label = nullptr;
 	godot::HSplitContainer* hSplitContainer = nullptr;
 	godot::LineEdit* lineEdit = nullptr;
-	godot::Error e;
 
 	m_innerData->m_mainPanelContainer = createControl<godot::PanelContainer>(this, "");
 
@@ -545,16 +543,16 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 
 	{
 		hBoxContainer = createControl<godot::HBoxContainer>(m_innerData->m_mainFixedVBoxContainer);
-		label = createControl<godot::Label>(hBoxContainer, "", "Quads to save");
+		createControl<godot::Label>(hBoxContainer, "", "Quads to save");
 		m_innerData->m_numQuadrantToSaveLabel = createControl<godot::Label>(hBoxContainer);
 		m_innerData->m_numQuadrantToSaveLabel->set_horizontal_alignment(godot::HorizontalAlignment::HORIZONTAL_ALIGNMENT_RIGHT);
-		label = createControl<godot::Label>(hBoxContainer, "", "To upl");
+		createControl<godot::Label>(hBoxContainer, "", "To upl");
 		m_innerData->m_numQuadrantToUploadLabel = createControl<godot::Label>(hBoxContainer);
 		m_innerData->m_numQuadrantToUploadLabel->set_horizontal_alignment(godot::HorizontalAlignment::HORIZONTAL_ALIGNMENT_RIGHT);
-		label = createControl<godot::Label>(hBoxContainer, "", "To blend");
+		createControl<godot::Label>(hBoxContainer, "", "To blend");
 		m_innerData->m_numQuadrantToBlendLabel = createControl<godot::Label>(hBoxContainer);
 		m_innerData->m_numQuadrantToBlendLabel->set_horizontal_alignment(godot::HorizontalAlignment::HORIZONTAL_ALIGNMENT_RIGHT);
-		label = createControl<godot::Label>(hBoxContainer, "", "Locked");
+		createControl<godot::Label>(hBoxContainer, "", "Locked");
 		m_innerData->m_numQuadrantLocked = createControl<godot::Label>(hBoxContainer);
 		m_innerData->m_numQuadrantLocked->set_horizontal_alignment(godot::HorizontalAlignment::HORIZONTAL_ALIGNMENT_RIGHT);
 
@@ -606,7 +604,7 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 		m_innerData->m_message = createControl<godot::Label>(hBoxContainer);
 
 		hBoxContainer = createControl<godot::HBoxContainer>(m_innerData->m_mainFixedVBoxContainer);
-		label = createControl<godot::Label>(hBoxContainer, "", "Elapsed");
+		createControl<godot::Label>(hBoxContainer, "", "Elapsed");
 		m_innerData->m_elapsedLabel = createControl<godot::Label>(hBoxContainer);
 		m_innerData->m_elapsed1Label = createControl<godot::Label>(hBoxContainer);
 	}
@@ -626,23 +624,23 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 		m_innerData->m_procgenStatus = createControl<godot::Label>(hBoxContainer);
 		//m_innerData->m_procgenClient = createControl<godot::Label>(hBoxContainer);
 
-		separator = createControl<godot::HSeparator>(m_innerData->m_serverInfoVBoxContainer);
+		createControl<godot::HSeparator>(m_innerData->m_serverInfoVBoxContainer);
 
 		hBoxContainer = createControl<godot::HBoxContainer>(m_innerData->m_serverInfoVBoxContainer);
-		label = createControl<godot::Label>(hBoxContainer, "", "Lvl");
+		createControl<godot::Label>(hBoxContainer, "", "Lvl");
 		m_innerData->m_procgenLevel = createControl<godot::Label>(hBoxContainer);
-		label = createControl<godot::Label>(hBoxContainer, "", "Heights");
+		createControl<godot::Label>(hBoxContainer, "", "Heights");
 		m_innerData->m_procgenHeightsProgress = createControl<godot::Label>(hBoxContainer);
-		label = createControl<godot::Label>(hBoxContainer, "", "Blend");
+		createControl<godot::Label>(hBoxContainer, "", "Blend");
 		m_innerData->m_procgenBlendProgress = createControl<godot::Label>(hBoxContainer);
 
 		hBoxContainer = createControl<godot::HBoxContainer>(m_innerData->m_serverInfoVBoxContainer);
-		label = createControl<godot::Label>(hBoxContainer, "", "MinMax");
+		createControl<godot::Label>(hBoxContainer, "", "MinMax");
 		m_innerData->m_procgenMinMaxProgress = createControl<godot::Label>(hBoxContainer);
 
 		hBoxContainer = createControl<godot::HBoxContainer>(m_innerData->m_serverInfoVBoxContainer);
 		m_innerData->m_procgenClient = createControl<godot::Label>(hBoxContainer);
-		label = createControl<godot::Label>(hBoxContainer, "", "To Cli");
+		createControl<godot::Label>(hBoxContainer, "", "To Cli");
 		m_innerData->m_procgenClientElabProgress = createControl<godot::Label>(hBoxContainer);
 	}
 
@@ -658,33 +656,33 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 		m_innerData->m_showGizmo = createControl<godot::CheckBox>(hBoxContainer, "ShowGizmoCheckBox");
 		m_innerData->m_showGizmo->set_text("Show Gizmo");
 		m_innerData->m_showGizmo->set_toggle_mode(true);
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_showGizmo, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_showGizmo, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
 		m_innerData->m_showNormal = createControl<godot::CheckBox>(hBoxContainer, "ShowNormalCheckBox");
 		m_innerData->m_showNormal->set_text("Show Normal");
 		m_innerData->m_showNormal->set_toggle_mode(true);
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_showNormal, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_showNormal, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
 		m_innerData->m_showPosition = createControl<godot::CheckBox>(hBoxContainer, "ShowPositionCheckBox");
 		m_innerData->m_showPosition->set_text("Show Position");
 		m_innerData->m_showPosition->set_toggle_mode(true);
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_showPosition, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_showPosition, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
 
 		hBoxContainer = createControl<godot::HBoxContainer>(m_innerData->m_terrainInfoVBoxContainer);
 		m_innerData->m_showTerrain = createControl<godot::CheckBox>(hBoxContainer, "ShowTerrainCheckBox");
 		m_innerData->m_showTerrain->set_text("Show Terrain");
 		m_innerData->m_showTerrain->set_toggle_mode(true);
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_showTerrain, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_showTerrain, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
 		if (globals->getParamShowTerrain())
 			m_innerData->m_showTerrain->set_pressed(true);
 		m_innerData->m_showSea = createControl<godot::CheckBox>(hBoxContainer, "ShowSeaCheckBox");
 		m_innerData->m_showSea->set_text("Show Sea");
 		m_innerData->m_showSea->set_toggle_mode(true);
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_showSea, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_showSea, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
 		if (globals->getParamShowSea())
 			m_innerData->m_showSea->set_pressed(true);
 		m_innerData->m_showFog = createControl<godot::CheckBox>(hBoxContainer, "ShowFogCheckBox");
 		m_innerData->m_showFog->set_text("Show Fog");
 		m_innerData->m_showFog->set_toggle_mode(true);
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_showFog, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_showFog, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
 		if (globals->getParamShowFog())
 			m_innerData->m_showFog->set_pressed(true);
 
@@ -692,17 +690,17 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 		m_innerData->m_highlightHitQuadrant = createControl<godot::CheckBox>(hBoxContainer, "HighlightHitQuadrantCheckBox");
 		m_innerData->m_highlightHitQuadrant->set_text("Highlight Hit Quad");
 		m_innerData->m_highlightHitQuadrant->set_toggle_mode(true);
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_highlightHitQuadrant, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_highlightHitQuadrant, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
 		m_innerData->m_showChunks = createControl<godot::CheckBox>(hBoxContainer, "ShowChunksCheckBox");
 		m_innerData->m_showChunks->set_text("Show Chunks");
 		m_innerData->m_showChunks->set_toggle_mode(true);
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_showChunks, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_showChunks, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
 		if (globals->getParamShowChunks())
 			m_innerData->m_showChunks->set_pressed(true);
 		m_innerData->m_showWireframe = createControl<godot::CheckBox>(hBoxContainer, "ShowWireframeCheckBox");
 		m_innerData->m_showWireframe->set_text("Wireframe");
 		m_innerData->m_showWireframe->set_toggle_mode(true);
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_showWireframe, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_showWireframe, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
 		if (globals->getParamShowWireframe())
 			m_innerData->m_showWireframe->set_pressed(true);
 
@@ -710,31 +708,31 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 		m_innerData->m_gridON = createControl<godot::CheckBox>(hBoxContainer, "GridOnCheckBox");
 		m_innerData->m_gridON->set_text("Grid ON");
 		m_innerData->m_gridON->set_toggle_mode(true);
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_gridON, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_gridON, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
 		m_innerData->m_castRay = createControl<godot::CheckBox>(hBoxContainer, "CastRayCheckBox");
 		m_innerData->m_castRay->set_text("Cast Ray");
 		m_innerData->m_castRay->set_toggle_mode(true);
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_castRay, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_castRay, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
 		m_innerData->m_showLevelCurves = createControl<godot::CheckBox>(hBoxContainer, "ShowLevelCurvesCheckBox");
 		m_innerData->m_showLevelCurves->set_text("Show Lvl Curv");
 		m_innerData->m_showLevelCurves->set_toggle_mode(true);
 		m_innerData->m_showLevelCurves->set_pressed(m_innerData->m_showLevelCurvesRequired);
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_showLevelCurves, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_showLevelCurves, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
 
-		separator = createControl<HSeparator>(m_innerData->m_terrainInfoVBoxContainer);
+		createControl<HSeparator>(m_innerData->m_terrainInfoVBoxContainer);
 		m_innerData->m_mouseHitInfoLabel = createControl<godot::Label>(m_innerData->m_terrainInfoVBoxContainer);
-		separator = createControl<HSeparator>(m_innerData->m_terrainInfoVBoxContainer);
+		createControl<HSeparator>(m_innerData->m_terrainInfoVBoxContainer);
 		m_innerData->m_hitQuadInfoLabel = createControl<godot::Label>(m_innerData->m_terrainInfoVBoxContainer);
-		separator = createControl<HSeparator>(m_innerData->m_terrainInfoVBoxContainer);
+		createControl<HSeparator>(m_innerData->m_terrainInfoVBoxContainer);
 		m_innerData->m_selQuadInfoLabel = createControl<godot::Label>(m_innerData->m_terrainInfoVBoxContainer);
 		m_innerData->m_selQuadSeaCheckBox = createControl<godot::CheckBox>(m_innerData->m_terrainInfoVBoxContainer, "SelectedQuadSeaCheckBox");
 		m_innerData->m_selQuadSeaCheckBox->set_text("Sea");
 		m_innerData->m_selQuadSeaCheckBox->set_toggle_mode(true);
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_selQuadSeaCheckBox, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_selQuadSeaCheckBox, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
 		m_innerData->m_selQuadSeaCheckBox->set_disabled(true);
 	}
 
-	separator = createControl<HSeparator>(vBoxContainer);
+	createControl<HSeparator>(vBoxContainer);
 
 	m_innerData->m_mainTerrainScrollContainer = createControl<godot::ScrollContainer>(vBoxContainer);	// m_innerData->m_mainTabContainer
 	m_innerData->m_mainTerrainScrollContainer->set_h_size_flags(godot::Control::SizeFlags::SIZE_FILL);
@@ -776,10 +774,10 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 		m_innerData->m_terrGenerationVBoxContainer = createControl<godot::VBoxContainer>(m_innerData->m_mainScrolledVBoxContainer);
 		m_innerData->m_terrGenerationVBoxContainer->hide();
 
-		separator = createControl<HSeparator>(m_innerData->m_terrGenerationVBoxContainer);
+		createControl<HSeparator>(m_innerData->m_terrGenerationVBoxContainer);
 		
 		hBoxContainer = createControl<godot::HBoxContainer>(m_innerData->m_terrGenerationVBoxContainer);
-		label = createControl<godot::Label>(hBoxContainer, "", " ");
+		createControl<godot::Label>(hBoxContainer, "", " ");
 		godot::Vector2 size(140, 140);
 		m_innerData->m_terrTypeButton = createControl<godot::CheckButton>(hBoxContainer, "", "", "pressed", this, "edit_mode_set_terr_type");
 		m_innerData->m_terrTypeButton->set_custom_minimum_size(size);
@@ -820,49 +818,49 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 		m_innerData->m_terrTypeOptionButton->add_item(TheWorld_Utils::TerrainEdit::terrainTypeString(TheWorld_Utils::TerrainEdit::TerrainType::noise_1).c_str(), (int64_t)TheWorld_Utils::TerrainEdit::TerrainType::noise_1);
 		m_innerData->m_terrTypeOptionButton->set_disabled(true);
 
-		separator = createControl<godot::VSeparator>(hBoxContainer);
+		createControl<godot::VSeparator>(hBoxContainer);
 		m_innerData->m_generateTerrButton = createControl<godot::Button>(hBoxContainer, "", "Generate", "pressed", this, "edit_mode_generate");
 		m_innerData->m_generateTerrButton->set_self_modulate(BUTTON_COLOR);
 		m_innerData->m_generateTerrButton->set_disabled(true);
-		separator = createControl<godot::VSeparator>(hBoxContainer);
+		createControl<godot::VSeparator>(hBoxContainer);
 
 		hBoxContainer = createControl<godot::HBoxContainer>(m_innerData->m_terrGenerationVBoxContainer);
-		label = createControl<godot::Label>(hBoxContainer, "", "Seed");
+		createControl<godot::Label>(hBoxContainer, "", "Seed");
 		m_innerData->m_seed = createControl<godot::LineEdit>(hBoxContainer);
 		m_innerData->m_seed->set_editable(false);
-		label = createControl<godot::Label>(hBoxContainer, "", "Frequency");
+		createControl<godot::Label>(hBoxContainer, "", "Frequency");
 		m_innerData->m_frequency = createControl<godot::LineEdit>(hBoxContainer);
 		m_innerData->m_frequency->set_editable(false);
-		label = createControl<godot::Label>(hBoxContainer, "", "Gain");
+		createControl<godot::Label>(hBoxContainer, "", "Gain");
 		m_innerData->m_fractalGain = createControl<godot::LineEdit>(hBoxContainer);
 		m_innerData->m_fractalGain->set_editable(false);
 
 		hBoxContainer = createControl<godot::HBoxContainer>(m_innerData->m_terrGenerationVBoxContainer);
-		label = createControl<godot::Label>(hBoxContainer, "", "Octaves");
+		createControl<godot::Label>(hBoxContainer, "", "Octaves");
 		m_innerData->m_fractalOctaves = createControl<godot::LineEdit>(hBoxContainer);
 		m_innerData->m_fractalOctaves->set_editable(false);
-		label = createControl<godot::Label>(hBoxContainer, "", "Lacunarity");
+		createControl<godot::Label>(hBoxContainer, "", "Lacunarity");
 		m_innerData->m_fractalLacunarity = createControl<godot::LineEdit>(hBoxContainer);
 		m_innerData->m_fractalLacunarity->set_editable(false);
 
 		hBoxContainer = createControl<godot::HBoxContainer>(m_innerData->m_terrGenerationVBoxContainer);
-		label = createControl<godot::Label>(hBoxContainer, "", "Weighted Str.");
+		createControl<godot::Label>(hBoxContainer, "", "Weighted Str.");
 		m_innerData->m_fractalWeightedStrength = createControl<godot::LineEdit>(hBoxContainer);
 		m_innerData->m_fractalWeightedStrength->set_editable(false);
-		label = createControl<godot::Label>(hBoxContainer, "", "Ping Pong Str.");
+		createControl<godot::Label>(hBoxContainer, "", "Ping Pong Str.");
 		m_innerData->m_fractalPingPongStrength = createControl<godot::LineEdit>(hBoxContainer);
 		m_innerData->m_fractalPingPongStrength->set_editable(false);
 
 		hBoxContainer = createControl<godot::HBoxContainer>(m_innerData->m_terrGenerationVBoxContainer);
-		label = createControl<godot::Label>(hBoxContainer, "", "Ampl.");
+		createControl<godot::Label>(hBoxContainer, "", "Ampl.");
 		m_innerData->m_amplitudeLabel = createControl<godot::LineEdit>(hBoxContainer);
 		m_innerData->m_amplitudeLabel->set_editable(false);
-		label = createControl<godot::Label>(hBoxContainer, "", "Jag Int.");
+		createControl<godot::Label>(hBoxContainer, "", "Jag Int.");
 		m_innerData->m_scaleFactorLabel = createControl<godot::LineEdit>(hBoxContainer);
 		m_innerData->m_scaleFactorLabel->set_editable(false);
 
 		hBoxContainer = createControl<godot::HBoxContainer>(m_innerData->m_terrGenerationVBoxContainer);
-		label = createControl<godot::Label>(hBoxContainer, "", "Min Height");
+		createControl<godot::Label>(hBoxContainer, "", "Min Height");
 		m_innerData->m_desideredMinHeightLabel = createControl<godot::LineEdit>(hBoxContainer);
 		m_innerData->m_desideredMinHeightLabel->set_editable(false);
 		m_innerData->m_ignoreDesideredMinHeightLabel = createControl<godot::CheckBox>(hBoxContainer);
@@ -871,11 +869,11 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 		m_innerData->m_ignoreDesideredMinHeightLabel->set_toggle_mode(true);
 
 		hBoxContainer = createControl<godot::HBoxContainer>(m_innerData->m_terrGenerationVBoxContainer);
-		label = createControl<godot::Label>(hBoxContainer, "", "Post Generate Elevation");
+		createControl<godot::Label>(hBoxContainer, "", "Post Generate Elevation");
 		m_innerData->m_postGenerateElevationLabel = createControl<godot::LineEdit>(hBoxContainer);
 		m_innerData->m_postGenerateElevationLabel->set_editable(false);
 
-		separator = createControl<HSeparator>(m_innerData->m_terrGenerationVBoxContainer);
+		createControl<HSeparator>(m_innerData->m_terrGenerationVBoxContainer);
 	}
 
 	// Terrain Blending (content show/hide in scrollable VBox container)
@@ -888,7 +886,7 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 		m_innerData->m_terrBlendingVBoxContainer = createControl<godot::VBoxContainer>(m_innerData->m_mainScrolledVBoxContainer);
 		m_innerData->m_terrBlendingVBoxContainer->hide();
 
-		separator = createControl<HSeparator>(m_innerData->m_terrBlendingVBoxContainer);
+		createControl<HSeparator>(m_innerData->m_terrBlendingVBoxContainer);
 
 		godot::Size2 labelMinimumSize(250, 0);
 
@@ -901,11 +899,11 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 		m_innerData->m_checkBlend = createControl<godot::CheckBox>(hBoxContainer, "CheckBlendCheckBox");
 		m_innerData->m_checkBlend->set_text("Check Blend");
 		m_innerData->m_checkBlend->set_toggle_mode(true);
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_checkBlend, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_checkBlend, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
 		m_innerData->m_fullCheckBlend = createControl<godot::CheckBox>(hBoxContainer, "FullCheckBlendCheckBox");
 		m_innerData->m_fullCheckBlend->set_text("Full Check");
 		m_innerData->m_fullCheckBlend->set_toggle_mode(true);
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_fullCheckBlend, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_fullCheckBlend, "godot::CheckBox", "toggled", this, "toggled_signal_manager");
 		hBoxContainer = createControl<godot::HBoxContainer>(m_innerData->m_terrBlendingVBoxContainer);
 		m_innerData->m_autoBlendCheckBox = createControl<godot::CheckBox>(hBoxContainer);
 		m_innerData->m_autoBlendCheckBox->set_text("Auto Blend (Save/Upload)");
@@ -942,7 +940,7 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 		m_innerData->m_maxRandomBendingExtension = createControl<godot::LineEdit>(hBoxContainer);
 		//m_innerData->m_maxRandomBendingExtension->set_visible(false);		// DISABLED
 
-		separator = createControl<HSeparator>(m_innerData->m_terrBlendingVBoxContainer);
+		createControl<HSeparator>(m_innerData->m_terrBlendingVBoxContainer);
 	}
 
 	// Quadrant Texture Edit (content show/hide in scrollable VBox container)
@@ -956,7 +954,7 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 
 		godot::Vector2 size(70, 70);
 		
-		separator = createControl<HSeparator>(m_innerData->m_quadrantTextureEditVBoxContainer);
+		createControl<HSeparator>(m_innerData->m_quadrantTextureEditVBoxContainer);
 
 		godot::Size2 labelMinimumSize(180, 0);
 		//hBoxContainer = createControl<godot::HBoxContainer>(m_innerData->m_quadrantTextureEditVBoxContainer);
@@ -995,13 +993,13 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 		m_innerData->m_groundLayout = createControl<godot::LineEdit>(hBoxContainer);
 		m_innerData->m_groundLayout->set_editable(false);
 
-		separator = createControl<HSeparator>(m_innerData->m_quadrantTextureEditVBoxContainer);
+		createControl<HSeparator>(m_innerData->m_quadrantTextureEditVBoxContainer);
 
-		label = createControl<godot::Label>(m_innerData->m_quadrantTextureEditVBoxContainer, "", c_lowElevationEditTextureName.c_str());
+		createControl<godot::Label>(m_innerData->m_quadrantTextureEditVBoxContainer, "", c_lowElevationEditTextureName.c_str());
 		m_innerData->m_lowElevationTexPanel = createControl<godot::PanelContainer>(m_innerData->m_quadrantTextureEditVBoxContainer, "LowElevationTexPanel");
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_lowElevationTexPanel, "godot::PanelContainer", "mouse_entered", this, "void_signal_manager", c_lowElevationEditTextureName.c_str());
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_lowElevationTexPanel, "godot::PanelContainer", "mouse_exited", this, "void_signal_manager", c_lowElevationEditTextureName.c_str());
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_lowElevationTexPanel, "godot::PanelContainer", "gui_input", this, "gui_input_event", c_lowElevationEditTextureName.c_str());
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_lowElevationTexPanel, "godot::PanelContainer", "mouse_entered", this, "void_signal_manager", c_lowElevationEditTextureName.c_str());
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_lowElevationTexPanel, "godot::PanelContainer", "mouse_exited", this, "void_signal_manager", c_lowElevationEditTextureName.c_str());
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_lowElevationTexPanel, "godot::PanelContainer", "gui_input", this, "gui_input_event", c_lowElevationEditTextureName.c_str());
 		hBoxContainer = createControl<godot::HBoxContainer>(m_innerData->m_lowElevationTexPanel);
 		m_innerData->m_lowElevationTex = createControl<godot::TextureRect>(hBoxContainer);
 		m_innerData->m_lowElevationTex->set_expand_mode(godot::TextureRect::EXPAND_IGNORE_SIZE);
@@ -1012,11 +1010,11 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 		//button = createControl<godot::Button>(hBoxContainer, "", "Change", "pressed", this, "void_signal_manager");
 		//button->set_self_modulate(BUTTON_COLOR);
 
-		label = createControl<godot::Label>(m_innerData->m_quadrantTextureEditVBoxContainer, "", c_highElevationEditTextureName.c_str());
+		createControl<godot::Label>(m_innerData->m_quadrantTextureEditVBoxContainer, "", c_highElevationEditTextureName.c_str());
 		m_innerData->m_highElevationTexPanel = createControl<godot::PanelContainer>(m_innerData->m_quadrantTextureEditVBoxContainer, "HighElevationTexPanel");
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_highElevationTexPanel, "godot::PanelContainer", "mouse_entered", this, "void_signal_manager", c_highElevationEditTextureName.c_str());
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_highElevationTexPanel, "godot::PanelContainer", "mouse_exited", this, "void_signal_manager", c_highElevationEditTextureName.c_str());
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_highElevationTexPanel, "godot::PanelContainer", "gui_input", this, "gui_input_event", c_highElevationEditTextureName.c_str());
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_highElevationTexPanel, "godot::PanelContainer", "mouse_entered", this, "void_signal_manager", c_highElevationEditTextureName.c_str());
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_highElevationTexPanel, "godot::PanelContainer", "mouse_exited", this, "void_signal_manager", c_highElevationEditTextureName.c_str());
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_highElevationTexPanel, "godot::PanelContainer", "gui_input", this, "gui_input_event", c_highElevationEditTextureName.c_str());
 		hBoxContainer = createControl<godot::HBoxContainer>(m_innerData->m_highElevationTexPanel);
 		m_innerData->m_highElevationTex = createControl<godot::TextureRect>(hBoxContainer);
 		m_innerData->m_highElevationTex->set_expand_mode(godot::TextureRect::EXPAND_IGNORE_SIZE);
@@ -1027,11 +1025,11 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 		//button = createControl<godot::Button>(hBoxContainer, "", "Change", "pressed", this, "void_signal_manager");
 		//button->set_self_modulate(BUTTON_COLOR);
 
-		label = createControl<godot::Label>(m_innerData->m_quadrantTextureEditVBoxContainer, "", c_dirtEditTextureName.c_str());
+		createControl<godot::Label>(m_innerData->m_quadrantTextureEditVBoxContainer, "", c_dirtEditTextureName.c_str());
 		m_innerData->m_dirtTexPanel = createControl<godot::PanelContainer>(m_innerData->m_quadrantTextureEditVBoxContainer, "DirtTexPanel");
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_dirtTexPanel, "godot::PanelContainer", "mouse_entered", this, "void_signal_manager", c_dirtEditTextureName.c_str());
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_dirtTexPanel, "godot::PanelContainer", "mouse_exited", this, "void_signal_manager", c_dirtEditTextureName.c_str());
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_dirtTexPanel, "godot::PanelContainer", "gui_input", this, "gui_input_event", c_dirtEditTextureName.c_str());
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_dirtTexPanel, "godot::PanelContainer", "mouse_entered", this, "void_signal_manager", c_dirtEditTextureName.c_str());
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_dirtTexPanel, "godot::PanelContainer", "mouse_exited", this, "void_signal_manager", c_dirtEditTextureName.c_str());
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_dirtTexPanel, "godot::PanelContainer", "gui_input", this, "gui_input_event", c_dirtEditTextureName.c_str());
 		hBoxContainer = createControl<godot::HBoxContainer>(m_innerData->m_dirtTexPanel);
 		m_innerData->m_dirtTex = createControl<godot::TextureRect>(hBoxContainer);
 		m_innerData->m_dirtTex->set_expand_mode(godot::TextureRect::EXPAND_IGNORE_SIZE);
@@ -1042,11 +1040,11 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 		//button = createControl<godot::Button>(hBoxContainer, "", "Change", "pressed", this, "void_signal_manager");
 		//button->set_self_modulate(BUTTON_COLOR);
 
-		label = createControl<godot::Label>(m_innerData->m_quadrantTextureEditVBoxContainer, "", c_rocksEditTextureName.c_str());
+		createControl<godot::Label>(m_innerData->m_quadrantTextureEditVBoxContainer, "", c_rocksEditTextureName.c_str());
 		m_innerData->m_rocksTexPanel = createControl<godot::PanelContainer>(m_innerData->m_quadrantTextureEditVBoxContainer, "RocksTexPanel");
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_rocksTexPanel, "godot::PanelContainer", "mouse_entered", this, "void_signal_manager", c_rocksEditTextureName.c_str());
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_rocksTexPanel, "godot::PanelContainer", "mouse_exited", this, "void_signal_manager", c_rocksEditTextureName.c_str());
-		e = GDN_TheWorld_Globals::connectSignal(m_innerData->m_rocksTexPanel, "godot::PanelContainer", "gui_input", this, "gui_input_event", c_rocksEditTextureName.c_str());
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_rocksTexPanel, "godot::PanelContainer", "mouse_entered", this, "void_signal_manager", c_rocksEditTextureName.c_str());
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_rocksTexPanel, "godot::PanelContainer", "mouse_exited", this, "void_signal_manager", c_rocksEditTextureName.c_str());
+		GDN_TheWorld_Globals::connectSignal(m_innerData->m_rocksTexPanel, "godot::PanelContainer", "gui_input", this, "gui_input_event", c_rocksEditTextureName.c_str());
 		hBoxContainer = createControl<godot::HBoxContainer>(m_innerData->m_rocksTexPanel);
 		m_innerData->m_rocksTex = createControl<godot::TextureRect>(hBoxContainer);
 		m_innerData->m_rocksTex->set_expand_mode(godot::TextureRect::EXPAND_IGNORE_SIZE);
@@ -1057,7 +1055,7 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 		//button = createControl<godot::Button>(hBoxContainer, "", "Change", "pressed", this, "void_signal_manager");
 		//button->set_self_modulate(BUTTON_COLOR);
 
-		separator = createControl<HSeparator>(m_innerData->m_quadrantTextureEditVBoxContainer);
+		createControl<HSeparator>(m_innerData->m_quadrantTextureEditVBoxContainer);
 	}
 	
 	m_innerData->m_dummyLabel = createControl<Label>(m_innerData->m_mainScrolledVBoxContainer, "", " ");
@@ -2262,7 +2260,6 @@ void GDN_TheWorld_Edit::_input(const Ref<InputEvent>& event)
 	if (!m_initialized)
 		return;
 	
-	const godot::InputEventMouseMotion* eventMouseMotion = godot::Object::cast_to<godot::InputEventMouseMotion>(event.ptr());
 	const godot::InputEventMouseButton* eventMouseButton = godot::Object::cast_to<godot::InputEventMouseButton>(event.ptr());
 
 	if (m_innerData->m_mouseInsideEditPanel)
@@ -2278,7 +2275,6 @@ void GDN_TheWorld_Edit::_input(const Ref<InputEvent>& event)
 				{
 					int vStep = 30;
 					int vScroll = m_innerData->m_mainTerrainScrollContainer->get_v_scroll();
-					double vStep1 = m_innerData->m_mainTerrainScrollContainer->get_vertical_custom_step();
 					if (eventMouseButton->get_button_index() == godot::MouseButton::MOUSE_BUTTON_WHEEL_DOWN)
 						m_innerData->m_mainTerrainScrollContainer->set_v_scroll(vScroll + vStep);
 					else
@@ -2378,7 +2374,6 @@ godot::Size2 GDN_TheWorld_Edit::getTerrainScrolledPanelSize(void)
 		return godot::Size2(0.0f, 0.0f);
 
 	godot::Size2 viewportSize = m_viewer->getViewportSize();
-	godot::Rect2 scrollableContentRect = m_innerData->m_mainScrolledVBoxContainer->get_global_rect();
 	//godot::Size2 scrollableContentSize = m_innerData->m_mainScrolledVBoxContainer->get_rect().size;
 
 	godot::Rect2 fixedContentRect = m_innerData->m_mainFixedVBoxContainer->get_global_rect();
@@ -3017,8 +3012,6 @@ void GDN_TheWorld_Edit::changeTextureAction()
 
 godot::Window* GDN_TheWorld_Edit::initSelTexturePanel(void)
 {
-	godot::Error e;
-
 	m_innerData->m_selTexturePanel->m_textureItems.clear();
 	
 	godot::Window* wnd = memnew(godot::Window);
@@ -3029,16 +3022,16 @@ godot::Window* GDN_TheWorld_Edit::initSelTexturePanel(void)
 	wnd->set_position(get_viewport_rect().size * godot::Size2(0.5f, 0.3f));
 	wnd->set_flag(godot::Window::Flags::FLAG_BORDERLESS, true);
 	wnd->set_min_size(windowSize);
-	e = GDN_TheWorld_Globals::connectSignal(wnd, "godot::Window", "window_input", this, "gui_input_event", "SelTexturePanel_Window");
+	GDN_TheWorld_Globals::connectSignal(wnd, "godot::Window", "window_input", this, "gui_input_event", "SelTexturePanel_Window");
 	
 	godot::PanelContainer* panelContainer = createControl<godot::PanelContainer>(wnd, "SelTexturesPanel");
 	godot::VBoxContainer* vBoxContainer = createControl<godot::VBoxContainer>(panelContainer);
-	godot::Label* label = createControl<godot::Label>(vBoxContainer, "", m_innerData->m_selTexturePanel->m_selectedTexSlotName.c_str());
+	createControl<godot::Label>(vBoxContainer, "", m_innerData->m_selTexturePanel->m_selectedTexSlotName.c_str());
 	godot::HBoxContainer* hBoxContainer = createControl<godot::HBoxContainer>(vBoxContainer);
 	godot::Button* button = createControl<godot::Button>(hBoxContainer, "", "Set");
-	e = GDN_TheWorld_Globals::connectSignal(button, "godot::Button", "pressed", this, "void_signal_manager", "SelTexturePanel_SetButton");
+	GDN_TheWorld_Globals::connectSignal(button, "godot::Button", "pressed", this, "void_signal_manager", "SelTexturePanel_SetButton");
 	button = createControl<godot::Button>(hBoxContainer, "", "Cancel");
-	e = GDN_TheWorld_Globals::connectSignal(button, "godot::Button", "pressed", this, "void_signal_manager", "SelTexturePanel_CancelButton");
+	GDN_TheWorld_Globals::connectSignal(button, "godot::Button", "pressed", this, "void_signal_manager", "SelTexturePanel_CancelButton");
 	godot::ScrollContainer* scrollContainer = createControl<godot::ScrollContainer>(vBoxContainer);
 	godot::MarginContainer* marginContainer = createControl<godot::MarginContainer>(scrollContainer);
 	scrollContainer->set_custom_minimum_size(windowSize - godot::Size2(0, 40));
@@ -3072,9 +3065,9 @@ godot::Window* GDN_TheWorld_Edit::initSelTexturePanel(void)
 				texItemPanel->m_selected = true;
 			}
 			//std::string s(groundTexture.second->textureName());
-			e = GDN_TheWorld_Globals::connectSignal(texItemPanel->m_panel, "godot::PanelContainer", "gui_input", this, "gui_input_event", "SelTexturePanel_ItemPanelGuiInput", texture.first.c_str(), idx);
-			e = GDN_TheWorld_Globals::connectSignal(texItemPanel->m_panel, "godot::PanelContainer", "mouse_entered", this, "void_signal_manager", "SelTexturePanel_ItemPanelGuiInput", texture.first.c_str(), idx);
-			e = GDN_TheWorld_Globals::connectSignal(texItemPanel->m_panel, "godot::PanelContainer", "mouse_exited", this, "void_signal_manager", "SelTexturePanel_ItemPanelGuiInput", texture.first.c_str(), idx);
+			GDN_TheWorld_Globals::connectSignal(texItemPanel->m_panel, "godot::PanelContainer", "gui_input", this, "gui_input_event", "SelTexturePanel_ItemPanelGuiInput", texture.first.c_str(), idx);
+			GDN_TheWorld_Globals::connectSignal(texItemPanel->m_panel, "godot::PanelContainer", "mouse_entered", this, "void_signal_manager", "SelTexturePanel_ItemPanelGuiInput", texture.first.c_str(), idx);
+			GDN_TheWorld_Globals::connectSignal(texItemPanel->m_panel, "godot::PanelContainer", "mouse_exited", this, "void_signal_manager", "SelTexturePanel_ItemPanelGuiInput", texture.first.c_str(), idx);
 			godot::HBoxContainer* hBoxContainer = createControl<godot::HBoxContainer>(texItemPanel->m_panel);
 			//int i = hBoxContainer->get_theme_constant("separation");
 			godot::TextureRect* tex = createControl<godot::TextureRect>(hBoxContainer);
@@ -3083,13 +3076,13 @@ godot::Window* GDN_TheWorld_Edit::initSelTexturePanel(void)
 			tex->set_stretch_mode(godot::TextureRect::STRETCH_SCALE);
 			std::string textureLayout;
 			tex->set_texture(groundTextures.getTexturePreview(selectedLayout, texture.first, textureLayout));
-			godot::Label* label = createControl<godot::Label>(hBoxContainer, "", texture.first.c_str());
+			createControl<godot::Label>(hBoxContainer, "", texture.first.c_str());
 
 			idx++;
 		}
 	}
 
-	label = createControl<godot::Label>(vBoxContainer, "", " ");
+	createControl<godot::Label>(vBoxContainer, "", " ");
 
 	return wnd;
 }
@@ -3371,7 +3364,6 @@ void GDN_TheWorld_Edit::guiInputEvent(const godot::Ref<godot::InputEvent>& event
 
 	if (TheWorld_Utils::to_lower(_signal) == "gui_input")
 	{
-		const godot::InputEventMouseMotion* eventMouseMotion = godot::Object::cast_to<godot::InputEventMouseMotion>(event.ptr());
 		const godot::InputEventMouseButton* eventMouseButton = godot::Object::cast_to<godot::InputEventMouseButton>(event.ptr());
 		
 		if ( (_objectName == "LowElevationTexPanel" || _objectName == "HighElevationTexPanel" || _objectName == "DirtTexPanel" || _objectName == "RocksTexPanel")
@@ -3439,7 +3431,6 @@ void GDN_TheWorld_Edit::guiInputEvent(const godot::Ref<godot::InputEvent>& event
 
 				std::string selectedTextureName = godot::String(custom2).utf8().get_data();
 				ShaderTerrainData::GroundTextures& groundTextures = ShaderTerrainData::getGroundTextures();
-				int32_t idx = int32_t(custom3);		// DEBUG ONLY
 				if (groundTextures.containTexture(selectedLayout, selectedTextureName))
 				{
 					for (auto& texturePanel : m_innerData->m_selTexturePanel->m_textureItems)
@@ -3465,7 +3456,6 @@ void GDN_TheWorld_Edit::guiInputEvent(const godot::Ref<godot::InputEvent>& event
 
 				std::string selectedTextureName = godot::String(custom2).utf8().get_data();
 				ShaderTerrainData::GroundTextures& groundTextures = ShaderTerrainData::getGroundTextures();
-				int32_t idx = int32_t(custom3);			// DEBUG ONLY
 				if (groundTextures.containTexture(selectedLayout, selectedTextureName))
 				{
 					if (m_innerData->m_selTexturePanel->m_textureItems.contains(selectedTextureName) && !m_innerData->m_selTexturePanel->m_textureItems[selectedTextureName]->m_selected)
@@ -4283,13 +4273,8 @@ void GDN_TheWorld_Edit::editModeGenerate(void)
 	terrainEdit->extraValues.ignoreDesideredMinHeight = ignoreDesideredMinHeight();
 	terrainEdit->extraValues.postGenerateElevation = postGenerateElevation();
 
-	int level = quadrantSelPos.getLevel();
 	size_t numVerticesPerSize = quadrantSelPos.getNumVerticesPerSize();
 	size_t numVertices = numVerticesPerSize * numVerticesPerSize;
-	float gridStepInWU = quadrantSelPos.getGridStepInWU();
-	float sizeInWU = quadrantSelPos.getSizeInWU();
-	float lowerXGridVertex = quadrantSelPos.getLowerXGridVertex();
-	float lowerZGridVertex = quadrantSelPos.getLowerZGridVertex();
 	
 	// *
 	// 1. Lock internal data to prevent shader using them while they are incomplete 
@@ -4341,7 +4326,6 @@ void GDN_TheWorld_Edit::editModeGenerate(void)
 	size_t heights32BufferSize = numVertices * sizeof(float);
 	heights32Buffer.reserve(heights32BufferSize);
 	heights32Buffer.adjustSize(heights32BufferSize);
-	float* movingHeights32Buffer = (float*)heights32Buffer.ptr();
 
 	{
 		TheWorld_Utils::GuardProfiler profiler(std::string("EditGenerate 1.2 ") + __FUNCTION__, "Move Heights to float16/float32 buffer");
@@ -5247,7 +5231,7 @@ void GDN_TheWorld_Edit::worldQuadrantSelected(const TheWorld_Utils::QuadrantPos&
 	QuadTree* quadTreeSel = m_viewer->getQuadTree(pos, false);
 	if (quadTreeSel != nullptr)
 	{
-		bool lockAcquired = quadTreeSel->getQuadrant()->lockInternalData(false, true);
+		quadTreeSel->getQuadrant()->lockInternalData(false, true);
 			
 		if (not quadTreeSel->getQuadrant()->getLevelCurvesManager().isValidLevelCurve(THEWORLD_SEA_LEVEL))
 		{
@@ -5328,7 +5312,7 @@ void GDN_TheWorld_Edit::blendExecution(std::shared_ptr<Quadrant::InternalQuadran
 
 			//lastPhase = false;	// DEBUG
 			bool renewMeshIdOnUpdate = false;	// MeshId Will be renewed in manageUpdatedHeightsAfterQuadrantBlend function
-			bool updated = lockHolder->quadrant()->getInternalMeshCacheBuffer().blendQuadrant(lockHolder->quadrant()->getPos(), lastPhase, renewMeshIdOnUpdate,
+			lockHolder->quadrant()->getInternalMeshCacheBuffer().blendQuadrant(lockHolder->quadrant()->getPos(), lastPhase, renewMeshIdOnUpdate,
 				quadrantData,
 				northQuadrantData,
 				southQuadrantData,
@@ -5351,7 +5335,7 @@ void GDN_TheWorld_Edit::blendExecution(std::shared_ptr<Quadrant::InternalQuadran
 		quadrantBlendPostOperations(southeastQuadrantData, southeastPosLockHolder->quadrant(), southeastTerrainEditValuesBuffer);
 
 		bool renewMeshIdOnUpdate = true;
-		bool updated = lockHolder->quadrant()->getInternalMeshCacheBuffer().calcMinMaxHeights(lockHolder->quadrant()->getPos(), renewMeshIdOnUpdate, quadrantData);
+		lockHolder->quadrant()->getInternalMeshCacheBuffer().calcMinMaxHeights(lockHolder->quadrant()->getPos(), renewMeshIdOnUpdate, quadrantData);
 	}
 
 	if (saveAndUpload)
@@ -5479,7 +5463,7 @@ void GDN_TheWorld_Edit::blendQuadrant(TheWorld_Utils::QuadrantPos pos, std::map<
 
 		//lastPhase = false;	// DEBUG
 		bool renewMeshIdOnUpdate = false;	// MeshId Will be renewed in manageUpdatedHeightsAfterQuadrantBlend function
-		bool updated = lockHolder->quadrant()->getInternalMeshCacheBuffer().blendQuadrant(lockHolder->quadrant()->getPos(), lastPhase, renewMeshIdOnUpdate,
+		lockHolder->quadrant()->getInternalMeshCacheBuffer().blendQuadrant(lockHolder->quadrant()->getPos(), lastPhase, renewMeshIdOnUpdate,
 			quadrantData,
 			northQuadrantData,
 			southQuadrantData,

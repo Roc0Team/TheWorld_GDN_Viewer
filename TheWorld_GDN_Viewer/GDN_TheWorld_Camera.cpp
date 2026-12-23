@@ -588,8 +588,6 @@ void GDN_TheWorld_Camera::_ready()
 	//	}
 	//}
 
-	bool cameraUnderWater = false;
-	float f = cameraUnderWater ? 1.0f : 0.0f;
 	//godot::RenderingServer::get_singleton()->global_shader_parameter_set(GLOBAL_SHADER_PARAM_CAM_UNDER_WATER, f);
 }
 
@@ -659,7 +657,6 @@ godot::Transform3D GDN_TheWorld_Camera::getWorldTransform(void)
 	if (camera == nullptr)
 		return map;
 
-	godot::Vector3 v = camera->get_global_position();				// DEBUG
 	godot::Transform3D cameraT = camera->get_global_transform();
 	map = viewer->globalToWorld(cameraT);
 	//godot::Transform3D viewerT = viewer->getInternalGlobalTransform().affine_inverse();
@@ -937,7 +934,7 @@ void GDN_TheWorld_Camera::_physics_process(double _delta)
 	}
 
 	{
-		bool b = updateCamera(_delta);
+		updateCamera(_delta);
 		calcYawPitchRoll();
 	}
 	
@@ -1080,7 +1077,6 @@ void GDN_TheWorld_Camera::deactivateCamera(void)
 
 bool GDN_TheWorld_Camera::isActiveCamera(void) const
 {
-	bool b = is_current();
 	return m_isActive;
 	//return is_in_group(GD_ACTIVE_CAMERA_GROUP);
 }
@@ -1883,7 +1879,7 @@ godot::Vector3 GDN_TheWorld_Camera::manageCollisionsPreMovement(godot::Vector3 c
 		return cameraMovementLocalCoord;
 
 	godot::Vector3 newCameraMovement = cameraMovementLocalCoord;
-	bool collisionDetected = checkCollisionWithTerrain(newCameraMovement, canSlide);
+	checkCollisionWithTerrain(newCameraMovement, canSlide);
 	return newCameraMovement;
 }
 

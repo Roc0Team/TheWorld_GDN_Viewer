@@ -43,7 +43,7 @@ namespace godot
 
 	public:
 		GDN_TheWorld_Quadrant();
-		~GDN_TheWorld_Quadrant();
+		~GDN_TheWorld_Quadrant() override;
 		
 		void init(QuadTree* quadTree, GDN_TheWorld_Viewer* viewer);
 		void deinit();
@@ -57,10 +57,10 @@ namespace godot
 		//
 		// Godot Standard Functions
 		//
-		virtual void _ready() override;
-		virtual void _process(double _delta) override;
-		virtual void _physics_process(double _delta) override;
-		virtual void _input(const Ref<InputEvent>& event) override;
+		void _ready() override;
+		void _process(double _delta) override;
+		void _physics_process(double _delta) override;
+		void _input(const Ref<InputEvent>& event) override;
 
 	private:
 		//void createDebugColliderMeshInstance(void);

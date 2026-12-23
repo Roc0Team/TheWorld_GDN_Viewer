@@ -773,7 +773,7 @@ void Chunk::checkMouseHit()
 	}
 }
 
-bool Chunk::checkHit(godot::Vector3 hit)
+bool Chunk::checkHit(godot::Vector3 hit) const
 {
 	godot::Point2 origOfChunk(getLowerXInWUsGlobal(), getLowerZInWUsGlobal());
 	godot::Point2 size(getChunkSizeInWUs(), getChunkSizeInWUs());

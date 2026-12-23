@@ -19,7 +19,7 @@ namespace godot
 
 	public:
 		GDN_TheWorld_MainNode();
-		~GDN_TheWorld_MainNode();
+		~GDN_TheWorld_MainNode() override;
 		bool init(Node3D* pWorldMainNode, bool isInEditor);
 		void preDeinit();
 		bool canDeinit();
@@ -32,7 +32,7 @@ namespace godot
 		//
 		// Godot Standard Functions
 		//
-		virtual void _ready() override;
+		void _ready() override;
 		//virtual void _process(double _delta) override;
 		//virtual void _input(const Ref<InputEvent>& event) override;
 

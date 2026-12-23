@@ -37,16 +37,16 @@ namespace godot {
 
 	public:
 		GDN_TheWorld_MapCamera();
-		~GDN_TheWorld_MapCamera();
+		~GDN_TheWorld_MapCamera() override;
 
 		//
 		// Godot Standard Functions
 		//
-		virtual void _ready() override;
-		virtual void _process(double _delta) override;
-		virtual void _input(const Ref<InputEvent>& event) override;
-		virtual void _unhandled_input(const Ref<InputEvent>& event) override;
-		virtual void _physics_process(double _delta) override;
+		void _ready() override;
+		void _process(double _delta) override;
+		void _input(const Ref<InputEvent>& event) override;
+		void _unhandled_input(const Ref<InputEvent>& event) override;
+		void _physics_process(double _delta) override;
 
 	public:
 		godot::Vector2 getSavedGlobalPosition();
@@ -124,12 +124,12 @@ namespace godot {
 
 	public:
 		GDN_TheWorld_Camera();
-		~GDN_TheWorld_Camera();
+		~GDN_TheWorld_Camera() override;
 
-		virtual void _ready() override;
-		virtual void _process(double _delta) override;
-		virtual void _physics_process(double _delta) override;
-		virtual void _input(const godot::Ref<godot::InputEvent>& event) override;
+		void _ready() override;
+		void _process(double _delta) override;
+		void _physics_process(double _delta) override;
+		void _input(const godot::Ref<godot::InputEvent>& event) override;
 
 		godot::Camera3D* getSceneRealCamera();
 
@@ -283,7 +283,7 @@ namespace godot {
 			m_adjustPositionOverSea = overSea;
 			m_adjustPositionOnTerrainMoveOnlyIfBelow = moveCameraOnlyIfBelow;
 		}
-		bool adjustPositionOnTerrainRequired()
+		[[nodiscard]] bool adjustPositionOnTerrainRequired() const
 		{
 			return m_adjustPositionOnTerrainRequired;
 		}

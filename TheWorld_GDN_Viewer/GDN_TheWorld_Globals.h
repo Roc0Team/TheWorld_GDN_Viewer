@@ -130,7 +130,7 @@ namespace godot
 		void MapManagerUndeployWorld(bool isInEditor);
 		void MapManagerUploadTextureRects(bool isInEditor, bool inGameEditMode, size_t numVerticesPerSize, float gridStepInWU, std::string& mapTextureRects);
 		void MapManagerCheckTextureRects(bool isInEditor, bool inGameEditMode, size_t numVerticesPerSize, float gridStepInWU, std::string& mapTextureRects);
-		virtual bool quitting();
+		bool quitting() override;
 
 	private:
 		//GDN_TheWorld_Globals* Globals(bool useCache);
@@ -228,7 +228,7 @@ namespace godot
 		}
 
 		GDN_TheWorld_Globals();
-		~GDN_TheWorld_Globals();
+		~GDN_TheWorld_Globals() override;
 		void init(bool isInEditor);
 		void preDeinit();
 		bool canDeinit();
@@ -237,7 +237,7 @@ namespace godot
 		{
 			return m_initialized;
 		}
-		void printParameterInfo();
+		void printParameterInfo() const;
 		void connectToServer();
 		bool connectedToServer();
 		void prepareDisconnectFromServer();
@@ -254,7 +254,7 @@ namespace godot
 		std::string getGroundJsonFilePath();
 
 
-		virtual void replyFromServer(TheWorld_ClientServer::ClientServerExecution& reply) override;
+		void replyFromServer(TheWorld_ClientServer::ClientServerExecution& reply) override;
 		
 		[[nodiscard]] enum TheWorldStatus status() const
 		{
@@ -364,9 +364,9 @@ namespace godot
 		//
 		// Godot Standard Functions
 		//
-		virtual void _ready() override;
-		virtual void _process(double _delta) override;
-		virtual void _input(const Ref<InputEvent>& event) override;
+		void _ready() override;
+		void _process(double _delta) override;
+		void _input(const Ref<InputEvent>& event) override;
 
 		void debugPrint(String message, bool godotPrint = true)
 		{

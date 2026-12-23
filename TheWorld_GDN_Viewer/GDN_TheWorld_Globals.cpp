@@ -778,7 +778,7 @@ namespace godot
 		return true;
 	}
 
-	void GDN_TheWorld_Globals::printParameterInfo()
+	void GDN_TheWorld_Globals::printParameterInfo() const
 	{
 		PLOG_INFO << "Performance Parameter - Profiler: " << (m_profilerActivated == -1 ? "default" : (m_profilerActivated == 0 ? "deactivated" : "activated")) << "(" << m_profilerActivated << ") - Active: " << (TheWorld_Utils::Profiler::isActive() ? "true" : "false");
 		PLOG_INFO << "Performance Parameter - Stream World: " << (m_streamWorld ? "true" : "false");

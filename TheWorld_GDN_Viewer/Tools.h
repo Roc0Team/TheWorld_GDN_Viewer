@@ -47,12 +47,12 @@ namespace godot
 
 	public:
 		GDN_TheWorld_Gizmo3d();
-		~GDN_TheWorld_Gizmo3d();
+		~GDN_TheWorld_Gizmo3d() override;
 
 		static void _bind_methods();
 
-		virtual void _ready() override;
-		virtual void _process(double _delta) override;
+		void _ready() override;
+		void _process(double _delta) override;
 
 		void set_viewer(GDN_TheWorld_Viewer* viewer)
 		{
@@ -142,12 +142,12 @@ namespace godot
 
 	public:
 		GDN_TheWorld_Drawer();
-		~GDN_TheWorld_Drawer();
+		~GDN_TheWorld_Drawer() override;
 
 		static void _bind_methods();
 
-		virtual void _ready() override;
-		virtual void _process(double _delta) override;
+		void _ready() override;
+		void _process(double _delta) override;
 
 		int32_t addLine(godot::Vector3 start, godot::Vector3 end, std::string labelText = "@", bool label3d = true, bool label2d = false, enum Drawing::LabelPos labelPos = Drawing::LabelPos::not_set, float label3dOffset = -1, godot::Vector2i label2dOffset = godot::Vector2i(0, 0), godot::Color c = godot::Color(0.0f, 0.0f, 0.0f, 0.0f));
 		void updateLine(int32_t idx, godot::Vector3 start, godot::Vector3 end, std::string labelText = "@", enum Drawing::LabelPos labelPos = Drawing::LabelPos::not_set, float label3dOffset = -1, godot::Vector2i label2dOffset = godot::Vector2i(0, 0), godot::Color c = godot::Color(0.0f, 0.0f, 0.0f, 0.0f));
@@ -194,7 +194,7 @@ namespace godot
 
 	public:
 		SegmentLine3D();
-		~SegmentLine3D();
+		~SegmentLine3D() override;
 
 		void _ready() override;
 
@@ -222,7 +222,7 @@ namespace godot
 
 	public:
 		DynamicTrail3D();
-		~DynamicTrail3D();
+		~DynamicTrail3D() override;
 
 		void _ready() override;
 		void _process(double delta) override;
@@ -274,7 +274,7 @@ namespace godot
 
 	public:
 		DynamicTube3D();
-		~DynamicTube3D();
+		~DynamicTube3D() override;
 
 		void _ready() override;
 		void _process(double delta) override;

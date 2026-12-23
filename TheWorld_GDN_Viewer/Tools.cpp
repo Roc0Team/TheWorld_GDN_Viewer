@@ -7,7 +7,6 @@
 #pragma warning(push, 0)
 #include <godot_cpp/core/math.hpp>
 #include <godot_cpp/classes/label3d.hpp>
-#include <godot_cpp/classes/sphere_mesh.hpp>
 #include <godot_cpp/classes/resource_loader.hpp>
 #include <godot_cpp/classes/sub_viewport.hpp>
 #include <godot_cpp/classes/world3d.hpp>

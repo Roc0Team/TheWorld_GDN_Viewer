@@ -12,7 +12,6 @@
 #include <godot_cpp/classes/world3d.hpp>
 #include <godot_cpp/classes/base_material3d.hpp>
 #include <godot_cpp/classes/standard_material3d.hpp>
-#include <godot_cpp/classes/box_mesh.hpp>
 #pragma warning (pop)
 
 using namespace godot;

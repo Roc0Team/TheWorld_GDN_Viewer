@@ -2,7 +2,6 @@
 #include "Collider.h"
 #include "QuadTree.h"
 #include "GDN_TheWorld_Viewer.h"
-#include "half.h"
 
 #pragma warning (push, 0)
 #include <godot_cpp/classes/physics_server3d.hpp>
@@ -273,7 +272,7 @@ namespace godot
 		{
 			static TheWorld_Utils::MemoryBuffer zeroHeights;
 			m_quadTree->Viewer()->getMainProcessingMutex().lock();
-			if (zeroHeights.size() == 0)
+			if (zeroHeights.empty())
 			{
 				size_t maxNumVerticesPerSize = quadrant->getPos().getNumVerticesPerSize();
 				size_t bufferNeeded = maxNumVerticesPerSize * maxNumVerticesPerSize * elementSize;

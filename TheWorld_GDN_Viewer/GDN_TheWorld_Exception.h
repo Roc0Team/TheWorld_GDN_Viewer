@@ -12,14 +12,14 @@ namespace godot
 	class GDN_TheWorld_Exception : public exception
 	{
 	public:
-		THEWORLD_API GDN_TheWorld_Exception(const char* function, const char* message = NULL, const char* message2 = NULL, int rc = 0)
+		THEWORLD_API GDN_TheWorld_Exception(const char* function, const char* message = nullptr, const char* message2 = nullptr, int rc = 0)
 		{
 			m_exceptionName = "MapManagerException";
-			if (message == NULL || strlen(message) == 0)
+			if (message == nullptr || strlen(message) == 0)
 				m_message = "MapManager Generic Exception - C++ Exception";
 			else
 			{
-				if (message2 == NULL || strlen(message2) == 0)
+				if (message2 == nullptr || strlen(message2) == 0)
 				{
 					m_message = message;
 				}

@@ -1354,7 +1354,7 @@ namespace godot
 			}
 			bool isDefaultLayout()
 			{
-				if (m_layout.length() == 0 or m_layout == Quadrant::c_defaultTextureLayout)
+				if (m_layout.empty() or m_layout == Quadrant::c_defaultTextureLayout)
 					return true;
 				else
 					return false;
@@ -1678,7 +1678,7 @@ namespace godot
 			}
 			std::string layout()
 			{
-				if (m_layout.length() > 0)
+				if (!m_layout.empty())
 					return m_layout;
 				else
 					return Quadrant::c_defaultTextureLayout;

@@ -5,8 +5,6 @@
 //	#include <File.hpp>
 //#endif
 #include "Viewer_Utils.h"
-#include "Profiler.h"
-#include <filesystem>
 #include <string>
 
 namespace fs = std::filesystem;

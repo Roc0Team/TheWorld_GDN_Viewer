@@ -4,7 +4,6 @@
 
 #include "register_types.h"
 
-#include "GDN_Template.h"
 #include "GDN_TheWorld_MainNode.h"
 #include "GDN_TheWorld_Globals.h"
 #include "GDN_TheWorld_Viewer.h"

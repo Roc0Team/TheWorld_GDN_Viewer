@@ -4,10 +4,7 @@
 #include "GDN_TheWorld_Edit.h"
 #include "GDN_TheWorld_Camera.h"
 #include "MeshCache.h"
-#include "WorldModifier.h"
 #include "Utils.h"
-#include "FastNoiseLite.h"
-#include "half.h"
 #include "UnicodeDefine.h"
 
 #pragma warning (push, 0)
@@ -15,23 +12,17 @@
 #include <godot_cpp/classes/h_box_container.hpp>
 #include <godot_cpp/classes/scroll_container.hpp>
 #include <godot_cpp/classes/margin_container.hpp>
-#include <godot_cpp/classes/panel.hpp>
 #include <godot_cpp/classes/button.hpp>
 #include <godot_cpp/classes/h_separator.hpp>
 #include <godot_cpp/classes/texture_rect.hpp>
 #include <godot_cpp/classes/v_separator.hpp>
 #include <godot_cpp/classes/engine.hpp>
-#include <godot_cpp/classes/input_event_mouse_motion.hpp>
 #include <godot_cpp/classes/input_event_mouse_button.hpp>
 #include <godot_cpp/classes/input_event_key.hpp>
 #include <godot_cpp/classes/style_box_flat.hpp>
-#include <godot_cpp/classes/style_box_empty.hpp>
-#include <godot_cpp/classes/world3d.hpp>
 #include <godot_cpp/classes/resource_loader.hpp>
-#include <godot_cpp/classes/viewport_texture.hpp>
 #include <godot_cpp/classes/rendering_server.hpp>
 #include <godot_cpp/classes/sprite2d.hpp>
-#include <godot_cpp/classes/plane_mesh.hpp>
 #include <godot_cpp/classes/input.hpp>
 #include <godot_cpp/classes/theme.hpp>
 #pragma warning (pop)
@@ -124,7 +115,7 @@ void GDN_TheWorld_Edit::replyFromServer(TheWorld_ClientServer::ClientServerExecu
 		{
 			ClientServerVariant v = reply.getInputParam(0);
 			const auto _lowerXGridVertex(std::get_if<float>(&v));
-			if (_lowerXGridVertex == NULL)
+			if (_lowerXGridVertex == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::uploadCacheBuffer did not have a float as first input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -133,7 +124,7 @@ void GDN_TheWorld_Edit::replyFromServer(TheWorld_ClientServer::ClientServerExecu
 
 			v = reply.getInputParam(1);
 			const auto _lowerZGridVertex(std::get_if<float>(&v));
-			if (_lowerZGridVertex == NULL)
+			if (_lowerZGridVertex == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::uploadCacheBuffer did not have a float as second input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -142,7 +133,7 @@ void GDN_TheWorld_Edit::replyFromServer(TheWorld_ClientServer::ClientServerExecu
 
 			v = reply.getInputParam(2);
 			const auto _numVerticesPerSize(std::get_if<int>(&v));
-			if (_numVerticesPerSize == NULL)
+			if (_numVerticesPerSize == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::uploadCacheBuffer did not have an int as third input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -151,7 +142,7 @@ void GDN_TheWorld_Edit::replyFromServer(TheWorld_ClientServer::ClientServerExecu
 
 			v = reply.getInputParam(3);
 			const auto _gridStepInWU(std::get_if<float>(&v));
-			if (_gridStepInWU == NULL)
+			if (_gridStepInWU == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::uploadCacheBuffer did not have a float as forth input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -160,7 +151,7 @@ void GDN_TheWorld_Edit::replyFromServer(TheWorld_ClientServer::ClientServerExecu
 
 			v = reply.getInputParam(4);
 			const auto _level(std::get_if<int>(&v));
-			if (_level == NULL)
+			if (_level == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::uploadCacheBuffer did not have an int as fifth input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -169,7 +160,7 @@ void GDN_TheWorld_Edit::replyFromServer(TheWorld_ClientServer::ClientServerExecu
 
 			v = reply.getReplyParam(0);
 			const auto _refreshRequired(std::get_if<bool>(&v));
-			if (_refreshRequired == NULL)
+			if (_refreshRequired == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::uploadCacheBuffer did not have an int as fifth reply param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -460,7 +451,7 @@ void GDN_TheWorld_Edit::init(GDN_TheWorld_Viewer* viewer)
 		{
 			TheWorld_Utils::TerrainEdit::TerrainType terrainType = static_cast<TheWorld_Utils::TerrainEdit::TerrainType>(terrainTypeInt);
 			std::string iconName = TheWorld_Utils::TerrainEdit::getIconNameForTerrainType(terrainType);
-			if (iconName.size() > 0)
+			if (!iconName.empty())
 			{
 				std::string path = "res://addons/twviewer/assets/terrain_icons/" + iconName;
 				m_innerData->m_terrainTypeIcons[terrainType] = resLoader->load(path.c_str());
@@ -1078,7 +1069,7 @@ T* GDN_TheWorld_Edit::createControl(godot::Node* parent, std::string name, godot
 	godot::Error e = control->connect("mouse_entered", Callable(this, "mouse_entered_edit_panel"));
 	e = control->connect("mouse_exited", Callable(this, "mouse_exited_edit_panel"));
 
-	if (name.length() > 0)
+	if (!name.empty())
 		control->set_name(name.c_str());
 
 	//Color c = control->get_self_modulate();
@@ -1106,7 +1097,7 @@ T* GDN_TheWorld_Edit::createControl(godot::Node* parent, std::string name, godot
 	{
 		if (text.length() > 0)
 			control->set_text(text);
-		if (signal.length() > 0 && callableObject != nullptr && callableMethod.length() > 0 && callableMethod != "void_signal_manager")
+		if (!signal.empty() && callableObject != nullptr && !callableMethod.empty() && callableMethod != "void_signal_manager")
 			e = control->connect(signal.c_str(), Callable(callableObject, callableMethod.c_str()));
 		control->set_focus_mode(godot::Control::FocusMode::FOCUS_NONE);
 		//control->set_flat(true);
@@ -1117,7 +1108,7 @@ T* GDN_TheWorld_Edit::createControl(godot::Node* parent, std::string name, godot
 		control->set_horizontal_alignment(godot::HorizontalAlignment::HORIZONTAL_ALIGNMENT_RIGHT);
 	}
 
-	if (signal.length() > 0 && callableObject != nullptr && callableMethod.length() > 0 && callableMethod == "void_signal_manager")
+	if (!signal.empty() && callableObject != nullptr && !callableMethod.empty() && callableMethod == "void_signal_manager")
 	{
 		std::string typeName = control->get_class().utf8().get_data();
 		e = GDN_TheWorld_Globals::connectSignal(control, typeName.c_str(), signal.c_str(), callableObject, callableMethod.c_str(), custom1, custom2, custom3);
@@ -1370,50 +1361,50 @@ void GDN_TheWorld_Edit::setTerrainEditValues(TheWorld_Utils::TerrainEdit& terrai
 	std::string textureLayout;
 
 	textureLayout = "";
-	if (layout.size() > 0)
+	if (!layout.empty())
 	{
 		godot::Ref<godot::Texture2D> t = groundTextures.getTexturePreview(layout, terrainEdit.extraValues.lowElevationTexName_r, textureLayout);
 		m_innerData->m_lowElevationTex->set_texture(t);
 	}
 	std::string s(terrainEdit.extraValues.lowElevationTexName_r);
 	m_innerData->m_lowElevationTexName->set_text(s.c_str());
-	if (textureLayout.size() == 0)
+	if (textureLayout.empty())
 		textureLayout = "unknown";
 	m_innerData->m_lowElevationLayoutName->set_text((std::string("(Layout: ") + textureLayout + ")").c_str());
 
 	textureLayout = "";
-	if (layout.size() > 0)
+	if (!layout.empty())
 	{
 		godot::Ref<godot::Texture2D> t = groundTextures.getTexturePreview(layout, terrainEdit.extraValues.highElevationTexName_g, textureLayout);
 		m_innerData->m_highElevationTex->set_texture(t);
 	}
 	s = terrainEdit.extraValues.highElevationTexName_g;
 	m_innerData->m_highElevationTexName->set_text(s.c_str());
-	if (textureLayout.size() == 0)
+	if (textureLayout.empty())
 		textureLayout = "unknown";
 	m_innerData->m_highElevationLayoutName->set_text((std::string("(Layout: ") + textureLayout + ")").c_str());
 
 	textureLayout = "";
-	if (layout.size() > 0)
+	if (!layout.empty())
 	{
 		godot::Ref<godot::Texture2D> t = groundTextures.getTexturePreview(layout, terrainEdit.extraValues.dirtTexName_b, textureLayout);
 		m_innerData->m_dirtTex->set_texture(t);
 	}
 	s = terrainEdit.extraValues.dirtTexName_b;
 	m_innerData->m_dirtTexName->set_text(s.c_str());
-	if (textureLayout.size() == 0)
+	if (textureLayout.empty())
 		textureLayout = "unknown";
 	m_innerData->m_dirtLayoutName->set_text((std::string("(Layout: ") + textureLayout + ")").c_str());
 
 	textureLayout = "";
-	if (layout.size() > 0)
+	if (!layout.empty())
 	{
 		godot::Ref<godot::Texture2D> t = groundTextures.getTexturePreview(layout, terrainEdit.extraValues.rocksTexName_a, textureLayout);
 		m_innerData->m_rocksTex->set_texture(t);
 	}
 	s = terrainEdit.extraValues.rocksTexName_a;
 	m_innerData->m_rocksTexName->set_text(s.c_str());
-	if (textureLayout.size() == 0)
+	if (textureLayout.empty())
 		textureLayout = "unknown";
 	m_innerData->m_rocksLayoutName->set_text((std::string("(Layout: ") + textureLayout + ")").c_str());
 
@@ -1469,7 +1460,7 @@ int GDN_TheWorld_Edit::seed()
 {
 	std::string s(m_innerData->m_seed->get_text().utf8().get_data());
 	int ret = 0;
-	if (s.length() > 0)
+	if (!s.empty())
 		ret = std::stoi(s);
 	return ret;
 }
@@ -1490,7 +1481,7 @@ float GDN_TheWorld_Edit::frequency()
 {
 	std::string s(m_innerData->m_frequency->get_text().utf8().get_data());
 	float ret = 0;
-	if (s.length() > 0)
+	if (!s.empty())
 		ret = std::stof(s);
 	return ret;
 }
@@ -1511,7 +1502,7 @@ int GDN_TheWorld_Edit::octaves()
 {
 	std::string s(m_innerData->m_fractalOctaves->get_text().utf8().get_data());
 	int ret = 0;
-	if (s.length() > 0)
+	if (!s.empty())
 		ret = std::stoi(s);
 	return ret;
 }
@@ -1532,7 +1523,7 @@ float GDN_TheWorld_Edit::lacunarity()
 {
 	std::string s(m_innerData->m_fractalLacunarity->get_text().utf8().get_data());
 	float ret = 0;
-	if (s.length() > 0)
+	if (!s.empty())
 		ret = std::stof(s);
 	return ret;
 }
@@ -1553,7 +1544,7 @@ float GDN_TheWorld_Edit::gain()
 {
 	std::string s(m_innerData->m_fractalGain->get_text().utf8().get_data());
 	float ret = 0;
-	if (s.length() > 0)
+	if (!s.empty())
 		ret = std::stof(s);
 	return ret;
 }
@@ -1574,7 +1565,7 @@ float GDN_TheWorld_Edit::weightedStrength()
 {
 	std::string s(m_innerData->m_fractalWeightedStrength->get_text().utf8().get_data());
 	float ret = 0;
-	if (s.length() > 0)
+	if (!s.empty())
 		ret = std::stof(s);
 	return ret;
 }
@@ -1595,7 +1586,7 @@ float GDN_TheWorld_Edit::pingPongStrength()
 {
 	std::string s(m_innerData->m_fractalPingPongStrength->get_text().utf8().get_data());
 	float ret = 0;
-	if (s.length() > 0)
+	if (!s.empty())
 		ret = std::stof(s);
 	return ret;
 }
@@ -1624,7 +1615,7 @@ float GDN_TheWorld_Edit::amplitudeBlendFactor()
 {
 	std::string s(m_innerData->m_amplitudeBlendFactor->get_text().utf8().get_data());
 	float ret = 0;
-	if (s.length() > 0)
+	if (!s.empty())
 		ret = std::stof(s);
 	return ret;
 }
@@ -1645,7 +1636,7 @@ size_t GDN_TheWorld_Edit::blendingCycles()
 {
 	std::string s(m_innerData->m_blendCycles->get_text().utf8().get_data());
 	size_t ret = 0;
-	if (s.length() > 0)
+	if (!s.empty())
 		ret = (size_t)std::stol(s);
 	return ret;
 }
@@ -1666,7 +1657,7 @@ float GDN_TheWorld_Edit::blendingBendingFactor()
 {
 	std::string s(m_innerData->m_blendingBendingFactor->get_text().utf8().get_data());
 	float ret = 0;
-	if (s.length() > 0)
+	if (!s.empty())
 		ret = std::stof(s);
 	return ret;
 }
@@ -1687,7 +1678,7 @@ float GDN_TheWorld_Edit::minRandomBendingExtension()
 {
 	std::string s(m_innerData->m_minRandomBendingExtension->get_text().utf8().get_data());
 	float ret = 0;
-	if (s.length() > 0)
+	if (!s.empty())
 		ret = std::stof(s);
 	return ret;
 }
@@ -1708,7 +1699,7 @@ float GDN_TheWorld_Edit::maxRandomBendingExtension()
 {
 	std::string s(m_innerData->m_maxRandomBendingExtension->get_text().utf8().get_data());
 	float ret = 0;
-	if (s.length() > 0)
+	if (!s.empty())
 		ret = std::stof(s);
 	return ret;
 }
@@ -1729,7 +1720,7 @@ unsigned int GDN_TheWorld_Edit::amplitude()
 {
 	std::string s(m_innerData->m_amplitudeLabel->get_text().utf8().get_data());
 	unsigned int ret = 0;
-	if (s.length() > 0)
+	if (!s.empty())
 		ret = std::stoi(s);
 	return ret;
 }
@@ -1750,7 +1741,7 @@ float GDN_TheWorld_Edit::scaleFactor()
 {
 	std::string s(m_innerData->m_scaleFactorLabel->get_text().utf8().get_data());
 	float ret = 0;
-	if (s.length() > 0)
+	if (!s.empty())
 		ret = std::stof(s);
 	return ret;
 }
@@ -1788,7 +1779,7 @@ float GDN_TheWorld_Edit::desideredMinHeight()
 {
 	std::string s(m_innerData->m_desideredMinHeightLabel->get_text().utf8().get_data());
 	float ret = 0;
-	if (s.length() > 0)
+	if (!s.empty())
 		ret = std::stof(s);
 	return ret;
 }
@@ -1809,7 +1800,7 @@ float GDN_TheWorld_Edit::postGenerateElevation()
 {
 	std::string s(m_innerData->m_postGenerateElevationLabel->get_text().utf8().get_data());
 	float ret = 0;
-	if (s.length() > 0)
+	if (!s.empty())
 		ret = std::stof(s);
 	return ret;
 }
@@ -1830,7 +1821,7 @@ float GDN_TheWorld_Edit::slopeVerticalFactor()
 {
 	std::string s(m_innerData->m_slopeVerticalFactor->get_text().utf8().get_data());
 	float ret = 0;
-	if (s.length() > 0)
+	if (!s.empty())
 		ret = std::stof(s);
 	return ret;
 }
@@ -1851,7 +1842,7 @@ float GDN_TheWorld_Edit::slopeFlatFactor()
 {
 	std::string s(m_innerData->m_slopeFlatFactor->get_text().utf8().get_data());
 	float ret = 0;
-	if (s.length() > 0)
+	if (!s.empty())
 		ret = std::stof(s);
 	return ret;
 }
@@ -1872,7 +1863,7 @@ float GDN_TheWorld_Edit::dirtOnRocksFactor()
 {
 	std::string s(m_innerData->m_dirtOnRocksFactor->get_text().utf8().get_data());
 	float ret = 0;
-	if (s.length() > 0)
+	if (!s.empty())
 		ret = std::stof(s);
 	return ret;
 }
@@ -1936,7 +1927,7 @@ size_t GDN_TheWorld_Edit::splatMapMode()
 	
 	std::string s(m_innerData->m_splatMapMode->get_text().utf8().get_data());
 	size_t ret = 0;
-	if (s.length() > 0)
+	if (!s.empty())
 		ret = size_t(std::stoi(s));
 	return ret;
 }
@@ -2490,7 +2481,7 @@ void GDN_TheWorld_Edit::_physics_process(double _delta)
 			}
 		}
 		m_innerData->m_elapsedLabel->set_text(m_innerData->m_elapsed.c_str());
-		m_innerData->m_elapsed1Label->set_text((m_innerData->m_counterStr + (m_innerData->m_note2Str.length() > 0 ? " " + m_innerData->m_note2Str : "") + " " + m_innerData->m_note1Str).c_str());
+		m_innerData->m_elapsed1Label->set_text((m_innerData->m_counterStr + (!m_innerData->m_note2Str.empty() ? " " + m_innerData->m_note2Str : "") + " " + m_innerData->m_note1Str).c_str());
 
 		m_messageLabelTextChanged = false;
 	}
@@ -2911,7 +2902,7 @@ void GDN_TheWorld_Edit::_process(double _delta)
 			}
 		}
 		m_innerData->m_elapsedLabel->set_text(m_innerData->m_elapsed.c_str());
-		m_innerData->m_elapsed1Label->set_text((m_innerData->m_counterStr + (m_innerData->m_note2Str.length() > 0 ? " " + m_innerData->m_note2Str : "") + " " + m_innerData->m_note1Str).c_str());
+		m_innerData->m_elapsed1Label->set_text((m_innerData->m_counterStr + (!m_innerData->m_note2Str.empty() ? " " + m_innerData->m_note2Str : "") + " " + m_innerData->m_note1Str).c_str());
 
 		m_messageLabelTextChanged = false;
 	}
@@ -4075,7 +4066,7 @@ void GDN_TheWorld_Edit::editModeUploadMapQuadrantOverrides(GDN_TheWorld_Map* map
 
 	std::list<TheWorld_Utils::QuadrantPos> list;
 	map->getAllMapQuadrantOverridePos(list, true);
-	if (list.size() > 0)
+	if (!list.empty())
 	{
 		call_deferred("expand_server_info_panel");
 		waitingForServerGen(true);

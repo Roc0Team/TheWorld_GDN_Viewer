@@ -3,7 +3,6 @@
 #include "GDN_TheWorld_Viewer.h"
 #include "GDN_TheWorld_Globals.h"
 
-#include <string>
 
 #pragma warning (push, 0)
 #include <godot_cpp/classes/base_material3d.hpp>

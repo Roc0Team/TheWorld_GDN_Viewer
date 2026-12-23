@@ -17,22 +17,17 @@
 #include <godot_cpp/classes/shader.hpp>
 #include <godot_cpp/classes/image_texture.hpp>
 #include <godot_cpp/classes/image_texture_layered.hpp>
-#include <godot_cpp/classes/texture2d_array.hpp>
-#include <godot_cpp/classes/file_access.hpp>
 #include <godot_cpp/classes/physics_direct_space_state3d.hpp>
 #include <godot_cpp/classes/physics_ray_query_parameters3d.hpp>
 #include <godot_cpp/classes/time.hpp>
 #include <godot_cpp/classes/input.hpp>
 #include <godot_cpp/classes/input_event_mouse_button.hpp>
-#include <godot_cpp/classes/input_event_mouse_motion.hpp>
-#include <godot_cpp/classes/input_event_key.hpp>
 #include <godot_cpp/classes/config_file.hpp>
 #include <godot_cpp/classes/performance.hpp>
 #include <godot_cpp/classes/label.hpp>
 #include <godot_cpp/classes/sphere_mesh.hpp>
 #include <godot_cpp/classes/line2d.hpp>
 #include <godot_cpp/classes/thread.hpp>
-#include <godot_cpp/classes/center_container.hpp>
 #include <godot_cpp/classes/world_environment.hpp>
 #include <godot_cpp/classes/environment.hpp>
 #include <godot_cpp/classes/mesh_instance3d.hpp>
@@ -42,12 +37,10 @@
 //#pragma warning(pop)
 
 #include <filesystem>
-#include <limits>
 
 #include "MeshCache.h"
 #include "QuadTree.h"
 #include "Profiler.h"
-#include "FastNoiseLite.h"
 #include "Tools.h"
 
 #include <algorithm>
@@ -180,7 +173,7 @@ bool MapQuadrantImagesMap::updated()
 {
 	//std::lock_guard<std::recursive_mutex> lock(m_internalMutex);
 	std::lock_guard<std::recursive_mutex> lock(m_viewer->getMainProcessingMutex());
-	return (m_updatedQuadrants.size() > 0);
+	return (!m_updatedQuadrants.empty());
 }
 
 bool MapQuadrantImagesMap::checkUpdatingQuadrants()
@@ -2432,7 +2425,7 @@ bool GDN_TheWorld_Map::uploadSelectedTextureRect()
 
 	std::lock_guard<std::recursive_mutex> lock(m_mapViewer->getViewer()->getMainProcessingMutex());
 
-	if (m_uploadingMapTextureRectContainer.size() == 0)
+	if (m_uploadingMapTextureRectContainer.empty())
 		return uploadInProgress;
 
 	size_t size = 0;
@@ -2605,7 +2598,7 @@ void GDN_TheWorld_Map::replyFromServer(TheWorld_ClientServer::ClientServerExecut
 		{
 			ClientServerVariant v = reply.getInputParam(1);
 			const auto _numVerticesPerSize(std::get_if<size_t>(&v));
-			if (_numVerticesPerSize == NULL)
+			if (_numVerticesPerSize == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::uploadTextureRects did not return a size_t as second input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -2613,7 +2606,7 @@ void GDN_TheWorld_Map::replyFromServer(TheWorld_ClientServer::ClientServerExecut
 
 			v = reply.getInputParam(2);
 			const auto _gridStepInWU(std::get_if<float>(&v));
-			if (_gridStepInWU == NULL)
+			if (_gridStepInWU == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::uploadTextureRects did not return a float as third input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -2621,14 +2614,14 @@ void GDN_TheWorld_Map::replyFromServer(TheWorld_ClientServer::ClientServerExecut
 
 			v = reply.getReplyParam(0);
 			std::vector<unsigned char>* _repliedTextureRects = std::get_if<std::vector<unsigned char>>(&v);
-			if (_repliedTextureRects == NULL)
+			if (_repliedTextureRects == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::uploadTextureRects did not return a std::vector<unsigned char> as first return param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
 			}
 			std::string repliedTextureRects((*_repliedTextureRects).begin(), (*_repliedTextureRects).end());
 
-			if (repliedTextureRects.size() > 0)
+			if (!repliedTextureRects.empty())
 			{
 				size_t size = 0;
 				size_t replyCursor = 1;				// bypassing first byte '0'
@@ -2669,7 +2662,7 @@ void GDN_TheWorld_Map::replyFromServer(TheWorld_ClientServer::ClientServerExecut
 		{
 			ClientServerVariant v = reply.getInputParam(1);
 			const auto _numVerticesPerSize(std::get_if<size_t>(&v));
-			if (_numVerticesPerSize == NULL)
+			if (_numVerticesPerSize == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::uploadTextureRects did not return a size_t as second input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -2677,7 +2670,7 @@ void GDN_TheWorld_Map::replyFromServer(TheWorld_ClientServer::ClientServerExecut
 
 			v = reply.getInputParam(2);
 			const auto _gridStepInWU(std::get_if<float>(&v));
-			if (_gridStepInWU == NULL)
+			if (_gridStepInWU == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::uploadTextureRects did not return a float as third input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -2685,14 +2678,14 @@ void GDN_TheWorld_Map::replyFromServer(TheWorld_ClientServer::ClientServerExecut
 
 			v = reply.getReplyParam(0);
 			std::vector<unsigned char>* _repliedTextureRects = std::get_if<std::vector<unsigned char>>(&v);
-			if (_repliedTextureRects == NULL)
+			if (_repliedTextureRects == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::uploadTextureRects did not return a std::vector<unsigned char> as first return param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
 			}
 			std::string repliedTextureRects((*_repliedTextureRects).begin(), (*_repliedTextureRects).end());
 
-			if (repliedTextureRects.size() > 0)
+			if (!repliedTextureRects.empty())
 			{
 				size_t size = 0;
 				size_t replyCursor = 1;				// bypassing first byte '0'
@@ -2735,7 +2728,7 @@ void GDN_TheWorld_Map::replyFromServer(TheWorld_ClientServer::ClientServerExecut
 
 						if (m_mapTextureRectContainer.contains(mapTextureRectPos) and m_mapTextureRectContainer[mapTextureRectPos]->CheckFromServerInProgress())
 						{
-							if (imageBuffer.size() > 0)
+							if (!imageBuffer.empty())
 							{
 								m_mapTextureRectContainer[mapTextureRectPos]->setInternalImageData(imageBuffer, imageTime);
 							}
@@ -2958,16 +2951,16 @@ void GDN_TheWorld_Map::setWorldFlag(godot::String name, godot::Color c, bool set
 
 GDN_TheWorld_Globals* GDN_TheWorld_Map::Globals(bool useCache)
 {
-	if (m_globals == NULL || !useCache)
+	if (m_globals == nullptr || !useCache)
 	{
 		if (not is_inside_tree())
-			return NULL;
+			return nullptr;
 		SceneTree* scene = get_tree();
 		if (!scene)
-			return NULL;
+			return nullptr;
 		Viewport* root = scene->get_root();
 		if (!root)
-			return NULL;
+			return nullptr;
 		m_globals = godot::Object::cast_to<GDN_TheWorld_Globals>(root->find_child(THEWORLD_GLOBALS_NODE_NAME, true, false));
 	}
 
@@ -3454,7 +3447,7 @@ bool GDN_TheWorld_MapModder::working()
 
 bool GDN_TheWorld_MapModder::workToDo()
 {
-	if (m_tilesQueue.size() > 0)
+	if (!m_tilesQueue.empty())
 		return true;
 	else
 		return false;
@@ -4349,7 +4342,7 @@ void GDN_TheWorld_Viewer::ProcessSteps::finalizeCurrentExecution()
 		m_steps[int(processStep.getIdx())].finalizeCurrentExecution(previousStepElapsedFromProcessStart);
 	}
 
-	if (m_stepsOrder.size() == 0)
+	if (m_stepsOrder.empty())
 	{
 		for (auto& processStep : stepsInLastExecutionSortedByPartialElapsed)
 		{
@@ -5916,10 +5909,10 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 		{
 			ClientServerVariant v = reply.getInputParam(3);
 			std::vector<unsigned char>* _clientQuadrants = std::get_if<std::vector<unsigned char>>(&v);
-			if (_clientQuadrants != NULL)
+			if (_clientQuadrants != nullptr)
 			{
 				std::string clientQuadrants((*_clientQuadrants).begin(), (*_clientQuadrants).end());
-				if (clientQuadrants.length() > 0)
+				if (!clientQuadrants.empty())
 					m_quadrantSyncInProgress = false;
 			}
 		}
@@ -5958,7 +5951,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 				ClientServerVariant v = reply.getReplyParam(0);
 				const auto _cameraPosX(std::get_if<float>(&v));
-				if (_cameraPosX == NULL)
+				if (_cameraPosX == nullptr)
 				{
 					std::string m = std::string("Reply MapManager::getVertices did not return a float as first return param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -5967,7 +5960,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 				v = reply.getReplyParam(1);
 				const auto _cameraPosZ(std::get_if<float>(&v));
-				if (_cameraPosZ == NULL)
+				if (_cameraPosZ == nullptr)
 				{
 					std::string m = std::string("Reply MapManager::getVertices did not return a float as second return param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -5976,7 +5969,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 				ClientServerVariant vbuffGridVertices = reply.getReplyParam(2);
 				const auto _buffGridVerticesFromServer(std::get_if<std::vector<unsigned char>>(&vbuffGridVertices));
-				if (_buffGridVerticesFromServer == NULL)
+				if (_buffGridVerticesFromServer == nullptr)
 				{
 					std::string m = std::string("Reply MapManager::getVertices did not return a string as third return param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -5985,7 +5978,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 				ClientServerVariant vmeshIdFromServer = reply.getReplyParam(3);
 				const auto _meshIdFromServer(std::get_if<std::vector<unsigned char>>(&vmeshIdFromServer));
-				if (_meshIdFromServer == NULL)
+				if (_meshIdFromServer == nullptr)
 				{
 					std::string m = std::string("Reply MapManager::getVertices did not return a std::vector<unsigned char> as fourth return param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -5994,7 +5987,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 				v = reply.getInputParam(2);
 				const auto _lowerXGridVertex(std::get_if<float>(&v));
-				if (_lowerXGridVertex == NULL)
+				if (_lowerXGridVertex == nullptr)
 				{
 					std::string m = std::string("Reply MapManager::getVertices did not have a float as third input param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6003,7 +5996,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 				v = reply.getInputParam(3);
 				const auto _lowerZGridVertex(std::get_if<float>(&v));
-				if (_lowerZGridVertex == NULL)
+				if (_lowerZGridVertex == nullptr)
 				{
 					std::string m = std::string("Reply MapManager::getVertices did not have a float as forth input param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6012,7 +6005,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 				v = reply.getInputParam(4);
 				const auto _numVerticesPerSize(std::get_if<int>(&v));
-				if (_numVerticesPerSize == NULL)
+				if (_numVerticesPerSize == nullptr)
 				{
 					std::string m = std::string("Reply MapManager::getVertices did not have an int as fifth input param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6021,7 +6014,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 				v = reply.getInputParam(5);
 				const auto _gridStepInWU(std::get_if<float>(&v));
-				if (_gridStepInWU == NULL)
+				if (_gridStepInWU == nullptr)
 				{
 					std::string m = std::string("Reply MapManager::getVertices did not have a float as sixth input param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6030,7 +6023,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 				v = reply.getInputParam(6);
 				const auto _level(std::get_if<int>(&v));
-				if (_level == NULL)
+				if (_level == nullptr)
 				{
 					std::string m = std::string("Reply MapManager::getVertices did not have an int as seventh input param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6048,7 +6041,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 				v = reply.getInputParam(8);
 				const auto _setCamera(std::get_if<bool>(&v));
-				if (_setCamera == NULL)
+				if (_setCamera == nullptr)
 				{
 					std::string m = std::string("Reply MapManager::getVertices did not have a bool as nineth input param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6057,7 +6050,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 				v = reply.getInputParam(9);
 				const auto _cameraDistanceFromTerrainForced(std::get_if<float>(&v));
-				if (_cameraDistanceFromTerrainForced == NULL)
+				if (_cameraDistanceFromTerrainForced == nullptr)
 				{
 					std::string m = std::string("Reply MapManager::getVertices did not have a float as tenth input param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6066,7 +6059,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 				v = reply.getInputParam(10);
 				const auto _cameraPosY(std::get_if<float>(&v));
-				if (_cameraPosY == NULL)
+				if (_cameraPosY == nullptr)
 				{
 					std::string m = std::string("Reply MapManager::getVertices did not have a float as eleventh input param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6075,7 +6068,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 				v = reply.getInputParam(11);
 				const auto _cameraYaw(std::get_if<float>(&v));
-				if (_cameraYaw == NULL)
+				if (_cameraYaw == nullptr)
 				{
 					std::string m = std::string("Reply MapManager::getVertices did not have a float as twelveth input param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6084,7 +6077,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 				v = reply.getInputParam(12);
 				const auto _cameraPitch(std::get_if<float>(&v));
-				if (_cameraPitch == NULL)
+				if (_cameraPitch == nullptr)
 				{
 					std::string m = std::string("Reply MapManager::getVertices did not have a float as thirteenth input param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6093,7 +6086,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 				v = reply.getInputParam(13);
 				const auto _cameraRoll(std::get_if<float>(&v));
-				if (_cameraRoll == NULL)
+				if (_cameraRoll == nullptr)
 				{
 					std::string m = std::string("Reply MapManager::getVertices did not have a float as fourteenth input param");
 					throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6324,7 +6317,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			ClientServerVariant v = reply.getInputParam(0);
 			const auto _level(std::get_if<int>(&v));
-			if (_level == NULL)
+			if (_level == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a int as first input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6333,7 +6326,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(1);
 			const auto _numVerticesPerSize(std::get_if<size_t>(&v));
-			if (_numVerticesPerSize == NULL)
+			if (_numVerticesPerSize == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a size_t as second input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6342,7 +6335,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(2);
 			const auto _gridStepInWU(std::get_if<float>(&v));
-			if (_gridStepInWU == NULL)
+			if (_gridStepInWU == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a float as third input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6351,7 +6344,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(3);
 			const auto _setCamera(std::get_if<bool>(&v));
-			if (_setCamera == NULL)
+			if (_setCamera == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a bool as forth input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6359,7 +6352,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(4);
 			const auto _cameraPosX(std::get_if<float>(&v));
-			if (_cameraPosX == NULL)
+			if (_cameraPosX == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a float as fifth input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6368,7 +6361,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(5);
 			const auto _cameraPosY(std::get_if<float>(&v));
-			if (_cameraPosY == NULL)
+			if (_cameraPosY == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a float as sixth input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6377,7 +6370,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(6);
 			const auto _cameraPosZ(std::get_if<float>(&v));
-			if (_cameraPosZ == NULL)
+			if (_cameraPosZ == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a float as seventh input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6386,7 +6379,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(7);
 			const auto _cameraDistanceFromTerrainForced(std::get_if<float>(&v));
-			if (_cameraDistanceFromTerrainForced == NULL)
+			if (_cameraDistanceFromTerrainForced == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a float as eight input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6395,7 +6388,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(8);
 			const auto _cameraYaw(std::get_if<float>(&v));
-			if (_cameraYaw == NULL)
+			if (_cameraYaw == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a float as ninth input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6404,7 +6397,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(9);
 			const auto _cameraPitch(std::get_if<float>(&v));
-			if (_cameraPitch == NULL)
+			if (_cameraPitch == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a float as tenth input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6413,7 +6406,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(10);
 			const auto _cameraRoll(std::get_if<float>(&v));
-			if (_cameraRoll == NULL)
+			if (_cameraRoll == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a float as eleventh input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6444,7 +6437,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			ClientServerVariant v = reply.getInputParam(0);
 			const auto _level(std::get_if<int>(&v));
-			if (_level == NULL)
+			if (_level == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a int as first input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6453,7 +6446,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(1);
 			const auto _numVerticesPerSize(std::get_if<size_t>(&v));
-			if (_numVerticesPerSize == NULL)
+			if (_numVerticesPerSize == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a size_t as second input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6462,7 +6455,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(2);
 			const auto _gridStepInWU(std::get_if<float>(&v));
-			if (_gridStepInWU == NULL)
+			if (_gridStepInWU == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a float as third input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6471,7 +6464,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(3);
 			const auto _setCamera(std::get_if<bool>(&v));
-			if (_setCamera == NULL)
+			if (_setCamera == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a bool as forth input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6480,7 +6473,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(4);
 			const auto _cameraPosX(std::get_if<float>(&v));
-			if (_cameraPosX == NULL)
+			if (_cameraPosX == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a float as fifth input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6489,7 +6482,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(5);
 			const auto _cameraPosY(std::get_if<float>(&v));
-			if (_cameraPosY == NULL)
+			if (_cameraPosY == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a float as sixth input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6498,7 +6491,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(6);
 			const auto _cameraPosZ(std::get_if<float>(&v));
-			if (_cameraPosZ == NULL)
+			if (_cameraPosZ == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a float as seventh input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6507,7 +6500,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(7);
 			const auto _cameraDistanceFromTerrainForced(std::get_if<float>(&v));
-			if (_cameraDistanceFromTerrainForced == NULL)
+			if (_cameraDistanceFromTerrainForced == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a float as eight input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6516,7 +6509,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(8);
 			const auto _cameraYaw(std::get_if<float>(&v));
-			if (_cameraYaw == NULL)
+			if (_cameraYaw == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a float as ninth input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6525,7 +6518,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(9);
 			const auto _cameraPitch(std::get_if<float>(&v));
-			if (_cameraPitch == NULL)
+			if (_cameraPitch == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a float as tenth input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6534,7 +6527,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(10);
 			const auto _cameraRoll(std::get_if<float>(&v));
-			if (_cameraRoll == NULL)
+			if (_cameraRoll == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::deployWorld did not return a float as eleventh input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6608,7 +6601,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 		{
 			ClientServerVariant v = reply.getInputParam(1);
 			const auto _numVerticesPerSize(std::get_if<size_t>(&v));
-			if (_numVerticesPerSize == NULL)
+			if (_numVerticesPerSize == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::sync did not return a size_t as second input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6616,7 +6609,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(2);
 			const auto _gridStepInWU(std::get_if<float>(&v));
-			if (_gridStepInWU == NULL)
+			if (_gridStepInWU == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::sync did not return a float as third input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6624,7 +6617,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(3);
 			std::vector<unsigned char>* _clientQuadrants = std::get_if<std::vector<unsigned char>>(&v);
-			if (_clientQuadrants == NULL)
+			if (_clientQuadrants == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::sync did not return a std::vector<unsigned char> as fourth input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6633,7 +6626,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getInputParam(5);
 			std::vector<unsigned char>* _mapTextureRects = std::get_if<std::vector<unsigned char>>(&v);
-			if (_mapTextureRects == NULL)
+			if (_mapTextureRects == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::sync did not return a std::vector<unsigned char> as sisxth input param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6642,7 +6635,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getReplyParam(0);
 			std::vector<unsigned char>* _replyClientQuadrants = std::get_if<std::vector<unsigned char>>(&v);
-			if (_replyClientQuadrants == NULL)
+			if (_replyClientQuadrants == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::sync did not return a std::vector<unsigned char> as first return param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6651,7 +6644,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getReplyParam(1);
 			std::vector<unsigned char>* _replyProceGenStatus = std::get_if<std::vector<unsigned char>>(&v);
-			if (_replyProceGenStatus == NULL)
+			if (_replyProceGenStatus == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::sync did not return a std::vector<unsigned char> as second return param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6660,7 +6653,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getReplyParam(2);
 			std::vector<unsigned char>* _replyExtraQuadrants = std::get_if<std::vector<unsigned char>>(&v);
-			if (_replyExtraQuadrants == NULL)
+			if (_replyExtraQuadrants == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::sync did not return a std::vector<unsigned char> as third return param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6669,7 +6662,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 
 			v = reply.getReplyParam(3);
 			std::vector<unsigned char>* _replyMapTextureRects = std::get_if<std::vector<unsigned char>>(&v);
-			if (_replyMapTextureRects == NULL)
+			if (_replyMapTextureRects == nullptr)
 			{
 				std::string m = std::string("Reply MapManager::sync did not return a std::vector<unsigned char> as fourth return param");
 				throw(GDN_TheWorld_Exception(__FUNCTION__, m.c_str()));
@@ -6680,7 +6673,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 			// We manage actual world quadrants that need syncronization with server as the server has a newer version
 			// *
 			{
-				if (clientQuadrants.length() > 0 && replyClientQuadrants.length() > 0)
+				if (!clientQuadrants.empty() && !replyClientQuadrants.empty())
 				{
 					size_t size = 0;
 
@@ -6744,7 +6737,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 			// *
 			{
 				GDN_TheWorld_Map* map = Map(true, true);
-				if (map != nullptr and mapTextureRects.length() > 0 and replyMapTextureRects.length() > 0)
+				if (map != nullptr and !mapTextureRects.empty() and !replyMapTextureRects.empty())
 				{
 					size_t size = 0;
 
@@ -6794,7 +6787,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 			// *
 			{
 				GDN_TheWorld_Edit* editModeUIControl = EditModeUIControl();
-				if (replyProceGenStatus.length() > 0)
+				if (!replyProceGenStatus.empty())
 				{
 					size_t size = 0;
 					size_t proceGenStatusCursor = 0;
@@ -6834,7 +6827,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 			// *
 			{
 				//size_t l = replyExtraQuadrants.size();	// DEBUG
-				if (replyExtraQuadrants.length() > 0 && isEditMode())
+				if (!replyExtraQuadrants.empty() && isEditMode())
 				{
 					size_t size = 0;
 					size_t extraQuadrantsCursor = 0;
@@ -6885,7 +6878,7 @@ void GDN_TheWorld_Viewer::replyFromServer(TheWorld_ClientServer::ClientServerExe
 				}
 			}
 
-			if (clientQuadrants.length() > 0)
+			if (!clientQuadrants.empty())
 				m_quadrantSyncInProgress = false;
 		}
 		else
@@ -9230,7 +9223,7 @@ void GDN_TheWorld_Viewer::_process(double _delta)
 	if ((m_lastProcessExecutionInterrupted || m_lastProcessDuration > m_maxProcessDuration) && (globals->status() == TheWorldStatus::worldDeployed or globals->status() == TheWorldStatus::minimalWorldDeployed))
 	{
 		std::vector<ProcessStep>& steps = m_processSteps.steps();
-		std::string lastExecutedProcessStep = (steps.size() > 0 ? m_processSteps.lastAddedStepName() : "");
+		std::string lastExecutedProcessStep = (!steps.empty() ? m_processSteps.lastAddedStepName() : "");
 		//size_t extra = m_lastProcessDuration - (/*m_lastRefreshMapQuadDuration + */m_lastUpdateQuads1Duration + m_lastUpdateQuads2Duration + m_lastUpdateQuads3Duration + m_lastUpdateChunksDuration + m_lastUpdateMaterialParamsDuration + m_lastMouseTrackHitDuration + m_lastEraseQuads + m_lastProcessMapModder + m_lastUpdateCameraQuad + m_lastStreamingQuadrantStuff);
 		//std::string msg = "PROCESS DURATION WARNING: "
 		//	+ std::to_string(m_lastProcessDuration / 1000) + (m_lastProcessExecutionInterrupted ? " EXECUTION INTERRUPTED after " + lastExecutedProcessStep + " " : " ")
@@ -11322,7 +11315,7 @@ void GDN_TheWorld_Viewer::process_updateHud(godot::Camera3D* activeWorldCamera)
 		}
 		if (m_hudStreamingInfoLabel->get_text().length() == 0)
 			m_hudStreamingInfoLabel->set_text("");
-		if (hudStreaming.length() == 0)
+		if (hudStreaming.empty())
 			m_hudStreamingInfoLabel->set_text("");
 		m_hudStreamingInfoLabel->set_text(hudStreaming.c_str());
 
@@ -14078,13 +14071,13 @@ godot::GDN_TheWorld_Edit* GDN_TheWorld_Viewer::EditModeUIControl(bool useCache)
 	if (m_editModeUIControl == nullptr || !useCache)
 	{
 		if (not is_inside_tree())
-			return NULL;
+			return nullptr;
 		SceneTree* scene = get_tree();
 		if (!scene)
-			return NULL;
+			return nullptr;
 		Viewport* root = scene->get_root();
 		if (!root)
-			return NULL;
+			return nullptr;
 		m_editModeUIControl = godot::Object::cast_to<GDN_TheWorld_Edit>(root->find_child(THEWORLD_EDIT_MODE_UI_CONTROL_NAME, true, false));
 	}
 
@@ -14093,16 +14086,16 @@ godot::GDN_TheWorld_Edit* GDN_TheWorld_Viewer::EditModeUIControl(bool useCache)
 
 GDN_TheWorld_Globals* GDN_TheWorld_Viewer::Globals(bool useCache)
 {
-	if (m_globals == NULL || !useCache)
+	if (m_globals == nullptr || !useCache)
 	{
 		if (not is_inside_tree())
-			return NULL;
+			return nullptr;
 		SceneTree* scene = get_tree();
 		if (!scene)
-			return NULL;
+			return nullptr;
 		Viewport* root = scene->get_root();
 		if (!root)
-			return NULL;
+			return nullptr;
 		m_globals = godot::Object::cast_to<GDN_TheWorld_Globals>(root->find_child(THEWORLD_GLOBALS_NODE_NAME, true, false));
 	}
 
@@ -14147,16 +14140,16 @@ GDN_TheWorld_Globals* GDN_TheWorld_Viewer::Globals(bool useCache)
 
 GDN_TheWorld_Camera* GDN_TheWorld_Viewer::WorldCamera(bool useCache)
 {
-	if (m_customWorldCamera == NULL || !useCache)
+	if (m_customWorldCamera == nullptr || !useCache)
 	{
 		if (not is_inside_tree())
-			return NULL;
+			return nullptr;
 		SceneTree* scene = get_tree();
 		if (!scene)
-			return NULL;
+			return nullptr;
 		Viewport* root = scene->get_root();
 		if (!root)
-			return NULL;
+			return nullptr;
 		m_customWorldCamera = godot::Object::cast_to<GDN_TheWorld_Camera>(root->find_child(THEWORLD_CAMERA_NODE_NAME, true, false));
 	}
 
@@ -15112,7 +15105,7 @@ bool GDN_TheWorld_Viewer::recalcAllVisibleQuadrantsInitialized()
 {
 	std::lock_guard<std::recursive_mutex> lock(m_mtxQuadrantsAndMainProcessing);
 
-	if (m_worldQuadrantsMap.size() == 0)
+	if (m_worldQuadrantsMap.empty())
 		return false;
 
 	bool allInitialized = true;
@@ -15443,7 +15436,7 @@ void GDN_TheWorld_Viewer::dump()
 				globals->debugPrint(msg.c_str());
 		}
 
-		if (mapQuadrantsToSaveTerrainType.size() > 0)
+		if (!mapQuadrantsToSaveTerrainType.empty())
 		{
 			for (auto& item : mapQuadrantsToSaveTerrainType)
 			{
@@ -15455,7 +15448,7 @@ void GDN_TheWorld_Viewer::dump()
 		{
 			globals->debugPrint("No quadrant to save");
 		}
-		if (mapQuadrantsToUploadTerrainType.size() > 0)
+		if (!mapQuadrantsToUploadTerrainType.empty())
 		{
 			for (auto& item : mapQuadrantsToUploadTerrainType)
 			{
@@ -15534,7 +15527,7 @@ void GDN_TheWorld_Viewer::dump()
 	}
 
 	std::vector<std::string> names = TheWorld_Utils::Profiler::names("");
-	if (names.size() > 0)
+	if (!names.empty())
 	{
 		globals->debugPrint("== PROFILE DATA ==========================================");
 		for (auto& name : names)
@@ -15553,7 +15546,7 @@ void GDN_TheWorld_Viewer::dump()
 		globals->debugPrint("== PROFILE DATA ==========================================");
 	}
 
-	if (m_processStepsForDump.size() > 0)
+	if (!m_processStepsForDump.empty())
 	{
 		globals->debugPrint("== PROCESS STEPS AVERAGE DURATION ========================");
 
@@ -15618,7 +15611,7 @@ void GDN_TheWorld_Viewer::dump()
 		globals->debugPrint("== PROCESS STEPS AVERAGE DURATION ========================");
 	}
 	
-	if (m_debugProcessedNeighbourQuadrant.size() > 0)
+	if (!m_debugProcessedNeighbourQuadrant.empty())
 	{
 		globals->debugPrint("== PROCESSED NEIGHBOUR QUADRANTS ========================");
 		for (auto& [quadrantPos, numValidBorders] : m_debugProcessedNeighbourQuadrant)
@@ -16080,7 +16073,7 @@ bool GDN_TheWorld_Viewer::loadQuadrantData(float posX, float posZ, int level)
 	
 	m_tempPos = pos;
 
-	if (terrainEditValues.size() > 0)
+	if (!terrainEditValues.empty())
 		m_tempTerrainEdit.deserialize(terrainEditValues);
 
 	m_testQuadrantHeightmapImage = ShaderTerrainData::createHeightmapImage(heights32Buffer, (int)numVerticesPerSize, nullptr);

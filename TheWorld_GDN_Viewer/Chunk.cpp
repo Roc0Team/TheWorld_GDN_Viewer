@@ -862,7 +862,6 @@ void Chunk::getGlobalCoordTerrainAABB(godot::AABB& aabb, int firstWorldVertCol, 
 	int numWorldVerticesPerSize = m_quadTree->getQuadrant()->getPos().getNumVerticesPerSize();
 	int idxFirstColFirstRowWorldVert = numWorldVerticesPerSize * firstWorldVertRow + firstWorldVertCol;
 	int idxLastColFirstRowWorldVert = numWorldVerticesPerSize * firstWorldVertRow + lastWorldVertCol;
-	int idxFirstColLastRowWorldVert = numWorldVerticesPerSize * lastWorldVertRow + firstWorldVertCol;
 	int idxLastColLastRowWorldVert = numWorldVerticesPerSize * lastWorldVertRow + lastWorldVertCol;
 
 	godot::AABB emptyAABB;
@@ -1157,9 +1156,7 @@ void DebugTerrainChunk::setCameraPosInMap(godot::Vector3 cameraPosInMap)
 	if (isCameraVerticalOnChunk() && !prevCameraVerticalOnChunk)
 	{
 		//float globalOriginXInGridInWUs = (float)m_viewer->get_global_transform().origin.x + m_originXInWUsLocalToGrid;
-		float globalOriginXInGridInWUs = (float)m_viewer->getInternalGlobalTransform().origin.x + m_originXInWUsLocalToGrid;
 		//float globalOriginZInGridInWUs = (float)m_viewer->get_global_transform().origin.z + m_originZInWUsLocalToGrid;
-		float globalOriginZInGridInWUs = (float)m_viewer->getInternalGlobalTransform().origin.z + m_originZInWUsLocalToGrid;
 
 		//m_viewer->Globals()->debugPrint("Camera vertical on chunk ("
 		//	+ String(to_string(getPos().getSlotPosX()).c_str()) + ":" + to_string(getPos().getSlotPosZ()).c_str()

@@ -163,10 +163,6 @@ void MapQuadrantImage::refreshDataFromServer(std::string& bufferFromServer, std:
 
 	if (outMeshIdFromBuffer.size() > 0)
 	{
-		size_t l1 = outMeshIdFromBuffer.size();
-		size_t l2 = meshIdFromServer.size();
-		const char* c1 = outMeshIdFromBuffer.c_str();
-		const char* c2 = meshIdFromServer.c_str();
 		//assert(outMeshIdFromBuffer == meshIdFromServer);
 		if (outMeshIdFromBuffer != meshIdFromServer)
 			throw(GDN_TheWorld_Exception(__FUNCTION__, std::string("MeshId from buffer not equal to meshId from server").c_str()));
@@ -176,7 +172,7 @@ void MapQuadrantImage::refreshDataFromServer(std::string& bufferFromServer, std:
 	{
 		// Buffer from server was empty
 		TheWorld_Utils::GuardProfiler profiler(std::string("refreshDataFromServer 1.1 ") + __FUNCTION__, "cache.refreshMapsFromDisk");
-		bool empty = m_cache.refreshMapsFromDisk(m_quadrantPos.getNumVerticesPerSize(), m_quadrantPos.getGridStepInWU(), meshIdFromServer, terrainEditValuesBuffer, minAltitude, maxAltitude, float32HeightsBuffer, normalsBuffer, splatmapBuffer, colormapBuffer, globalmapBuffer, namedDataBuffer, true);
+		m_cache.refreshMapsFromDisk(m_quadrantPos.getNumVerticesPerSize(), m_quadrantPos.getGridStepInWU(), meshIdFromServer, terrainEditValuesBuffer, minAltitude, maxAltitude, float32HeightsBuffer, normalsBuffer, splatmapBuffer, colormapBuffer, globalmapBuffer, namedDataBuffer, true);
 	}
 
 	setMeshId(meshIdFromServer);
@@ -474,7 +470,7 @@ QuadTree::QuadTree(GDN_TheWorld_Viewer* viewer, TheWorld_Utils::QuadrantPos quad
 	m_numLeaf = 0;
 	m_GDN_Quadrant = nullptr;
 	m_tag = quadrantPos.getTag();
-	int ret = timespec_get(&m_refreshTime, TIME_UTC);
+	timespec_get(&m_refreshTime, TIME_UTC);
 	//m_lookDev = ShaderTerrainData::LookDev::NotSet;
 	//m_lookDev = m_viewer->getDesideredLookDev();
 	m_quads[QuadType::Terrain] = std::make_unique<Quads>();
@@ -1000,7 +996,7 @@ bool QuadTree::managePostHeightsUpdateOperations(bool forceGlobalMapUpdate)
 		TheWorld_Utils::HeightMap heightMap;
 		quadrant->populateHeightmap(heightMap);
 		quadrant->getLevelCurvesManager().generateLevelCurve(pos, heightMap, THEWORLD_SEA_LEVEL);
-		GDN_TheWorld_Edit* editModeUIControl = m_viewer->EditModeUIControl();
+		m_viewer->EditModeUIControl();
 		//if (editModeUIControl != nullptr and editModeUIControl->initialized())	// Remarked because this action is done in editor for the selected quadrant only, if done here it would be done not for all quadrants with updated heigths
 		//{
 		//	editModeUIControl->addQuadrantOverlayAction(pos, GDN_TheWorld_Edit::Overlay::QuadrantOverlayAction::refreshAll);
@@ -1338,13 +1334,10 @@ void QuadTree::internalUpdate(godot::Vector3 cameraPosInMap, Quad* quad, enum Up
 		}
 		else
 		{
-			bool allChildrenAreLeaf = true;
 			for (int i = 0; i < 4; i++)
 			{
 				Quad* child = quad->getChild(i);
 				internalUpdate(cameraPosInMap, child, updateStage, numSplitRequired, type);
-				if (!child->isLeaf())
-					allChildrenAreLeaf = false;
 			}
 		}
 
@@ -3105,7 +3098,6 @@ void ShaderTerrainData::loadAllGroundTextures(std::string groundTexturesDir, GDN
 	// iterating json
 	bool defaultFound = false;
 	const Json::Value jsonContinentsArray = root["continents"];
-	Json::Value::UInt size = jsonContinentsArray.size();	// DEBUG
 	for (Json::Value::UInt idx = 0; idx < jsonContinentsArray.size(); idx++)
 	{
 		const int32_t id = jsonContinentsArray[idx]["id"].asInt();
@@ -3133,17 +3125,14 @@ void ShaderTerrainData::loadAllGroundTextures(std::string groundTexturesDir, GDN
 			viewer->Globals()->debugPrint((std::string("Missing default texture layout!").c_str()));
 
 	const Json::Value jsonGroundTextureLayoutsArray = root["ground-texture-layouts"];
-	size = jsonGroundTextureLayoutsArray.size();	// DEBUG
 	for (Json::Value::UInt idxLayout = 0; idxLayout < jsonGroundTextureLayoutsArray.size(); idxLayout++)
 	{
 		const std::string layoutName = jsonGroundTextureLayoutsArray[idxLayout]["layout-name"].asString();
 		const Json::Value jsonGroundTexturesForLayoutArray = jsonGroundTextureLayoutsArray[idxLayout]["layout-textures"];
-		size = jsonGroundTexturesForLayoutArray.size();	// DEBUG
 		for (Json::Value::UInt idxTexturesForLayout = 0; idxTexturesForLayout < jsonGroundTexturesForLayoutArray.size(); idxTexturesForLayout++)
 		{
 			const std::string textureType = jsonGroundTexturesForLayoutArray[idxTexturesForLayout]["type"].asString();
 			const Json::Value jsonTextureTypeQualifierArray = jsonGroundTexturesForLayoutArray[idxTexturesForLayout]["sub-types"];
-			size = jsonTextureTypeQualifierArray.size();	// DEBUG
 			for (Json::Value::UInt textureTypeQualifierIdx = 0; textureTypeQualifierIdx < jsonTextureTypeQualifierArray.size(); textureTypeQualifierIdx++)
 			{
 				const Json::Value jsonTextureSubTypeObject = jsonTextureTypeQualifierArray[textureTypeQualifierIdx];
@@ -4096,10 +4085,6 @@ void ShaderTerrainData::resetMaterialParams(enum QuadType type, bool& lastProces
 
 			quadrant->executingProcess(true);
 
-			int _resolution = (int)globals->numVerticesPerQuadrantSize();
-
-			TheWorld_Utils::TerrainEdit* terrainEdit = quadrant->getTerrainEdit();
-
 			//std::string lowElevationTexName = terrainEdit->extraValues.lowElevationTexName_r;
 			//if (lowElevationTexName.size() == 0)
 			//{
@@ -4406,7 +4391,6 @@ void ShaderTerrainData::updateMaterialParams(enum QuadType type, /*LookDev lookd
 				Transform3D inverseTransform = globalTransform.affine_inverse();
 
 				// This is needed to properly transform normals if the terrain is scaled
-				Basis normalBasis = globalTransform.basis.inverse().transposed();
 
 				bool selected = m_quadTree->editModeQuadrantSelected();
 				float editMode = 0.0f;
@@ -4889,7 +4873,6 @@ Quadrant::Quadrant(TheWorld_Utils::QuadrantPos& quadrantPos, GDN_TheWorld_Viewer
 	m_cache = TheWorld_Utils::MeshCacheBuffer(dir, mapName, m_quadrantPos.getGridStepInWU(), m_quadrantPos.getNumVerticesPerSize(), m_quadrantPos.getLevel(), m_quadrantPos.getLowerXGridVertex(), m_quadrantPos.getLowerZGridVertex());
 	m_shaderTerrainData = make_unique<ShaderTerrainData>(viewer, quadTree);
 	m_collider = make_unique<Collider>(quadTree);
-	Collider* c = m_collider.get();
 	m_sendHeightsToShader = false;
 	m_sendNormalsToShader = false;
 	m_sendColorsToShader = false;
@@ -4904,7 +4887,7 @@ Quadrant::Quadrant(TheWorld_Utils::QuadrantPos& quadrantPos, GDN_TheWorld_Viewer
 	bool mapModderWithDebug = false;
 	//bool mapModderWithDebug = true;
 	m_mapModder->custom_ready(m_viewer, m_viewer, mapModderWithDebug);
-	godot::Error e = m_mapModder->connect("tw_modder_work_done", Callable(m_viewer, "quadrant_modder_work_done"));
+	m_mapModder->connect("tw_modder_work_done", Callable(m_viewer, "quadrant_modder_work_done"));
 
 	m_quadrantCenter = godot::Vector3(m_quadrantPos.getLowerXGridVertex(), 0, m_quadrantPos.getLowerZGridVertex()) + godot::Vector3(m_viewer->Globals()->heightmapSizeInWUs(), 0, m_viewer->Globals()->heightmapSizeInWUs()) / 2;
 
@@ -5334,7 +5317,7 @@ void Quadrant::process_checkBlendNeeded(double _delta, bool& heavyCheckBlendExec
 		//if (currentPos.getIndexPosX() == -14 and currentPos.getIndexPosZ() == 24)	// #####
 		//	assert(northSideBlendNeeded == false);									// #####
 
-		bool blendNeeded = checkBlendNeeded(heavyCheckBlendExecuted, northSideBlendNeeded, southSideBlendNeeded, eastSideBlendNeeded, westSideBlendNeeded, northQuadrantTree, southQuadrantTree, eastQuadrantTree, westQuadrantTree);
+		checkBlendNeeded(heavyCheckBlendExecuted, northSideBlendNeeded, southSideBlendNeeded, eastSideBlendNeeded, westSideBlendNeeded, northQuadrantTree, southQuadrantTree, eastQuadrantTree, westQuadrantTree);
 	}
 
 	editModeUIControl->terrainDataLocked(false);
@@ -5802,8 +5785,6 @@ void Quadrant::loadTerrainDataFromCache(void)
 	//PLOG_DEBUG << "START loadTerrainDataFromCache";
 
 	GDN_TheWorld_Globals* globals = m_viewer->Globals();
-	int resolution = (int)globals->numVerticesPerQuadrantSize();
-
 	enum TheWorldStatus status = globals->status();
 	if (status > TheWorldStatus::worldDeployed)
 		return;
@@ -5821,7 +5802,7 @@ void Quadrant::loadTerrainDataFromCache(void)
 	{
 		TheWorld_Utils::GuardProfiler profiler(std::string("loadTerrainDataFromCache 1.1 ") + __FUNCTION__, "m_cache.refreshMapsFromDisk");
 		TheWorld_Utils::MemoryBuffer m_normalsBuffer, m_splatmapBuffer, m_colormapBuffer;
-		bool empty = m_cache.refreshMapsFromDisk(m_quadrantPos.getNumVerticesPerSize(), m_quadrantPos.getGridStepInWU(), m_meshId, terrainEditValues, minAltitude, maxAltitude, m_float32HeightsBuffer, m_normalsBuffer, m_splatmapBuffer, m_colormapBuffer, m_globalmapBuffer, m_namedDataBuffer, true);
+		m_cache.refreshMapsFromDisk(m_quadrantPos.getNumVerticesPerSize(), m_quadrantPos.getGridStepInWU(), m_meshId, terrainEditValues, minAltitude, maxAltitude, m_float32HeightsBuffer, m_normalsBuffer, m_splatmapBuffer, m_colormapBuffer, m_globalmapBuffer, m_namedDataBuffer, true);
 		//if (terrainEditValues.size() > 0)
 		//	getTerrainEdit()->deserialize(terrainEditValues);
 		//if (empty)
@@ -7059,10 +7040,6 @@ void Quadrant::refreshGridVerticesFromServer(std::string& bufferFromServer, std:
 
 	if (outMeshIdFromBuffer.size() > 0)
 	{
-		size_t l1 = outMeshIdFromBuffer.size();
-		size_t l2 = meshIdFromServer.size();
-		const char* c1 = outMeshIdFromBuffer.c_str();
-		const char* c2 = meshIdFromServer.c_str();
 		//assert(outMeshIdFromBuffer == meshIdFromServer);
 		if (outMeshIdFromBuffer != meshIdFromServer)
 			throw(GDN_TheWorld_Exception(__FUNCTION__, std::string("MeshId from buffer not equal to meshId from server").c_str()));
@@ -7077,7 +7054,7 @@ void Quadrant::refreshGridVerticesFromServer(std::string& bufferFromServer, std:
 		TheWorld_Utils::GuardProfiler profiler(std::string("WorldDeploy 2.1.1.2 ") + __FUNCTION__, "m_cache.readMapsFromMeshCache");
 
 		TheWorld_Utils::MemoryBuffer m_normalsBuffer, m_splatmapBuffer, m_colormapBuffer;
-		bool empty = m_cache.refreshMapsFromDisk(m_quadrantPos.getNumVerticesPerSize(), m_quadrantPos.getGridStepInWU(), meshIdFromServer, terrainEditValuesBufferFromDisk, minAltitude, maxAltitude, m_float32HeightsBuffer, m_normalsBuffer, m_splatmapBuffer, m_colormapBuffer, m_globalmapBuffer, m_namedDataBuffer, true);
+		m_cache.refreshMapsFromDisk(m_quadrantPos.getNumVerticesPerSize(), m_quadrantPos.getGridStepInWU(), meshIdFromServer, terrainEditValuesBufferFromDisk, minAltitude, maxAltitude, m_float32HeightsBuffer, m_normalsBuffer, m_splatmapBuffer, m_colormapBuffer, m_globalmapBuffer, m_namedDataBuffer, true);
 		if (terrainEditValuesBufferFromDisk.size() > 0 and terrainEditValuesBufferFromServer.size() == 0)
 		{
 			getTerrainEdit()->deserialize(terrainEditValuesBufferFromDisk);
@@ -7185,9 +7162,6 @@ void Quadrant::refreshGridVerticesFromServer(std::string& bufferFromServer, std:
 	//	getShaderTerrainData()->cacheTerrainDataForShader(std::string("WorldDeploy 2.1.1.5 "), ShaderTerrainData::ImageType::splatmap);
 	//}
 
-	size_t optimizationLevelForMapImage = (size_t)MapQuadrantImagesMap::getMapQuadrantOptimizationLevel();	// 0 = 2049, 2 = 513, 4 = 129, 6 = 33;
-	size_t textureNumPixelsPerSize = globals->resolutionForOptimizationLevel(optimizationLevelForMapImage);
-
 	//if (m_globalmapBuffer.size() > 0)
 	//{
 	//	sendGlobalmapToShader(true);
@@ -7234,7 +7208,6 @@ void Quadrant::refreshGridVerticesFromServer(std::string& bufferFromServer, std:
 	//size_t numSplatmapVertices = m_splatmapBuffer.size() / sizeof(struct TheWorld_Utils::_RGBA);
 	//size_t numColorVertices = m_colormapBuffer.size() / sizeof(struct TheWorld_Utils::_RGBA);
 	//size_t numGlobalmapVertices = m_globalmapBuffer.size() / sizeof(struct TheWorld_Utils::_RGB);
-	size_t numVerticesPerSize = size_t(sqrtf(float(numFloat32Heights)));
 
 	//my_assert(numNormals == 0 || numFloat16Heights == numNormals);
 	//my_assert(numSplatmapVertices == 0 || numFloat16Heights == numSplatmapVertices || numVerticesPerSize * 4 == numSplatmapVertices);

@@ -33,7 +33,7 @@ namespace godot
 
 		void init(Node* parent, godot::Vector2i size, std::string shaderPath);
 		void deinit();
-		godot::Ref<godot::ViewportTexture> getTexture();
+		[[nodiscard]] godot::Ref<godot::ViewportTexture> getTexture() const;
 		godot::Ref<godot::ShaderMaterial> getMaterial();
 
 	private:
@@ -167,9 +167,9 @@ namespace godot
 		void removeDrawing(int32_t idx);
 
 	private:
-		void clearDrawings();
-		void drawLine(godot::Vector3 start, godot::Vector3 end, godot::Color c = godot::Color(0.0f, 0.0f, 0.0f, 1.0f));
-		void drawSphere(godot::Vector3 center, float radius, godot::Color c = godot::Color(0.0f, 0.0f, 0.0f, 1.0f));
+		void clearDrawings() const;
+		void drawLine(godot::Vector3 start, godot::Vector3 end, godot::Color c = godot::Color(0.0f, 0.0f, 0.0f, 1.0f)) const;
+		void drawSphere(godot::Vector3 center, float radius, godot::Color c = godot::Color(0.0f, 0.0f, 0.0f, 1.0f)) const;
 
 	private:
 		GDN_TheWorld_Viewer* m_viewer = nullptr;
@@ -202,7 +202,7 @@ namespace godot
 		void set_points(const godot::Vector<godot::Vector3>& p_points);
 		void add_point(const godot::Vector3& p_point);
 		void clear_points();
-		void redraw();
+		void redraw() const;
 	};
 
 	// WARNING: This class is a work in progress and may not be fully functional yet. Use with caution.
@@ -235,7 +235,7 @@ namespace godot
 		void set_thickness(float p_thickness);
 		float get_thickness() const;
 
-		void rebuild_mesh();
+		void rebuild_mesh() const;
 	};
 
 	// WARNING: This class is a work in progress and may not be fully functional yet. Use with caution.
@@ -296,12 +296,12 @@ namespace godot
 		void set_lifetime(float p_lifetime);
 		float get_lifetime() const;
 
-		void set_color(const Color& p_color)
+		void set_color(const Color& p_color) const
 		{
 			material->set_albedo(p_color);
 		}
 
-		void rebuild_mesh();
+		void rebuild_mesh() const;
 	};
 }	// namespace godot
 

@@ -239,9 +239,9 @@ namespace godot
 		}
 		void printParameterInfo() const;
 		void connectToServer();
-		bool connectedToServer();
-		void prepareDisconnectFromServer();
-		bool canDisconnectFromServer();
+		[[nodiscard]] bool connectedToServer() const;
+		void prepareDisconnectFromServer() const;
+		[[nodiscard]] bool canDisconnectFromServer() const;
 		void disconnectFromServer();
 		[[nodiscard]] bool quitting() const
 		{

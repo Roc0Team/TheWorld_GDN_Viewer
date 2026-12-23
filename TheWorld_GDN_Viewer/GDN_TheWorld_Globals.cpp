@@ -1022,7 +1022,7 @@ namespace godot
 		set_name(THEWORLD_GLOBALS_NODE_NAME);
 	}
 
-	bool GDN_TheWorld_Globals::connectedToServer()
+	bool GDN_TheWorld_Globals::connectedToServer() const
 	{
 		if (m_client != nullptr && m_client->connected())
 			return true;
@@ -1053,7 +1053,7 @@ namespace godot
 		m_client->ServerInitializeSession(IS_EDITOR_HINT(), m_debugLogSeveverity);
 	}
 
-	void GDN_TheWorld_Globals::prepareDisconnectFromServer()
+	void GDN_TheWorld_Globals::prepareDisconnectFromServer() const
 	{
 		if (static_cast<int>(status()) >= static_cast<int>(TheWorldStatus::connectedToServer) or status() == TheWorldStatus::error)
 		{
@@ -1062,7 +1062,7 @@ namespace godot
 		}
 	}
 
-	bool GDN_TheWorld_Globals::canDisconnectFromServer()
+	bool GDN_TheWorld_Globals::canDisconnectFromServer() const
 	{
 		bool can;
 		

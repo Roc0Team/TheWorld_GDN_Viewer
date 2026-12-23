@@ -449,7 +449,7 @@ namespace godot
 		void initVisual(godot::Ref<godot::Material>& mat);
 		//void initSeaVisual(godot::Ref<godot::Material>& seaMat);
 		void deinit();
-		void printDebugInfo(std::string method);
+		void printDebugInfo(std::string method) const;
 
 		// Actions
 		virtual void enterWorld();
@@ -543,7 +543,7 @@ namespace godot
 		{
 			m_isCameraVerticalOnChunk = false;
 		}
-		Transform3D getGlobalTransform();
+		Transform3D getGlobalTransform() const;
 		virtual Transform3D getGlobalTransformApplied();
 		void setPosInQuad(enum PosInQuad posInQuad, Quad* quad = nullptr) 
 		{
@@ -557,11 +557,11 @@ namespace godot
 		{
 			return m_posInQuad;
 		}
-		QuadTree* getQuadTree()
+		[[nodiscard]] QuadTree* getQuadTree() const
 		{
 			return m_quadTree; 
 		};
-		bool isQuadTreeVisible();
+		[[nodiscard]] bool isQuadTreeVisible() const;
 		[[nodiscard]] float getLowerXInWUsGlobal() const
 		{
 			return m_originXInWUsGlobal;
@@ -591,7 +591,7 @@ namespace godot
 		[[nodiscard]] bool checkHit(godot::Vector3 hit) const;
 		void setDistanceFromCamera(float distanceFromCamera);
 		[[nodiscard]] float getDistanceFromCamera() const;
-		Quad* getQuad()
+		[[nodiscard]] Quad* getQuad() const
 		{
 			return m_quad;
 		}
@@ -600,7 +600,7 @@ namespace godot
 		{
 			return m_chunkType;
 		}
-		void getGlobalCoordTerrainAABB(AABB& aabb, int firstWorldVertCol, int lastWorldVertCol, int firstWorldVertRow, int lastWorldVertRow, int step);
+		void getGlobalCoordTerrainAABB(AABB& aabb, int firstWorldVertCol, int lastWorldVertCol, int firstWorldVertRow, int lastWorldVertRow, int step) const;
 
 	private:
 		void setMesh(Ref<Mesh> mesh);
@@ -704,8 +704,8 @@ namespace godot
 
 	private:
 		void setDebugMesh(Ref<Mesh> mesh, enum GDN_TheWorld_Globals::ChunkDebugMode debugModeApplied);
-		godot::Ref<godot::Mesh> createWireCubeMesh(Color c = Color(1, 1, 1));
-		godot::Ref<godot::ArrayMesh> createWireSquareMesh(Color c = Color(1, 1, 1));
+		[[nodiscard]] godot::Ref<godot::Mesh> createWireCubeMesh(Color c = Color(1, 1, 1)) const;
+		[[nodiscard]] godot::Ref<godot::ArrayMesh> createWireSquareMesh(Color c = Color(1, 1, 1)) const;
 		//godot::Ref<godot::Mesh> createDebugBoxMesh(Color c);
 
 	private:

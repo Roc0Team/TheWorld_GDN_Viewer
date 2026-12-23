@@ -155,7 +155,7 @@ void Chunk::initVisual(godot::Ref<godot::Material>& mat)
 	printDebugInfo("initVisual");
 }
 
-void Chunk::printDebugInfo(std::string method)
+void Chunk::printDebugInfo(std::string method) const
 {
 	return;
 	TheWorld_Utils::QuadrantPos pos = m_quadTree->getQuadrant()->getPos();
@@ -367,7 +367,7 @@ bool Chunk::isDebugMeshNull()
 	return true;
 }
 
-bool Chunk::isQuadTreeVisible()
+bool Chunk::isQuadTreeVisible() const
 {
 	return m_quadTree->isVisible() && m_quadTree->isValid();
 }
@@ -707,7 +707,7 @@ void Chunk::setActive(bool b)
 //	lastCameraPosInMap = m_lastCameraPosInMap;
 //}
 
-Transform3D Chunk::getGlobalTransform()
+Transform3D Chunk::getGlobalTransform() const
 {
 	Transform3D igt = m_viewer->getInternalGlobalTransform();
 	Transform3D gt = igt * m_initialGlobalTransform;
@@ -854,7 +854,7 @@ void TerrainChunk::checkAndCalcAABB()
 	}
 }
 
-void Chunk::getGlobalCoordTerrainAABB(godot::AABB& aabb, int firstWorldVertCol, int lastWorldVertCol, int firstWorldVertRow, int lastWorldVertRow, int step)
+void Chunk::getGlobalCoordTerrainAABB(godot::AABB& aabb, int firstWorldVertCol, int lastWorldVertCol, int firstWorldVertRow, int lastWorldVertRow, int step) const
 {
 	TheWorld_Utils::GuardProfiler profiler(std::string("getGlobalCoordTerrainAABB 1 ") + __FUNCTION__, "ALL");
 
@@ -1340,7 +1340,7 @@ void DebugTerrainChunk::applyDebugMesh()
 		+ (isCameraVerticalOnChunk() ? "CAMERA" : ""));*/
 }
 
-godot::Ref<godot::Mesh> DebugTerrainChunk::createWireCubeMesh(Color c)
+godot::Ref<godot::Mesh> DebugTerrainChunk::createWireCubeMesh(Color c) const
 {
 	//godot::Ref<godot::BoxMesh> boxMesh = memnew(godot::BoxMesh);
 	//return boxMesh;
@@ -1397,7 +1397,7 @@ godot::Ref<godot::Mesh> DebugTerrainChunk::createWireCubeMesh(Color c)
 //	return mesh;
 //}
 
-godot::Ref<godot::ArrayMesh> DebugTerrainChunk::createWireSquareMesh(Color c)
+godot::Ref<godot::ArrayMesh> DebugTerrainChunk::createWireSquareMesh(Color c) const
 {
 	godot::PackedVector3Array positions;
 	godot::PackedColorArray colors;

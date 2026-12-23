@@ -734,14 +734,14 @@ namespace godot
 		void expandTerrainGenerationPanel();
 		void compressTerrainGenerationPanel();
 		void voidSignalManager(godot::Object* obj, godot::String signal, godot::String className, int instanceId, godot::String objectName, godot::Variant custom1, godot::Variant custom2, godot::Variant custom3);
-		void guiInputEvent(const godot::Ref<godot::InputEvent>& event, godot::Object* obj, godot::String signal, godot::String className, int instanceId, godot::String objectName, godot::Variant custom1, godot::Variant custom2, godot::Variant custom3);
-		void toggledSignalManager(const bool pressed, godot::Object* obj, godot::String signal, godot::String className, int instanceId, godot::String objectName, godot::Variant custom1, godot::Variant custom2, godot::Variant custom3);
-		void m_textureOverflowSizeHSliderValueChanged(double d);
+		void guiInputEvent(const godot::Ref<godot::InputEvent>& event, godot::Object* obj, godot::String signal, godot::String className, int instanceId, godot::String objectName, godot::Variant custom1, godot::Variant custom2, godot::Variant custom3) const;
+		void toggledSignalManager(const bool pressed, godot::Object* obj, godot::String signal, godot::String className, int instanceId, godot::String objectName, godot::Variant custom1, godot::Variant custom2, godot::Variant custom3) const;
+		void m_textureOverflowSizeHSliderValueChanged(double d) const;
 		void controlNeedResize();
 		void setSizeUI();
-		void changeTextureAction();
+		void changeTextureAction() const;
 		void editModeGenerateAction();
-		void editModeSetTerrType();
+		void editModeSetTerrType() const;
 		void editModeLockQuadrantAndNeighbours(TheWorld_Utils::QuadrantPos pos, std::map<TheWorld_Utils::QuadrantPos, std::shared_ptr<Quadrant::InternalQuadrantDataLockHolder>>& lockedQuadrants, size_t maxDistance = 1);
 		void editModeUnlockQuadrants(std::map<TheWorld_Utils::QuadrantPos, std::shared_ptr<Quadrant::InternalQuadrantDataLockHolder>>& lockedQuadrants);
 		//void editModeBlendQuadrantAndNeighbours(TheWorld_Utils::QuadrantPos pos, std::map<TheWorld_Utils::QuadrantPos, std::shared_ptr<Quadrant::InternalQuadrantDataLockHolder>>& lockedQuadrants, size_t maxDistance = 1);
@@ -755,14 +755,14 @@ namespace godot
 							bool overrideBlendingParameters,
 							bool unlockQuadrants,
 							std::map<TheWorld_Utils::QuadrantPos, std::shared_ptr<Quadrant::InternalQuadrantDataLockHolder>>& lockedQuadrants);
-		bool checkBlend();
-		bool autoBlendPermitted();
+		[[nodiscard]] bool checkBlend() const;
+		[[nodiscard]] bool autoBlendPermitted() const;
 		void editModeBlendAction();
 		void editModeSaveAction();
 		void editModeUploadAction();
 		void editModeStopAction();
 		void editModeResetAction();
-		void editModeReloadShader();
+		void editModeReloadShader() const;
 		void editModeSelectTerrainTypeAction(int32_t index);
 
 		void editModeGenerate();
@@ -772,16 +772,16 @@ namespace godot
 		bool editModeUploadModifiedWorldQuadrants(GDN_TheWorld_Map* map);
 		void editModeUploadMapQuadrantOverrides(GDN_TheWorld_Map* map);
 		
-		size_t numQuadrantsRequiringMapModding();
+		[[nodiscard]] size_t numQuadrantsRequiringMapModding() const;
 
-		void prepareHeightsForQuadrantBlend(Quadrant* quadrant, TheWorld_Utils::MeshCacheBuffer::CacheQuadrantData* quadrantData, TheWorld_Utils::MemoryBuffer* terrainEditValuesBuffer, bool overrideBlendingParameters);
-		void prepareHeightsForQuadrantBlend(std::shared_ptr<Quadrant::InternalQuadrantDataLockHolder> lockHolder, TheWorld_Utils::MeshCacheBuffer::CacheQuadrantData* quadrantData, TheWorld_Utils::MemoryBuffer* terrainEditValuesBuffer, bool overrideBlendingParameters);
+		void prepareHeightsForQuadrantBlend(Quadrant* quadrant, TheWorld_Utils::MeshCacheBuffer::CacheQuadrantData* quadrantData, TheWorld_Utils::MemoryBuffer* terrainEditValuesBuffer, bool overrideBlendingParameters) const;
+		void prepareHeightsForQuadrantBlend(std::shared_ptr<Quadrant::InternalQuadrantDataLockHolder> lockHolder, TheWorld_Utils::MeshCacheBuffer::CacheQuadrantData* quadrantData, TheWorld_Utils::MemoryBuffer* terrainEditValuesBuffer, bool overrideBlendingParameters) const;
 		//QuadTree* prepareHeightsForQuadrantBlend(bool* lockAcquired, TheWorld_Utils::QuadrantPos* pos, TheWorld_Utils::MeshCacheBuffer::CacheQuadrantData* quadrantData, TheWorld_Utils::MemoryBuffer* terrainEditValuesBuffer);
-		bool quadrantBlendPostOperations(TheWorld_Utils::MeshCacheBuffer::CacheQuadrantData& quadrantData, Quadrant* quadrant, TheWorld_Utils::MemoryBuffer& terrainEditValuesBuffer);
-		bool quadrantBlendPostOperations(TheWorld_Utils::MeshCacheBuffer::CacheQuadrantData& quadrantData, std::shared_ptr<Quadrant::InternalQuadrantDataLockHolder> lockHolder, TheWorld_Utils::MemoryBuffer& terrainEditValuesBuffer);
-		void manageSaveAndUploadAfterBlending(Quadrant* quadrant);
+		bool quadrantBlendPostOperations(TheWorld_Utils::MeshCacheBuffer::CacheQuadrantData& quadrantData, Quadrant* quadrant, TheWorld_Utils::MemoryBuffer& terrainEditValuesBuffer) const;
+		bool quadrantBlendPostOperations(TheWorld_Utils::MeshCacheBuffer::CacheQuadrantData& quadrantData, std::shared_ptr<Quadrant::InternalQuadrantDataLockHolder> lockHolder, TheWorld_Utils::MemoryBuffer& terrainEditValuesBuffer) const;
+		void manageSaveAndUploadAfterBlending(Quadrant* quadrant) const;
 
-		godot::Ref<godot::Texture2D> getTextureByTerrainType(TheWorld_Utils::TerrainEdit::TerrainType terrainType);
+		[[nodiscard]] godot::Ref<godot::Texture2D> getTextureByTerrainType(TheWorld_Utils::TerrainEdit::TerrainType terrainType) const;
 
 		void setTerrainEditValues(TheWorld_Utils::TerrainEdit& terrainEdit, TheWorld_Utils::QuadrantPos quadrantPos, bool activateEditingMap = true);
 
@@ -792,58 +792,58 @@ namespace godot
 
 		void resetPanelsOnQuadrantDeselection();
 		
-		void resetSeed();
-		void setSeed(int seed);
-		int seed();
-		void resetFrequency();
-		void setFrequency(float frequency);
-		float frequency();
-		void resetOctaves();
-		void setOctaves(int octaves);
-		int octaves();
-		void resetLacunarity();
-		void setLacunarity(float lacunarity);
-		float lacunarity();
-		void resetGain();
-		void setGain(float gain);
-		float gain();
-		void resetWeightedStrength();
-		void setWeightedStrength(float weightedStrength);
-		float weightedStrength();
-		void resetPingPongStrength();
-		void setPingPongStrength(float pingPongStrength);
-		float pingPongStrength();
-		bool amplitudeBlendFactorValid();
-		void resetAmplitudeBlendFactor();
-		void setAmplitudeBlendFactor(float amplitudeBlendFactor);
-		float amplitudeBlendFactor();
-		void resetBlendingCycles();
-		void setBlendingCycles(size_t blendingCycles);
-		size_t blendingCycles();
-		void resetBlendingBendingFactor();
-		void setBlendingBendingFactor(float blendingBendingFactor);
-		float blendingBendingFactor();
-		void resetMinRandomBendingExtension();
-		void setMinRandomBendingExtension(float minRandomBendingExtension);
-		float minRandomBendingExtension();
-		void resetMaxRandomBendingExtension();
-		void setMaxRandomBendingExtension(float maxRandomBendingExtension);
-		float maxRandomBendingExtension();
-		void resetAmplitude();
-		void setAmplitude(unsigned int amplitude);
-		unsigned int amplitude();
-		void resetScaleFactor();
-		void setScaleFactor(float scaleFactor);
-		float scaleFactor();
-		void resetIgnoreDesideredMinHeight();
-		void setIgnoreDesideredMinHeight(bool ignoreDesideredMinHeight);
-		bool ignoreDesideredMinHeight();
+		void resetSeed() const;
+		void setSeed(int seed) const;
+		[[nodiscard]] int seed() const;
+		void resetFrequency() const;
+		void setFrequency(float frequency) const;
+		[[nodiscard]] float frequency() const;
+		void resetOctaves() const;
+		void setOctaves(int octaves) const;
+		[[nodiscard]] int octaves() const;
+		void resetLacunarity() const;
+		void setLacunarity(float lacunarity) const;
+		[[nodiscard]] float lacunarity() const;
+		void resetGain() const;
+		void setGain(float gain) const;
+		[[nodiscard]] float gain() const;
+		void resetWeightedStrength() const;
+		void setWeightedStrength(float weightedStrength) const;
+		[[nodiscard]] float weightedStrength() const;
+		void resetPingPongStrength() const;
+		void setPingPongStrength(float pingPongStrength) const;
+		[[nodiscard]] float pingPongStrength() const;
+		[[nodiscard]] bool amplitudeBlendFactorValid() const;
+		void resetAmplitudeBlendFactor() const;
+		void setAmplitudeBlendFactor(float amplitudeBlendFactor) const;
+		[[nodiscard]] float amplitudeBlendFactor() const;
+		void resetBlendingCycles() const;
+		void setBlendingCycles(size_t blendingCycles) const;
+		[[nodiscard]] size_t blendingCycles() const;
+		void resetBlendingBendingFactor() const;
+		void setBlendingBendingFactor(float blendingBendingFactor) const;
+		[[nodiscard]] float blendingBendingFactor() const;
+		void resetMinRandomBendingExtension() const;
+		void setMinRandomBendingExtension(float minRandomBendingExtension) const;
+		[[nodiscard]] float minRandomBendingExtension() const;
+		void resetMaxRandomBendingExtension() const;
+		void setMaxRandomBendingExtension(float maxRandomBendingExtension) const;
+		[[nodiscard]] float maxRandomBendingExtension() const;
+		void resetAmplitude() const;
+		void setAmplitude(unsigned int amplitude) const;
+		[[nodiscard]] unsigned int amplitude() const;
+		void resetScaleFactor() const;
+		void setScaleFactor(float scaleFactor) const;
+		[[nodiscard]] float scaleFactor() const;
+		void resetIgnoreDesideredMinHeight() const;
+		void setIgnoreDesideredMinHeight(bool ignoreDesideredMinHeight) const;
+		[[nodiscard]] bool ignoreDesideredMinHeight() const;
 		void resetDesideredMinHeight() const;
-		void setDesideredMinHeight(float desideredMinHeight);
-		float desideredMinHeight();
-		void resetPostGenerateElevation();
-		void setPostGenerateElevation(float postGenerateElevation);
-		float postGenerateElevation();
+		void setDesideredMinHeight(float desideredMinHeight) const;
+		[[nodiscard]] float desideredMinHeight() const;
+		void resetPostGenerateElevation() const;
+		void setPostGenerateElevation(float postGenerateElevation) const;
+		[[nodiscard]] float postGenerateElevation() const;
 		void setMinHeight(float minHeight);
 		void setMaxHeight(float maxHeight);
 		void resetSelectedTerrainType();
@@ -853,22 +853,22 @@ namespace godot
 		void setCounter(size_t curr, size_t all);
 		void setNote1(size_t num);
 		void setNote2(std::string msg);
-		void resetSlopeVerticalFactor();
-		void setSlopeVerticalFactor(float value);
-		float slopeVerticalFactor();
-		void resetSlopeFlatFactor();
-		void setSlopeFlatFactor(float value);
-		float slopeFlatFactor();
-		void resetDirtOnRocksFactor();
-		void setDirtOnRocksFactor(float value);
-		float dirtOnRocksFactor();
-		void resetSplatMapMode();
-		void setSplatMapMode(size_t value);
-		size_t splatMapMode();
-		void resetGroundLayout();
-		void setGroundLayout(std::string layout);
-		std::string groundLayout();
-		void resetTerrainBoxTextures();
+		void resetSlopeVerticalFactor() const;
+		void setSlopeVerticalFactor(float value) const;
+		[[nodiscard]] float slopeVerticalFactor() const;
+		void resetSlopeFlatFactor() const;
+		void setSlopeFlatFactor(float value) const;
+		[[nodiscard]] float slopeFlatFactor() const;
+		void resetDirtOnRocksFactor() const;
+		void setDirtOnRocksFactor(float value) const;
+		[[nodiscard]] float dirtOnRocksFactor() const;
+		void resetSplatMapMode() const;
+		void setSplatMapMode(size_t value) const;
+		[[nodiscard]] size_t splatMapMode() const;
+		void resetGroundLayout() const;
+		void setGroundLayout(std::string layout) const;
+		[[nodiscard]] std::string groundLayout() const;
+		void resetTerrainBoxTextures() const;
 
 		[[nodiscard]] bool actionInProgress() const
 		{
@@ -883,41 +883,41 @@ namespace godot
 		void setMouseQuadSelLabelText(std::string text);
 		void setMouseQuadSelPosLabelText(std::string text);
 
-		void setNumQuadrantToSave(size_t num);
-		void setNumQuadrantToUpload(size_t num, size_t numInMapView);
+		void setNumQuadrantToSave(size_t num) const;
+		void setNumQuadrantToUpload(size_t num, size_t numInMapView) const;
 		void setQuadrantsToBlend(std::list<TheWorld_Utils::QuadrantPos> quadrantsToBlend);
-		void setNumQuadrantLocked(size_t num);
-		void getQuadrantsToBlend(std::list<TheWorld_Utils::QuadrantPos>& quadrantsToBlend);
-		size_t getNumQuadrantsToBlend();
+		void setNumQuadrantLocked(size_t num) const;
+		void getQuadrantsToBlend(std::list<TheWorld_Utils::QuadrantPos>& quadrantsToBlend) const;
+		[[nodiscard]] size_t getNumQuadrantsToBlend() const;
 
-		void refreshNumToSaveUpload(size_t& numToSave, size_t& numToUpload, size_t& numToUploadInMapView, size_t& numLocked);
+		void refreshNumToSaveUpload(size_t& numToSave, size_t& numToUpload, size_t& numToUploadInMapView, size_t& numLocked) const;
 
 		void setMessage(std::string text, bool add = false);
 		void setMessage(godot::String text, bool add = false);
-		bool mouseInsideEditPanel()
+		[[nodiscard]] bool mouseInsideEditPanel() const
 		{
 			return m_innerData->m_mouseInsideEditPanel;
 		}
 
-		void addToDelayedBlendQuads(TheWorld_Utils::QuadrantPos pos)
+		void addToDelayedBlendQuads(TheWorld_Utils::QuadrantPos pos) const
 		{
 			addToDelayedBlendQuadsRef(pos);
 		}
 
-		void addToDelayedBlendQuadsRef(TheWorld_Utils::QuadrantPos& pos)
+		void addToDelayedBlendQuadsRef(TheWorld_Utils::QuadrantPos& pos) const
 		{
 			std::lock_guard<std::recursive_mutex> lock(m_innerData->m_mtxMapQuadToDelayedBlend);
 			m_innerData->m_mapQuadToDelayedBlend[pos] = true;
 		}
 
-		void removeQuadToDelayedBlend(TheWorld_Utils::QuadrantPos& pos)
+		void removeQuadToDelayedBlend(TheWorld_Utils::QuadrantPos& pos) const
 		{
 			std::lock_guard<std::recursive_mutex> lock(m_innerData->m_mtxMapQuadToDelayedBlend);
 			if (m_innerData->m_mapQuadToDelayedBlend.contains(pos))
 				m_innerData->m_mapQuadToDelayedBlend.erase(pos);
 		}
 
-		size_t numQuadsToDelayedBlend()
+		[[nodiscard]] size_t numQuadsToDelayedBlend() const
 		{
 			std::lock_guard<std::recursive_mutex> lock(m_innerData->m_mtxMapQuadToDelayedBlend);
 			return m_innerData->m_mapQuadToDelayedBlend.size();
@@ -930,7 +930,7 @@ namespace godot
 		//	return m_mapQuadToDelayedBlend.begin()->first;
 		//}
 
-		void addQuadrantsToBlend(std::vector<TheWorld_Utils::QuadrantPos>& quadsToBlend)
+		void addQuadrantsToBlend(std::vector<TheWorld_Utils::QuadrantPos>& quadsToBlend) const
 		{
 			std::map<TheWorld_Utils::QuadrantPos, bool> _quadsToBlend;
 			for (auto& item : quadsToBlend)
@@ -944,7 +944,7 @@ namespace godot
 				quadsToBlend.push_back(item.first);
 		}
 
-		void addDelayedBlendQuads(std::vector<TheWorld_Utils::QuadrantPos>& quadsToBlend)
+		void addDelayedBlendQuads(std::vector<TheWorld_Utils::QuadrantPos>& quadsToBlend) const
 		{
 			std::map<TheWorld_Utils::QuadrantPos, bool> _quadsToBlend;
 			for (auto& item : quadsToBlend)
@@ -958,12 +958,12 @@ namespace godot
 				quadsToBlend.push_back(item.first);
 		}
 
-		bool isDelayedBlend(TheWorld_Utils::QuadrantPos pos)
+		[[nodiscard]] bool isDelayedBlend(TheWorld_Utils::QuadrantPos pos) const
 		{
 			return isDelayedBlendRef(pos);
 		}
 			
-		bool isDelayedBlendRef(TheWorld_Utils::QuadrantPos& pos)
+		bool isDelayedBlendRef(TheWorld_Utils::QuadrantPos& pos) const
 		{
 			std::lock_guard<std::recursive_mutex> lock(m_innerData->m_mtxMapQuadToDelayedBlend);
 			if (m_innerData->m_mapQuadToDelayedBlend.contains(pos))
@@ -972,7 +972,7 @@ namespace godot
 				return false;
 		}
 
-		void addQuadToSave(TheWorld_Utils::QuadrantPos& pos, bool manual = true)
+		void addQuadToSave(TheWorld_Utils::QuadrantPos& pos, bool manual = true) const
 		{
 			std::lock_guard<std::recursive_mutex> lock(m_innerData->m_mtxMapQuadToSave);
 			if (m_innerData->m_mapQuadToSave.contains(pos))
@@ -985,14 +985,14 @@ namespace godot
 				m_innerData->m_mapQuadToSave[pos] = manual;
 		}
 
-		void removeQuadToSave(TheWorld_Utils::QuadrantPos& pos)
+		void removeQuadToSave(TheWorld_Utils::QuadrantPos& pos) const
 		{
 			std::lock_guard<std::recursive_mutex> lock(m_innerData->m_mtxMapQuadToSave);
 			if (m_innerData->m_mapQuadToSave.contains(pos))
 				m_innerData->m_mapQuadToSave.erase(pos);
 		}
 		
-		bool isQuadToSave(TheWorld_Utils::QuadrantPos& pos, bool& manual)
+		bool isQuadToSave(TheWorld_Utils::QuadrantPos& pos, bool& manual) const
 		{
 			std::lock_guard<std::recursive_mutex> lock(m_innerData->m_mtxMapQuadToSave);
 			if (m_innerData->m_mapQuadToSave.contains(pos))
@@ -1006,15 +1006,15 @@ namespace godot
 			}
 		}
 
-		GDN_TheWorld_Globals* Globals(bool useCache = true)
+		[[nodiscard]] GDN_TheWorld_Globals* Globals(bool useCache = true) const
 		{
 			if (m_viewer == nullptr)
 				return nullptr;
 			return m_viewer->Globals();
 		}
 
-		godot::Size2 getTerrainScrolledPanelSize();
-		size_t getNumWorkingThread()
+		[[nodiscard]] godot::Size2 getTerrainScrolledPanelSize() const;
+		[[nodiscard]] size_t getNumWorkingThread() const
 		{
 			size_t maxThreads;
 			return m_tp.getNumWorkingThreads(maxThreads);
@@ -1033,9 +1033,9 @@ namespace godot
 			m_terrainDataLocked = b;
 		}
 
-		void setServerProcGenStatus(TheWorld_Utils::MapManagerProceduralGenerationStatus& s);
-		void resetServerProcGenStatus();
-		void waitingForServerGen(bool b);
+		void setServerProcGenStatus(TheWorld_Utils::MapManagerProceduralGenerationStatus& s) const;
+		void resetServerProcGenStatus() const;
+		void waitingForServerGen(bool b) const;
 		[[nodiscard]] bool waitingForServerGen() const
 		{
 			return m_innerData->m_waitingForServerGen;
@@ -1043,21 +1043,21 @@ namespace godot
 
 		void mapMode(bool b);
 
-		bool editingMap();
-		bool editingMap(TheWorld_Utils::TerrainEdit& terrainEdit);
-		void editingMap(bool b);
-		void setEditingMapMouseShape(bool b);
-		bool getEditedTerrainEditValues(TheWorld_Utils::TerrainEdit& terrainEdit);
-		void showTerrainPressed(bool b);
-		void showSeaPressed(bool b);
-		void showFogPressed(bool b);
-		void showChunksPressed(bool b);
-		void showWireframePressed(bool b);
+		[[nodiscard]] bool editingMap() const;
+		bool editingMap(TheWorld_Utils::TerrainEdit& terrainEdit) const;
+		void editingMap(bool b) const;
+		void setEditingMapMouseShape(bool b) const;
+		bool getEditedTerrainEditValues(TheWorld_Utils::TerrainEdit& terrainEdit) const;
+		void showTerrainPressed(bool b) const;
+		void showSeaPressed(bool b) const;
+		void showFogPressed(bool b) const;
+		void showChunksPressed(bool b) const;
+		void showWireframePressed(bool b) const;
 		[[nodiscard]] bool showLevelCurves() const
 		{
 			return m_innerData->m_showLevelCurvesRequired;
 		}
-		void showLevelCurves(bool b)
+		void showLevelCurves(bool b) const
 		{
 			m_innerData->m_showLevelCurvesRequired = b;
 		}
@@ -1077,10 +1077,10 @@ namespace godot
 
 		[[nodiscard]] bool uploadToServerInProgress() const;
 		
-		void worldQuadrantSelected(const TheWorld_Utils::QuadrantPos& pos);
-		void worldQuadrantDeselected(const TheWorld_Utils::QuadrantPos& pos);
+		void worldQuadrantSelected(const TheWorld_Utils::QuadrantPos& pos) const;
+		void worldQuadrantDeselected(const TheWorld_Utils::QuadrantPos& pos) const;
 
-		void addQuadrantOverlayAction(TheWorld_Utils::QuadrantPos pos, enum Overlay::QuadrantOverlayAction quadrantOverlayAction)
+		void addQuadrantOverlayAction(TheWorld_Utils::QuadrantPos pos, enum Overlay::QuadrantOverlayAction quadrantOverlayAction) const
 		{
 			if (m_overlay != nullptr)
 				m_overlay->addQuadrantOverlayAction(pos, quadrantOverlayAction);
@@ -1101,7 +1101,7 @@ namespace godot
 			bool unlockQuadrants,
 			bool saveAndUpload,
 			bool overrideBlendingParameters);
-		void blendQuadrant(TheWorld_Utils::QuadrantPos pos, std::map<TheWorld_Utils::QuadrantPos, std::shared_ptr<Quadrant::InternalQuadrantDataLockHolder>>& lockedQuadrants, bool lastPhase);
+		void blendQuadrant(TheWorld_Utils::QuadrantPos pos, std::map<TheWorld_Utils::QuadrantPos, std::shared_ptr<Quadrant::InternalQuadrantDataLockHolder>>& lockedQuadrants, bool lastPhase) const;
 
 	private:
 		bool m_initialized;

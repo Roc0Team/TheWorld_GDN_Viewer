@@ -29,7 +29,7 @@ namespace godot
 		~MeshCache();
 		
 		void initCache(int numVerticesPerChuckSide, int numLods);
-		Mesh* getMesh(int seams, int lod);
+		[[nodiscard]] Mesh* getMesh(int seams, int lod) const;
 
 		static Ref<Mesh> makeNewFlatChunk(int numVerticesPerChuckSide, int seams, float strideInWUs);
 

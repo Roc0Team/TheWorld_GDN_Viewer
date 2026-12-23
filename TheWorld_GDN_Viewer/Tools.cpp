@@ -67,7 +67,7 @@ void GDN_TheWorld_ShaderTexture::deinit()
 	}
 }
 
-godot::Ref<godot::ViewportTexture> GDN_TheWorld_ShaderTexture::getTexture()
+godot::Ref<godot::ViewportTexture> GDN_TheWorld_ShaderTexture::getTexture() const
 {
 	return m_subviewport->get_texture();
 }
@@ -598,12 +598,12 @@ void GDN_TheWorld_Drawer::_process(double _delta)
 	}
 }
 
-void GDN_TheWorld_Drawer::clearDrawings()
+void GDN_TheWorld_Drawer::clearDrawings() const
 {
 	m_mesh->clear_surfaces();
 }
 
-void GDN_TheWorld_Drawer::drawLine(godot::Vector3 start, godot::Vector3 end, godot::Color c)
+void GDN_TheWorld_Drawer::drawLine(godot::Vector3 start, godot::Vector3 end, godot::Color c) const
 {
 	m_mesh->surface_begin(godot::Mesh::PrimitiveType::PRIMITIVE_LINES);
 	m_mesh->surface_set_color(c);
@@ -612,7 +612,7 @@ void GDN_TheWorld_Drawer::drawLine(godot::Vector3 start, godot::Vector3 end, god
 	m_mesh->surface_end();
 }
 
-void GDN_TheWorld_Drawer::drawSphere(godot::Vector3 center, float radius, godot::Color c)
+void GDN_TheWorld_Drawer::drawSphere(godot::Vector3 center, float radius, godot::Color c) const
 {
 	float numSteps = 16;
 	float stepSize = (TheWorld_Utils::kPi2) / numSteps;
@@ -838,7 +838,7 @@ void SegmentLine3D::clear_points()
 	imm_mesh->clear_surfaces();
 }
 
-void SegmentLine3D::redraw()
+void SegmentLine3D::redraw() const
 {
 	// Pulisci la mesh precedente
 	imm_mesh->clear_surfaces();
@@ -915,7 +915,7 @@ float DynamicTrail3D::get_thickness() const
     return thickness;
 }
 
-void DynamicTrail3D::rebuild_mesh()
+void DynamicTrail3D::rebuild_mesh() const
 {
 	array_mesh->clear_surfaces();
 
@@ -1098,7 +1098,7 @@ int DynamicTube3D::get_tube_sides() const { return tube_sides; }
 void DynamicTube3D::set_lifetime(float p_lifetime) { lifetime = p_lifetime; }
 float DynamicTube3D::get_lifetime() const { return lifetime; }
 
-void DynamicTube3D::rebuild_mesh()
+void DynamicTube3D::rebuild_mesh() const
 {
 	array_mesh->clear_surfaces();
 

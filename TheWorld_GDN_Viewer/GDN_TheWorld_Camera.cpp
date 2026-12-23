@@ -263,12 +263,12 @@ void GDN_TheWorld_MapCamera::_process(double _delta)
 	m_savedGlobalPos = get_global_position();
 }
 
-godot::Vector2 GDN_TheWorld_MapCamera::getSavedGlobalPosition()
+godot::Vector2 GDN_TheWorld_MapCamera::getSavedGlobalPosition() const
 {
 	return m_savedGlobalPos;
 }
 
-godot::Transform2D GDN_TheWorld_MapCamera::getCameraWorldTransform()
+godot::Transform2D GDN_TheWorld_MapCamera::getCameraWorldTransform() const
 {
 	godot::Transform2D map;
 
@@ -285,7 +285,7 @@ godot::Transform2D GDN_TheWorld_MapCamera::getCameraWorldTransform()
 	return map;
 }
 
-godot::Vector2 GDN_TheWorld_MapCamera::getCameraWorldPos()
+godot::Vector2 GDN_TheWorld_MapCamera::getCameraWorldPos() const
 {
 	return getCameraWorldTransform().get_origin();
 }

@@ -372,7 +372,7 @@ namespace TheWorld_Viewer_Utils
 			return m_message.c_str();
 		}
 
-		const char* exceptionName()
+		[[nodiscard]] const char* exceptionName() const
 		{
 			return m_exceptionName.c_str();
 		}

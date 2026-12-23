@@ -47,8 +47,8 @@ namespace godot
 		
 		void init(QuadTree* quadTree, GDN_TheWorld_Viewer* viewer);
 		void deinit();
-		void setColliderTransform(Transform3D t);
-		Transform3D getColliderTransform();
+		void setColliderTransform(Transform3D t) const;
+		Transform3D getColliderTransform() const;
 		//void setDebugColliderMeshTransform(Transform t);
 		//Transform getDebugColliderMeshTransform(void);
 		//void showDebugColliderMesh(bool show = true);
